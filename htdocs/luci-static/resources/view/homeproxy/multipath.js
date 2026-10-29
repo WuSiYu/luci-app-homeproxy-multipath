@@ -491,6 +491,40 @@ function formatRemote(sender, value, stale) {
 	return value;
 }
 
+function recoveryOutageCause(cause) {
+	switch (cause) {
+	case 'tcp':
+		return _('TCP reply missing');
+	case 'udp':
+		return _('UDP reply missing');
+	case 'tcp_udp':
+		return _('TCP and UDP replies missing');
+	default:
+		return '-';
+	}
+}
+
+function recoveryOutages(health) {
+	if (health.unavailable_count == null)
+		return '-';
+	const count = number(health.unavailable_count);
+	if (!count || number(health.last_unavailable_age_ms) < 0)
+		return String(count);
+	const cause = recoveryOutageCause(health.last_unavailable_cause);
+	if (!health.healthy)
+		return _('%d · unavailable for %s (%s)').format(count, formatAge(number(health.last_outage_ms) / 1000), cause);
+	return _('%d · last %s ago, lasted %s (%s)').format(count, formatAge(number(health.last_unavailable_age_ms) / 1000),
+		formatDuration(health.last_outage_ms), cause);
+}
+
+function recoveryHealthTotals(health) {
+	if (health.healthy_total_ms == null)
+		return '-';
+	const healthy = number(health.healthy_total_ms), unhealthy = number(health.unhealthy_total_ms);
+	return '%s · %s · %s'.format(_('healthy %s').format(formatAge(healthy / 1000)), _('unhealthy %s').format(formatAge(unhealthy / 1000)),
+		formatPercent(healthy, healthy + unhealthy));
+}
+
 function formatAge(seconds) {
 	seconds = Math.max(0, Math.floor(number(seconds)));
 	const hours = Math.floor(seconds / 3600),
@@ -598,8 +632,11 @@ function legEventIsHarmless(leg, category) {
 		(message.indexOf('session no longer exists') >= 0 || message.indexOf('leg already attached') >= 0));
 }
 
+// The recording time identifies an event. The count is left out: harmless
+// events still advance it while the visible event stays, and must not
+// bring back an event the user dismissed.
 function legEventSignature(leg) {
-	return [ leg.last_error_at || '', number(leg.error_count), leg.last_error_stage || '', leg.last_error_source || '', leg.last_error || '' ].join('|');
+	return [ leg.last_error_at || '', leg.last_error_stage || '', leg.last_error_source || '', leg.last_error || '' ].join('|');
 }
 
 function legEventSourceLabel(source) {
@@ -959,7 +996,7 @@ function renderLeg(nodeTag, leg, stale, remoteSender, recovery) {
 	      parameterEntries = [
 			[ _('Remote scheduler estimate'), formatRemote(remoteSnapshot, number(leg.remote_delivery_bytes_per_second) > 0 ? '%s · %s %s · %s %s'.format(
 				formatRate(leg.remote_delivery_bytes_per_second), _('Feedback RTT'), formatLatency(leg.remote_delivery_rtt_max_ms),
-				_('minimum'), formatLatency(leg.remote_delivery_rtt_min_ms)) : _('No delivery sample'), stale), _('Sum of remote delivery-rate estimates across active connections, not current throughput or link capacity. Feedback RTT includes DATA on this leg and the first feedback copy to return on either leg, including queueing: largest smoothed RTT / smallest recorded RTT.') ],
+				_('minimum'), formatLatency(leg.remote_delivery_rtt_min_ms)) : _('No delivery sample'), stale), _('Sum of remote delivery-rate estimates across connections sending on this leg (bytes sent within the last 3 s, or still in flight), not current throughput or link capacity. Idle connections keep outdated estimates and are excluded. Feedback RTT includes DATA on this leg and the first feedback copy to return on either leg, including queueing: largest smoothed RTT / smallest recorded RTT.') ],
 			[ _('In flight / limit'), '%s %s / %s · %s %s'.format(
 					_('Upload'), formatBytes(leg.outstanding_bytes), formatBytes(leg.pipeline_limit_bytes),
 					_('Download'), formatRemote(remoteSnapshot, '%s / %s'.format(formatBytes(leg.remote_outstanding_bytes), formatBytes(leg.remote_pipeline_limit_bytes)), stale)), _('Each direction: bytes sent on this path and not yet confirmed by a path receipt · the most this path may hold (only bounded until its first delivery sample). Summed across active connections. Download is remote telemetry.') ],
@@ -987,6 +1024,8 @@ function renderLeg(nodeTag, leg, stale, remoteSender, recovery) {
 		parameterEntries.unshift(
 			[ _('Shared recovery health'), stale ? _('Stale') : (health.healthy ? _('Healthy') : _('Unavailable')), _('Requires fresh TCP and native UDP replies on this child. Shared by all flows. This is reachability, not the per-flow probe loss estimate.') ],
 			[ _('TCP reply age / UDP reply age / Healthy for'), '%s · %s · %s'.format(age(health.tcp_reply_age_ms), age(health.udp_reply_age_ms), age(health.stable_ms)), _('Time since the last valid TCP reply · time since the last valid UDP reply · continuous healthy duration. Missing samples are shown as a dash.') ],
+			[ _('Times unavailable'), recoveryOutages(health), _('Since process start: how often this healthy child stopped replying in time and was declared unavailable · when the latest such outage began and how long it lasted · which reply was missing. A short continuous healthy duration with zero per-flow probe timeouts is normal: closed connections drop their probe counters.') ],
+			[ _('Healthy / unhealthy time'), recoveryHealthTotals(health), _('Since process start: total time this child was healthy · total time it was not, including the wait for its first replies · healthy share.') ],
 			[ _('Recovery role'), '%s · %s'.format(number(recovery.tcp_path) === leg.id ? _('TCP control') : _('TCP standby or aggregation'), number(recovery.udp_path) === leg.id ? _('UDP selected') : _('UDP standby')), _('TCP returns to leg0 after the stability period. UDP returns to its separately configured preferred leg.') ]
 		);
 	}

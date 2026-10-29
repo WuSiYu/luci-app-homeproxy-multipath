@@ -105,7 +105,12 @@ assert.ok(button);
 button.attrs.click({ currentTarget: { closest: () => ({ remove() {} }) } });
 render();
 assert.ok(!flatten(page.root).includes('test failure'));
+// Harmless events advance the count while the visible event stays dismissed.
 leg.error_count++;
+render();
+assert.ok(!flatten(page.root).includes('test failure'));
+// The same failure recorded again is a new event.
+leg.last_error_at = new Date(Date.now() + 1000).toISOString();
 render();
 assert.ok(flatten(page.root).includes('test failure'));
 leg.last_error_harmless = true;
@@ -151,12 +156,25 @@ assert.ok(rows('Opportunistic / tail reinjection')[0].includes('Upload 3 · 2'))
 const section = findNodes(page.root, node => node.tag === 'details')[0];
 document.node.recovery = { enabled: true, tcp_path: 1, udp_path: 1, udp_preferred: 0, usable_mask: 2,
   failover_timeout_ms: 5000, failback_delay_ms: 30000,
-  paths: [{ healthy: false, tcp_reply_age_ms: -1, udp_reply_age_ms: 6000, stable_ms: -1 },
-    { healthy: true, tcp_reply_age_ms: 10, udp_reply_age_ms: 20, stable_ms: 35000 }] };
+  paths: [{ healthy: false, tcp_reply_age_ms: -1, udp_reply_age_ms: 6000, stable_ms: -1,
+      healthy_total_ms: 3600000, unhealthy_total_ms: 400000, unavailable_count: 7, last_unavailable_age_ms: 65000,
+      last_outage_ms: 65000, last_unavailable_cause: 'udp' },
+    { healthy: true, tcp_reply_age_ms: 10, udp_reply_age_ms: 20, stable_ms: 35000,
+      healthy_total_ms: 4000000, unhealthy_total_ms: 0, unavailable_count: 2, last_unavailable_age_ms: 90000,
+      last_outage_ms: 4500, last_unavailable_cause: 'tcp_udp' }] };
 document.node.legs[0].udp_cumulative = { rx_bytes: 1234 };
 render();
 assert.deepEqual(rows('Recovery paths'), ['TCP leg1 · UDP leg1']);
 assert.deepEqual(rows('Shared recovery health'), ['Unavailable', 'Healthy']);
+assert.deepEqual(rows('Times unavailable'), ['7 · unavailable for 01:05 (UDP reply missing)', '2 · last 01:30 ago, lasted 4.5 s (TCP and UDP replies missing)']);
+assert.deepEqual(rows('Healthy / unhealthy time'), ['healthy 1:00:00 · unhealthy 06:40 · 90.0%', 'healthy 1:06:40 · unhealthy 00:00 · 100.0%']);
+// A kernel without outage reporting leaves these rows empty, not zero.
+for (const health of document.node.recovery.paths)
+  for (const key of ['healthy_total_ms', 'unhealthy_total_ms', 'unavailable_count', 'last_unavailable_age_ms', 'last_outage_ms', 'last_unavailable_cause'])
+    delete health[key];
+render();
+assert.deepEqual(rows('Times unavailable'), ['-', '-']);
+assert.deepEqual(rows('Healthy / unhealthy time'), ['-', '-']);
 assert.equal(rows('UDP traffic').length, 2, 'Historical UDP counters must survive path changes');
 document.node.recovery.tcp_path = 0;
 document.node.recovery.udp_preferred = 1;

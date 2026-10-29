@@ -4838,8 +4838,8 @@ msgid "minimum"
 msgstr "最小"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Sum of remote delivery-rate estimates across active connections, not current throughput or link capacity. Feedback RTT includes DATA on this leg and the first feedback copy to return on either leg, including queueing: largest smoothed RTT / smallest recorded RTT."
-msgstr "活跃连接远端交付速率估计之和，不是当前吞吐或链路容量。反馈 RTT 包括本 leg 上的 DATA 与任一 leg 上最先返回的反馈副本，含排队：最大平滑 RTT / 最小记录 RTT。"
+msgid "Sum of remote delivery-rate estimates across connections sending on this leg (bytes sent within the last 3 s, or still in flight), not current throughput or link capacity. Idle connections keep outdated estimates and are excluded. Feedback RTT includes DATA on this leg and the first feedback copy to return on either leg, including queueing: largest smoothed RTT / smallest recorded RTT."
+msgstr "正在此 leg 上发送的连接（3 秒内有发送字节或仍有在途数据）的远端交付速率估计之和，不是当前吞吐或链路容量。空闲连接保留着过时的估计，不计入。反馈 RTT 包括本 leg 上的 DATA 与任一 leg 上最先返回的反馈副本，含排队：最大平滑 RTT / 最小记录 RTT。"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
 msgid "In flight / limit"
@@ -4868,3 +4868,47 @@ msgstr "每个方向：已排给本 leg 写入器、尚未交给子传输的字�
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
 msgid "Unsupported status schema: %s. This page requires singbox-multipath beta10 status schema 5; upgrade sing-box on both endpoints and restart HomeProxy."
 msgstr "不支持的状态 schema：%s。本页面需要 singbox-multipath beta10 的状态 schema 5；请升级两端的 sing-box 并重启 HomeProxy。"
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "TCP reply missing"
+msgstr "缺少 TCP 回复"
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "UDP reply missing"
+msgstr "缺少 UDP 回复"
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "TCP and UDP replies missing"
+msgstr "TCP 与 UDP 回复均缺失"
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "%d · unavailable for %s (%s)"
+msgstr "%d · 已不可用 %s（%s）"
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "%d · last %s ago, lasted %s (%s)"
+msgstr "%d · 上次在 %s 前，持续 %s（%s）"
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "healthy %s"
+msgstr "健康 %s"
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "unhealthy %s"
+msgstr "不健康 %s"
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "Times unavailable"
+msgstr "不可用次数"
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "Since process start: how often this healthy child stopped replying in time and was declared unavailable · when the latest such outage began and how long it lasted · which reply was missing. A short continuous healthy duration with zero per-flow probe timeouts is normal: closed connections drop their probe counters."
+msgstr "自进程启动起：此子出站在健康时未能及时回复、被判为不可用的次数 · 最近一次不可用开始于多久前、持续多久 · 缺失的是哪种回复。连续健康时长很短而每连接探测超时为 0 是正常的：连接关闭后其探测计数随之消失。"
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "Healthy / unhealthy time"
+msgstr "健康 / 不健康时长"
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "Since process start: total time this child was healthy · total time it was not, including the wait for its first replies · healthy share."
+msgstr "自进程启动起：此子出站健康的总时长 · 不健康的总时长（含等待首次回复的时间）· 健康占比。"

@@ -4453,7 +4453,7 @@ msgid "No delivery sample"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Sum of remote delivery-rate estimates across active connections, not current throughput or link capacity. Feedback RTT includes DATA on this leg and the first feedback copy to return on either leg, including queueing: largest smoothed RTT / smallest recorded RTT."
+msgid "Sum of remote delivery-rate estimates across connections sending on this leg (bytes sent within the last 3 s, or still in flight), not current throughput or link capacity. Idle connections keep outdated estimates and are excluded. Feedback RTT includes DATA on this leg and the first feedback copy to return on either leg, including queueing: largest smoothed RTT / smallest recorded RTT."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
@@ -4558,4 +4558,48 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
 msgid "Unsupported status schema: %s. This page requires singbox-multipath beta10 status schema 5; upgrade sing-box on both endpoints and restart HomeProxy."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "TCP reply missing"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "UDP reply missing"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "TCP and UDP replies missing"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "%d · unavailable for %s (%s)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "%d · last %s ago, lasted %s (%s)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "healthy %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "unhealthy %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "Times unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "Since process start: how often this healthy child stopped replying in time and was declared unavailable · when the latest such outage began and how long it lasted · which reply was missing. A short continuous healthy duration with zero per-flow probe timeouts is normal: closed connections drop their probe counters."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "Healthy / unhealthy time"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+msgid "Since process start: total time this child was healthy · total time it was not, including the wait for its first replies · healthy share."
 msgstr ""
