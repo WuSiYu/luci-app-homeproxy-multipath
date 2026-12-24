@@ -255,79 +255,140 @@ uci.foreach(uciconfig, uciroutingrule, (cfg) => {
 	}
 });
 
-/* multipath beta10 */
-/* The multipath example node exactly as shipped before beta10 */
-const shipped_multipath_example = {
-	label: 'Multipath (example)',
-	type: 'multipath',
-	multipath_preferred: 'multipath_leg0_example',
-	multipath_secondary: 'multipath_leg1_example',
-	multipath_udp_outbound: 'preferred',
-	multipath_server: '10.66.67.1',
-	multipath_server_port: '39000',
-	multipath_upload_aggregation_enabled: '0',
-	multipath_download_aggregation_enabled: '1',
-	multipath_download_leg0_traffic_saving: '0',
-	multipath_failover_enabled: '0',
-	multipath_failover_timeout: '5',
-	multipath_failback_delay: '30',
-	multipath_download_activation_on_queue: '1',
-	multipath_download_activation_threshold_mbps: '120',
-	multipath_download_activation_window: '1',
-	multipath_frame_size: '64KB',
-	multipath_download_queue_frames: '256',
-	tcp_fast_open: '1'
-};
-
-function is_shipped_multipath_example(cfg) {
-	if (cfg['.name'] !== 'multipath_example')
-		return false;
-	for (let key in keys(cfg))
-		if (substr(key, 0, 1) !== '.' && cfg[key] !== shipped_multipath_example[key])
-			return false;
-	for (let key in keys(shipped_multipath_example))
-		if (cfg[key] !== shipped_multipath_example[key])
-			return false;
-	return true;
+/* multipath protocol v16: equal legs, each with a mode per direction, replace
+ * the preferred / secondary / additional legs, spared legs, leg0 traffic
+ * saving and the per-direction policies. The conversion keeps what each leg
+ * carried as close as the new modes allow and runs once: it removes the old
+ * options. */
+function multipath_list(value) {
+	return filter(type(value) === 'array' ? value : (isEmpty(value) ? [] : split(value, ' ')), (item) => !isEmpty(item));
 }
+
+/* A size as sing-box reads it (k, m, g... are powers of 1024), or a duration
+ * (a bare number is seconds), in comparable units; null if neither. */
+const multipath_units = { '': 1, k: 1024, m: 1048576, g: 1073741824, t: 1099511627776, p: 1125899906842624, e: 1152921504606846976 };
+function multipath_magnitude(value) {
+	value = lc(trim('' + value));
+	let size = match(value, /^([0-9]+) *([kmgtpe]?)b?$/);
+	if (size)
+		return int(size[1]) * multipath_units[size[2]];
+	let time = match(value, /^([0-9]+)(ms|s|m|h)$/);
+	if (time)
+		return int(time[1]) * { ms: 1, s: 1000, m: 60000, h: 3600000 }[time[2]];
+	return null;
+}
+
+/* a whole number of an option, or null */
+function multipath_number(value) {
+	return (value != null && match(trim('' + value), /^[0-9]+$/)) ? int(value) : null;
+}
+
+/* the larger of the upload and download values, download first on a tie or
+ * when one of them cannot be read */
+function multipath_directional(cfg, key) {
+	const download = cfg['multipath_download_' + key], upload = cfg['multipath_upload_' + key];
+	if (isEmpty(download) || isEmpty(upload))
+		return isEmpty(download) ? upload : download;
+	const d = multipath_magnitude(download), u = multipath_magnitude(upload);
+	return (d != null && u != null && u > d) ? upload : download;
+}
+
+/* options that only a node from before protocol v16 has */
+const multipath_old_options = [ 'multipath_preferred', 'multipath_secondary', 'multipath_extra', 'multipath_saving',
+	'multipath_redundancy_includes_saving', 'multipath_preferred_auto', 'multipath_udp_outbound',
+	'multipath_failover_enabled', 'multipath_udp_redundancy_mbps',
+	'multipath_aggregation_enabled', 'multipath_activation_on_queue', 'multipath_activation_threshold_mbps',
+	'multipath_activation_after_bytes', 'multipath_activation_after_bytes_min_mbps', 'multipath_activation_window',
+	'multipath_queue_frames', 'multipath_chunk_size', 'multipath_max_reorder_frames', 'multipath_max_reorder_bytes',
+	'multipath_leg1_replay_bytes', 'multipath_leg1_replay_timeout', 'multipath_bandwidth_leg0_mbps', 'multipath_bandwidth_leg1_mbps' ];
 
 uci.foreach(uciconfig, ucinode, (cfg) => {
 	if (cfg.type !== 'multipath')
 		return;
+	const name = cfg['.name'];
 
-	/* Only an unmodified example follows the new activation defaults; any
-	 * edit means its values may be the user's own. */
-	const shipped_example = is_shipped_multipath_example(cfg);
-
-	/* multipath early write now has its own switch and defaults to enabled */
+	/* multipath early write has its own switch and defaults to enabled */
 	if (!isEmpty(cfg.tcp_fast_open)) {
 		if (isEmpty(cfg.multipath_tcp_fast_open))
-			uci.set(uciconfig, cfg['.name'], 'multipath_tcp_fast_open', cfg.tcp_fast_open);
-		uci.delete(uciconfig, cfg['.name'], 'tcp_fast_open');
+			uci.set(uciconfig, name, 'multipath_tcp_fast_open', cfg.tcp_fast_open);
+		uci.delete(uciconfig, name, 'tcp_fast_open');
 	}
 
-	for (let direction in ['upload', 'download']) {
-		const prefix = 'multipath_' + direction + '_';
-		/* queue_frames is now a ceiling whose default is 256 */
-		if (cfg[prefix + 'queue_frames'] === '256')
-			uci.delete(uciconfig, cfg['.name'], prefix + 'queue_frames');
-		/* activation_window was whole seconds without a limit; it is now a
-		 * duration from 20ms to 10s, and 0 still means the default */
-		const window = cfg[prefix + 'activation_window'];
-		if (match(window, /^\d+$/)) {
-			if (int(window) === 0)
-				uci.delete(uciconfig, cfg['.name'], prefix + 'activation_window');
-			else if (int(window) > 10)
-				uci.set(uciconfig, cfg['.name'], prefix + 'activation_window', '10');
-		}
-		/* untouched values from the old example follow the new defaults */
-		if (shipped_example) {
-			if (cfg[prefix + 'activation_threshold_mbps'] === '120')
-				uci.delete(uciconfig, cfg['.name'], prefix + 'activation_threshold_mbps');
-			if (cfg[prefix + 'activation_window'] === '1')
-				uci.delete(uciconfig, cfg['.name'], prefix + 'activation_window');
+	/* a v16 node has multipath_queue_frames too, but none of the leg options */
+	if (isEmpty(cfg.multipath_preferred) && isEmpty(cfg.multipath_secondary) && isEmpty(cfg.multipath_extra))
+		return;
+
+	let legs = [];
+	for (let leg in [ cfg.multipath_preferred, cfg.multipath_secondary, ...multipath_list(cfg.multipath_extra) ])
+		if (!isEmpty(leg) && !(leg in legs))
+			push(legs, leg);
+	if (length(legs) > 3)
+		warn('HomeProxy: multipath node ' + name + ': legs after the third (' + join(', ', slice(legs, 3)) + ') are dropped.\n');
+	const saving = multipath_list(cfg.multipath_saving);
+	const copies = cfg.multipath_redundancy_includes_saving === '1';
+	/* nleg-dev: redundancy left empty was off, like 0 */
+	const nleg = !isEmpty(cfg.multipath_extra) || !isEmpty(cfg.multipath_saving) || !isEmpty(cfg.multipath_redundancy_includes_saving) ||
+		!isEmpty(cfg.multipath_preferred_auto) || !isEmpty(cfg.multipath_udp_redundancy_mbps);
+	const redundancy = (direction) => multipath_number(cfg['multipath_' + direction + '_redundancy_mbps']);
+	let modes = {};
+	for (let i = 0; i < length(legs) && i < 3; i++) {
+		for (let direction in [ 'upload', 'download' ]) {
+			const prefix = 'multipath_' + direction + '_';
+			/* aggregation on, but none of its three conditions: the direction
+			 * stayed on leg0, as with aggregation off */
+			const aggregated = cfg[prefix + 'aggregation_enabled'] !== '0' &&
+				!(cfg[prefix + 'activation_on_queue'] === '0' && !(multipath_number(cfg[prefix + 'activation_threshold_mbps']) > 0) &&
+				  !(multipath_number(cfg[prefix + 'activation_after_bytes']) > 0));
+			let mode = null;
+			if (i > 0 && (legs[i] in saving))
+				mode = (copies && redundancy(direction) > 0) ? 'small' : 'backup';
+			else if (i > 0 && !aggregated)
+				mode = 'backup';
+			else if (i === 0 && cfg[prefix + 'leg0_traffic_saving'] === '1' && aggregated && cfg.multipath_preferred_auto !== '1')
+				mode = 'small';
+			modes[(i + 1) + '_' + direction] = mode;
 		}
 	}
+	/* each direction keeps a leg carrying all flows */
+	for (let direction in [ 'upload', 'download' ]) {
+		let all = false;
+		for (let i = 1; i <= length(legs) && i <= 3; i++)
+			all = all || !modes[i + '_' + direction];
+		if (!all)
+			modes['1_' + direction] = null;
+	}
+
+	let ceilings = {};
+	for (let key in [ 'queue_frames', 'send_buffer_bytes', 'receive_window_bytes', 'path_stall_timeout_min' ])
+		ceilings[key] = multipath_directional(cfg, key);
+	let small = null;
+	const rates = filter([ redundancy('upload'), redundancy('download') ], (value) => value != null);
+	if (length(rates))
+		small = '' + max(...rates);
+	else if (nleg)
+		small = '0';
+	const failover = cfg.multipath_failover_enabled === '1';
+
+	for (let key in keys(cfg))
+		if (match(key, /^multipath_(upload|download)_/) || match(key, /^multipath_leg[0-9]/) || key in multipath_old_options)
+			uci.delete(uciconfig, name, key);
+	/* without failover these were unused; failover is now always on */
+	if (!failover) {
+		uci.delete(uciconfig, name, 'multipath_failover_timeout');
+		uci.delete(uciconfig, name, 'multipath_failback_delay');
+	}
+
+	for (let i = 0; i < length(legs) && i < 3; i++) {
+		uci.set(uciconfig, name, 'multipath_leg' + (i + 1), legs[i]);
+		for (let direction in [ 'upload', 'download' ])
+			if (modes[(i + 1) + '_' + direction])
+				uci.set(uciconfig, name, 'multipath_leg' + (i + 1) + '_' + direction, modes[(i + 1) + '_' + direction]);
+	}
+	for (let key in keys(ceilings))
+		if (!isEmpty(ceilings[key]))
+			uci.set(uciconfig, name, 'multipath_' + key, ceilings[key]);
+	if (small != null && small !== '24')
+		uci.set(uciconfig, name, 'multipath_small_flow_mbps', small);
 });
 
 /* server options */

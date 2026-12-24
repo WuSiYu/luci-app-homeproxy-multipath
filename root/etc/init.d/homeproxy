@@ -57,7 +57,12 @@ start_service() {
 		if [ ! -e "$RUN_DIR/sing-box-c.json" ]; then
 			log "Error: failed to generate client configuration."
 			return 1
-		elif ! "$PROG" check --config "$RUN_DIR/sing-box-c.json" 2>>"$LOG_PATH"; then
+		elif ! "$PROG" check --config "$RUN_DIR/sing-box-c.json" 2>"$RUN_DIR/sing-box-c.check"; then
+			cat "$RUN_DIR/sing-box-c.check" >>"$LOG_PATH"
+			# A Multipath build before protocol v16 knows none of its options.
+			grep -qE 'unknown field "(legs|small_flow_[a-z]+|bulk_fallback)"' "$RUN_DIR/sing-box-c.check" && \
+				log "Error: the installed sing-box ($("$PROG" version 2>/dev/null | head -n1)) does not speak Multipath protocol v16; install the matching singbox-multipath build."
+			rm -f "$RUN_DIR/sing-box-c.check"
 			log "Error: wrong client configuration detected."
 			return 1
 		fi

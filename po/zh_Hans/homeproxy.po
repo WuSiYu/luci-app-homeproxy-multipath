@@ -1,12 +1,9 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-"Project-Id-Version: PACKAGE VERSION\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
-"Language: zh_Hans\n"
-"MIME-Version: 1.0\n"
-"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\nProject-Id-Version: PACKAGE "
+"VERSION\nLast-Translator: Automatically generated\nLanguage-Team: "
+"none\nLanguage: zh_Hans\nMIME-Version: 1.0\nContent-Transfer-Encoding: "
+"8bit\n"
 
 #: htdocs/luci-static/resources/view/homeproxy/status.js:230
 msgid "%s log"
@@ -29,9 +26,7 @@ msgstr "4 或 6。留空不限制。"
 msgid ""
 "<code>%s</code> will be temporarily overwritten to <code>%s</code> after 50 "
 "triggers in 30s if not enabled."
-msgstr ""
-"<code>%s</code> 在未启用的情况下，50 次触发后会在 30 秒内临时覆盖为 "
-"<code>%s</code>。"
+msgstr "<code>%s</code> 在未启用的情况下，50 次触发后会在 30 秒内临时覆盖为 <code>%s</code>。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1242
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1261
@@ -40,16 +35,10 @@ msgstr ""
 msgid "<strong>Save your configuration before uploading files!</strong>"
 msgstr "<strong>上传文件前请先保存配置！</strong>"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:524
-msgid ""
-"A dial or handshake operation timed out. The booster will be retried while "
-"the preferred leg remains available."
-msgstr "拨号或握手操作超时。只要优选链路仍然可用，就会继续重试加速链路。"
-
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1569
 msgid ""
-"API authentication secret. Required for security since the API is LAN-"
-"accessible."
+"API authentication secret. Required for security since the API is "
+"LAN-accessible."
 msgstr "API 认证密钥。由于 API 可被局域网访问，必须设置此密钥以确保安全。"
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:664
@@ -88,31 +77,21 @@ msgstr "操作"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:571
 msgid ""
-"Activate the secondary leg when the preferred leg reaches this rate, in Mbps."
-msgstr "首选链路速率达到此值时启用辅助链路，单位为 Mbps。"
+"Activate the secondary leg when the preferred leg reaches this rate, in "
+"Mbps."
+msgstr "首选 leg 速率达到此值时启用辅助 leg，单位为 Mbps。"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:683
 #: htdocs/luci-static/resources/view/homeproxy/node.js:577
 msgid "Activation after bytes"
 msgstr "启用前字节数"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js:742
-msgid "Failover requires both legs to support UDP."
-msgstr "故障接管要求两条 leg 都支持 UDP。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:584
 msgid "Minimum rate after bytes"
 msgstr "字节阈值后的最低速率"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:682
 #: htdocs/luci-static/resources/view/homeproxy/node.js:570
 msgid "Activation threshold"
 msgstr "聚合启用阈值"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:684
-#: htdocs/luci-static/resources/view/homeproxy/node.js:583
-msgid "Activation window"
-msgstr "启用检测窗口"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1048
 msgid "Add a DNS rule"
@@ -164,26 +143,13 @@ msgstr "地址解析器"
 msgid "Address strategy"
 msgstr "地址解析策略"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:722
-msgid "Age"
-msgstr "时长"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:573
-msgid "Aggregating"
-msgstr "聚合中"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:679
 #: htdocs/luci-static/resources/view/homeproxy/node.js:558
 msgid "Aggregation server"
-msgstr "聚合服务端"
+msgstr "聚合服务器"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:564
 msgid "Aggregation server port"
-msgstr "聚合服务端端口"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:669
-msgid "Aggregation state"
-msgstr "聚合状态"
+msgstr "聚合服务器端口"
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:640
 msgid "Alibaba Cloud DNS"
@@ -264,10 +230,11 @@ msgstr "AnyTLS 填充方案。"
 msgid ""
 "Append a <code>edns0-subnet</code> OPT extra record with the specified IP "
 "prefix to every query by default.<br/>If value is an IP address instead of "
-"prefix, <code>/32</code> or <code>/128</code> will be appended automatically."
+"prefix, <code>/32</code> or <code>/128</code> will be appended "
+"automatically."
 msgstr ""
-"将带有指定 IP 前缀的 <code>edns0-subnet</code> OPT 记录附加到每个查询。如果值"
-"是 IP 地址而不是前缀，则会自动添加 <code>/32</code> 或 <code>/128</code>。"
+"将带有指定 IP 前缀的 <code>edns0-subnet</code> OPT 记录附加到每个查询。如果值是 IP 地址而不是前缀，则会自动添加 "
+"<code>/32</code> 或 <code>/128</code>。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1228
 msgid "Append self-signed certificate"
@@ -286,7 +253,7 @@ msgstr "应用"
 msgid "Are you sure to allow insecure?"
 msgstr "确定要允许不安全连接吗？"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:550
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:796
 msgid "Attempt"
 msgstr "尝试序号"
 
@@ -316,7 +283,7 @@ msgstr "自动更新"
 msgid "Auto update subscriptions and geodata."
 msgstr "自动更新订阅和地理数据。"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:739
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2436
 msgid "Automatic"
 msgstr "自动"
 
@@ -349,8 +316,7 @@ msgid "Bind interface"
 msgstr "绑定接口"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1427
-msgid ""
-"Bind outbound traffic to specific interface. Leave empty to auto detect."
+msgid "Bind outbound traffic to specific interface. Leave empty to auto detect."
 msgstr "绑定出站流量至指定端口。留空自动检测。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:619
@@ -365,15 +331,6 @@ msgstr "黑名单模式"
 #: htdocs/luci-static/resources/view/homeproxy/client.js:367
 msgid "Block"
 msgstr "封锁"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:579
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:674
-msgid "Booster degraded"
-msgstr "辅助链路降级"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:688
-msgid "Booster replay"
-msgstr "辅助链路重放"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:614
 #: htdocs/luci-static/resources/view/homeproxy/client.js:642
@@ -415,15 +372,11 @@ msgstr "CUBIC"
 msgid "Cancel"
 msgstr "取消"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:772
-msgid "Carrying"
-msgstr "承载中"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:574
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:965
 msgid "Carrying traffic"
-msgstr "正在承载流量"
+msgstr "承载流量"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:546
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:791
 msgid "Category"
 msgstr "类别"
 
@@ -460,7 +413,6 @@ msgstr "国内域名列表版本"
 msgid "Chromium / Cronet"
 msgstr "Chromium / Cronet"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:685
 #: htdocs/luci-static/resources/view/homeproxy/node.js:590
 msgid "Chunk size"
 msgstr "分块大小"
@@ -513,39 +465,21 @@ msgstr "仅常用端口（绕过 P2P 流量）"
 msgid "Congestion control algorithm"
 msgstr "拥塞控制算法"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:577
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:774
-msgid "Connecting"
-msgstr "连接中"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:745
-msgid "Connection attempts"
-msgstr "连接尝试次数"
-
 #: htdocs/luci-static/resources/view/homeproxy/status.js:256
 msgid "Connection check"
 msgstr "连接检查"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:766
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2498
 msgid "Connections"
-msgstr "连接数"
+msgstr "连接"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:697
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2414
 msgid "Connections since start"
-msgstr "进程启动后的连接数"
+msgstr "启动以来的连接数"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:505
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:703
 msgid "Control write"
-msgstr "控制帧写入"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:655
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:769
-msgid "Cumulative traffic"
-msgstr "累计流量"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:659
-msgid "Current"
-msgstr "当前"
+msgstr "写入控制帧"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:257
 msgid "Custom routing"
@@ -576,8 +510,11 @@ msgid "DNS rule"
 msgstr "DNS 规则"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:131
-msgid "DNS rule domain strategy cannot be combined with IP version, query type, response matching, or evaluate/respond actions in sing-box 1.14."
-msgstr "在 sing-box 1.14 中，DNS 规则的域名策略不能与 IP 版本、查询类型、响应匹配或 evaluate/respond 操作同时使用。"
+msgid ""
+"DNS rule domain strategy cannot be combined with IP version, query type, "
+"response matching, or evaluate/respond actions in sing-box 1.14."
+msgstr ""
+"在 sing-box 1.14 中，DNS 规则的域名策略不能与 IP 版本、查询类型、响应匹配或 evaluate/respond 操作同时使用。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:181
 #: htdocs/luci-static/resources/view/homeproxy/client.js:751
@@ -622,13 +559,13 @@ msgstr "面板地址：%s"
 msgid "Dashboard secret must be at least 6 characters."
 msgstr "面板密钥长度不能少于 6 位。"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:503
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:701
 msgid "Data read"
-msgstr "数据读取"
+msgstr "读取数据"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:504
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:702
 msgid "Data write"
-msgstr "数据写入"
+msgstr "写入数据"
 
 #: htdocs/luci-static/resources/view/homeproxy/status.js:145
 msgid "Debug"
@@ -685,8 +622,8 @@ msgstr "默认包封装格式"
 msgid "Default server name"
 msgstr "默认服务器名称"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:548
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:720
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:794
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2164
 msgid "Destination"
 msgstr "目标"
 
@@ -773,7 +710,8 @@ msgstr "缓存永不过期"
 msgid "Disable dns cache"
 msgstr "禁用 DNS 缓存"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:681
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2422
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2427
 msgid "Disabled"
 msgstr "已禁用"
 
@@ -782,31 +720,22 @@ msgstr "已禁用"
 msgid ""
 "Disables Path MTU Discovery (RFC 8899). Packets will then be at most 1252 "
 "(IPv4) / 1232 (IPv6) bytes in size."
-msgstr ""
-"禁用路径 MTU 发现 (RFC 8899)。 数据包的大小最多为 1252 (IPv4) / 1232 (IPv6) "
-"字节。"
+msgstr "禁用路径 MTU 发现 (RFC 8899)。 数据包的大小最多为 1252 (IPv4) / 1232 (IPv6) 字节。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:578
 msgid ""
-"Do not activate the secondary leg before this many bytes have been sent. Accepts "
-"a memory size such as <code>2MB</code>."
-msgstr "发送数据量达到此值前不启用辅助链路。接受 <code>2MB</code> 等内存大小格式。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js:607
-msgid "This leg's node does not support UDP."
-msgstr "该 leg 的节点不支持 UDP。"
+"Do not activate the secondary leg before this many bytes have been sent. "
+"Accepts a memory size such as <code>2MB</code>."
+msgstr "发送数据量达到此值前不启用辅助 leg。接受 <code>2MB</code> 等内存大小格式。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:585
-msgid "When set, activation_after_bytes also requires this recent rate, in Mbps."
+msgid ""
+"When set, activation_after_bytes also requires this recent rate, in Mbps."
 msgstr "设置后，activation_after_bytes 还要求近期速率达到此值，单位为 Mbps。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:638
 msgid "Memory limit"
-msgstr "内存限制"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js:639
-msgid "Shared multipath memory budget. Accepts a memory size such as <code>256MB</code>."
-msgstr "所有 multipath 会话共享的内存预算。接受 <code>256MB</code> 等内存大小格式。"
+msgstr "内存上限"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:816
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1265
@@ -854,9 +783,20 @@ msgstr "不丢弃数据包"
 msgid "Don't drop requests"
 msgstr "不丢弃请求"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:653
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:723
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:767
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1806
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1886
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2164
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2406
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2411
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2426
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2438
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2445
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2453
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2459
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2462
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2465
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2468
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2500
 msgid "Download"
 msgstr "下载"
 
@@ -887,12 +827,12 @@ msgstr "丢弃请求"
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1538
 msgid ""
 "Drop/keep nodes that contain the specific keywords. <a target=\"_blank\" "
-"href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/"
-"Regular_Expressions\">Regex</a> is supported."
+"href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_"
+"Expressions\">Regex</a> is supported."
 msgstr ""
-"丢弃/保留 包含指定关键词的节点。支持<a target=\"_blank\" href=\"https://"
-"developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Regular_Expressions\">"
-"正则表达式</a>。"
+"丢弃/保留 包含指定关键词的节点。支持<a target=\"_blank\" "
+"href=\"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Regular_"
+"Expressions\">正则表达式</a>。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1530
 msgid "Drop/keep specific nodes from subscriptions."
@@ -905,17 +845,14 @@ msgid ""
 "bindings are \"used to associate an ACME account with an existing account in "
 "a non-ACME system, such as a CA customer database."
 msgstr ""
-"EAB（外部帐户绑定）包含将 ACME 帐户绑定或映射到 CA 已知的其他帐户所需的信息。"
-"<br/>外部帐户绑定“用于将 ACME 帐户与非 ACME 系统中的现有帐户相关联，例如 CA "
-"客户数据库。"
+"EAB（外部帐户绑定）包含将 ACME 帐户绑定或映射到 CA 已知的其他帐户所需的信息。<br/>外部帐户绑定“用于将 ACME 帐户与非 ACME "
+"系统中的现有帐户相关联，例如 CA 客户数据库。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1250
 msgid ""
 "ECH (Encrypted Client Hello) is a TLS extension that allows a client to "
 "encrypt the first part of its ClientHello message."
-msgstr ""
-"ECH（Encrypted Client Hello）是一个 TLS 扩展，它允许客户端加密其 ClientHello "
-"信息的第一部分。"
+msgstr "ECH（Encrypted Client Hello）是一个 TLS 扩展，它允许客户端加密其 ClientHello 信息的第一部分。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1265
 #: htdocs/luci-static/resources/view/homeproxy/server.js:835
@@ -954,10 +891,6 @@ msgstr "前置数据默认发送在路径而不是标头中。"
 msgid "Edit nodes"
 msgstr "修改节点"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:677
-msgid "Effective multipath parameters"
-msgstr "生效的多路径参数"
-
 #: htdocs/luci-static/resources/view/homeproxy/server.js:612
 msgid "Email"
 msgstr "Email"
@@ -976,11 +909,10 @@ msgstr "启用"
 #: htdocs/luci-static/resources/view/homeproxy/server.js:371
 msgid ""
 "Enable 0-RTT QUIC connection handshake on the client side. This is not "
-"impacting much on the performance, as the protocol is fully multiplexed.<br/"
-">Disabling this is highly recommended, as it is vulnerable to replay attacks."
-msgstr ""
-"在客户端启用 0-RTT QUIC 连接握手。由于协议是完全复用的，这对性能影响不大。"
-"<br/>强烈建议禁用此功能，因为它容易受到重放攻击。"
+"impacting much on the performance, as the protocol is fully "
+"multiplexed.<br/>Disabling this is highly recommended, as it is vulnerable "
+"to replay attacks."
+msgstr "在客户端启用 0-RTT QUIC 连接握手。由于协议是完全复用的，这对性能影响不大。<br/>强烈建议禁用此功能，因为它容易受到重放攻击。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:877
 #: htdocs/luci-static/resources/view/homeproxy/server.js:370
@@ -1031,8 +963,8 @@ msgid ""
 "Enable sing-box API and dashboard.<br/><strong style=\"color:red\">Warning: "
 "The API will be accessible to all devices on the LAN.</strong>"
 msgstr ""
-"启用 sing-box API 和面板。<br/><strong style=\"color:red\">警告：API 将对局域"
-"网内所有设备开放访问。</strong>"
+"启用 sing-box API 和面板。<br/><strong style=\"color:red\">警告：API "
+"将对局域网内所有设备开放访问。</strong>"
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:846
 msgid "Enable tcp fast open for listener."
@@ -1047,7 +979,8 @@ msgstr "启用 SUoT 协议，需要服务端支持。与多路复用冲突。"
 msgid "Enable traffic sniffing"
 msgstr "启用流量嗅探"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:681
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2422
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2427
 msgid "Enabled"
 msgstr "已启用"
 
@@ -1125,9 +1058,9 @@ msgstr "附加记录"
 msgid "Failed to generate %s, error: %s."
 msgstr "生成 %s 失败，错误：%s。"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:875
-msgid "Failed to read multipath status: %s"
-msgstr "读取多路径状态失败：%s"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2675
+msgid "Failed to read Multipath status: %s"
+msgstr "读取 Multipath 状态失败：%s"
 
 #: htdocs/luci-static/resources/homeproxy.js:261
 msgid "Failed to upload %s, error: %s."
@@ -1137,7 +1070,7 @@ msgstr "上传 %s 失败，错误：%s。"
 msgid "Fatal"
 msgstr "致命"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:559
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:804
 msgid "Fault"
 msgstr "故障"
 
@@ -1183,7 +1116,7 @@ msgstr "分片 TLS 握手。由于性能较差，请先尝试 <code>%s</code>。
 msgid "Fragment fallback delay"
 msgstr "分片回退延迟"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:743
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2286
 msgid "Frames"
 msgstr "帧数"
 
@@ -1293,8 +1226,8 @@ msgstr "握手服务器地址"
 msgid "Handshake server port"
 msgstr "握手服务器端口"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:689
 #: htdocs/luci-static/resources/view/homeproxy/node.js:631
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2429
 msgid "Handshake timeout"
 msgstr "握手超时"
 
@@ -1307,9 +1240,9 @@ msgstr "标头"
 msgid "Heartbeat interval"
 msgstr "心跳间隔"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:489
-msgid "Hello rejected"
-msgstr "握手请求被拒绝"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:686
+msgid "Handshake rejected"
+msgstr "握手被拒绝"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:55
 #: htdocs/luci-static/resources/view/homeproxy/client.js:57
@@ -1407,7 +1340,8 @@ msgstr "仅 IPv6"
 msgid "IPv6 support"
 msgstr "IPv6 支持"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:581
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:957
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:971
 msgid "Idle"
 msgstr "空闲"
 
@@ -1435,9 +1369,7 @@ msgstr "如果启用，尝试主动连接到目标的 UDP 而不是监听。"
 msgid ""
 "If enabled, for UDP proxy requests addressed to a domain, the original "
 "packet address will be sent in the response instead of the mapped domain."
-msgstr ""
-"如果启用，对于发送到域名的 UDP 代理请求，响应中将发送原始数据包地址而不是映射"
-"的域名。"
+msgstr "如果启用，对于发送到域名的 UDP 代理请求，响应中将发送原始数据包地址而不是映射的域名。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:975
 msgid ""
@@ -1446,14 +1378,14 @@ msgid ""
 msgstr "如果启用，客户端传输即使没有活动连接也会发送 keepalive ping。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:350
-msgid ""
-"If set, the requested domain name will be resolved to IP before routing."
+msgid "If set, the requested domain name will be resolved to IP before routing."
 msgstr "如果设置，请求的域名将在路由前被解析为 IP 地址。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1634
 msgid ""
-"If the dashboard asks for connection settings, fill in: Host = <code>%s</"
-"code>, Port = <code>%s</code>, Secret = your configured secret above."
+"If the dashboard asks for connection settings, fill in: Host = "
+"<code>%s</code>, Port = <code>%s</code>, Secret = your configured secret "
+"above."
 msgstr ""
 "若面板要求填写连接设置，请填入：Host（主机）= <code>%s</code>，Port（端口）= "
 "<code>%s</code>，Secret（密钥）= 上方配置的面板密钥。"
@@ -1463,9 +1395,7 @@ msgstr ""
 msgid ""
 "If the transport doesn't see any activity after a duration of this time (in "
 "seconds), it pings the client to check if the connection is still active."
-msgstr ""
-"如果传输在此时间段（单位：秒）后没有看到任何活动，它会向客户端发送 ping 请求"
-"以检查连接是否仍然活动。"
+msgstr "如果传输在此时间段（单位：秒）后没有看到任何活动，它会向客户端发送 ping 请求以检查连接是否仍然活动。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1229
 msgid ""
@@ -1476,10 +1406,6 @@ msgstr "如果你拥有根证书，使用此选项而不是允许不安全连接
 #: htdocs/luci-static/resources/view/homeproxy/server.js:326
 msgid "Ignore client bandwidth"
 msgstr "忽略客户端带宽"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:623
-msgid "Immediate"
-msgstr "立即"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1448
 msgid "Import"
@@ -1554,10 +1480,6 @@ msgstr "反转"
 msgid "Invert match result."
 msgstr "反转匹配结果"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:744
-msgid "Join count"
-msgstr "加入次数"
-
 #: htdocs/luci-static/resources/view/homeproxy/server.js:775
 msgid "Key path"
 msgstr "证书路径"
@@ -1576,30 +1498,20 @@ msgstr "LAN IP 策略"
 msgid "Label"
 msgstr "标签"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:690
-msgid "Last activation"
-msgstr "最近一次激活"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:558
-msgid "Last recorded leg event"
-msgstr "最近记录的链路事件"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:802
+msgid "Latest leg event"
+msgstr "最近的 leg 事件"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1136
 msgid "Latest untagged response"
 msgstr "最近的未标记响应"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:777
-msgid "Leg parameters and counters"
-msgstr "链路参数与计数器"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:899
 #: htdocs/luci-static/resources/view/homeproxy/server.js:392
 msgid ""
 "Legacy protocol support (VMess MD5 Authentication) is provided for "
 "compatibility purposes only, use of alterId > 1 is not recommended."
-msgstr ""
-"提供旧协议支持（VMess MD5 身份验证）仅出于兼容性目的，不建议使用 alterId > "
-"1。"
+msgstr "提供旧协议支持（VMess MD5 身份验证）仅出于兼容性目的，不建议使用 alterId > 1。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:327
 msgid "Less compatibility and sometimes better performance."
@@ -1649,10 +1561,6 @@ msgstr "监听接口"
 msgid "Listen port"
 msgstr "监听端口"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:693
-msgid "Live buffers"
-msgstr "实时缓冲区"
-
 #: htdocs/luci-static/resources/view/homeproxy/status.js:189
 msgid "Loading"
 msgstr "加载中"
@@ -1660,14 +1568,6 @@ msgstr "加载中"
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1349
 msgid "Local"
 msgstr "本地"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:739
-msgid "Local TX bandwidth"
-msgstr "本地发送带宽"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:740
-msgid "Local TX share"
-msgstr "本地发送占比"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1052
 msgid "Local address"
@@ -1715,7 +1615,8 @@ msgstr "伪装"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1282
 msgid ""
-"Match IP CIDR with query response. Current rule will be skipped if not match."
+"Match IP CIDR with query response. Current rule will be skipped if not "
+"match."
 msgstr "使用查询响应匹配 IP CIDR。如果不匹配，则跳过当前规则。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:833
@@ -1850,15 +1751,9 @@ msgstr "最大连接数"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1129
 msgid ""
-"Maximum multiplexed streams in a connection before opening a new connection."
-"<br/>Conflict with <code>%s</code> and <code>%s</code>."
-msgstr ""
-"在打开新连接之前，连接中的最大多路复用流数量。与 <code>%s</code> 和 "
-"<code>%s</code> 冲突。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:687
-msgid "Maximum reorder buffer"
-msgstr "最大重排缓冲区"
+"Maximum multiplexed streams in a connection before opening a new "
+"connection.<br/>Conflict with <code>%s</code> and <code>%s</code>."
+msgstr "在打开新连接之前，连接中的最大多路复用流数量。与 <code>%s</code> 和 <code>%s</code> 冲突。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:616
 msgid "Maximum reorder bytes"
@@ -1922,26 +1817,31 @@ msgstr "多路径 TCP（MPTCP）"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:456
 msgid "Multipath"
-msgstr "多路径"
+msgstr "Multipath"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:854
 #: root/usr/share/luci/menu.d/luci-app-homeproxy.json:46
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2573
 msgid "Multipath Status"
-msgstr "多路径状态"
+msgstr "Multipath 状态"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:860
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2586
 msgid "Multipath outbound"
-msgstr "多路径出站"
+msgstr "Multipath 出站"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:877
-msgid "Multipath status data is stale."
-msgstr "多路径状态数据已过期。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "The installed sing-box (%s) has no Multipath support. Multipath nodes need the singbox-multipath build of sing-box on this device; the sing-box package from the OpenWrt feeds cannot run them."
-msgstr "已安装的 sing-box（%s）不支持 Multipath。Multipath 节点需要在本设备安装 singbox-multipath 版本的 sing-box，OpenWrt 软件源中的 sing-box 无法运行。"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2677
+msgid "Multipath status is out of date."
+msgstr "Multipath 状态已过期。"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2683
+msgid ""
+"The installed sing-box (%s) is a build without Multipath. Multipath nodes "
+"run on the singbox-multipath build of sing-box."
+msgstr ""
+"已安装的 sing-box（%s）不含 Multipath。Multipath 节点需要 singbox-multipath 版本的 sing-box。"
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2683
 msgid "unknown version"
 msgstr "未知版本"
 
@@ -1992,18 +1892,19 @@ msgstr "New Reno"
 msgid "No TCP transport, plain HTTP is merged into the HTTP transport."
 msgstr "无 TCP 传输层, 纯 HTTP 已合并到 HTTP 传输层。"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:717
-msgid "No active flows in the latest sample."
-msgstr "最近一次采样中没有活动流。"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1825
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2160
+msgid "No traffic in the latest sample."
+msgstr "最新采样中没有流量。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:945
 #: htdocs/luci-static/resources/view/homeproxy/server.js:415
 msgid "No additional encryption support: It's basically duplicate encryption."
 msgstr "无额外加密支持：它基本上是重复加密。"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:880
-msgid "No multipath status data is available."
-msgstr "暂无可用的多路径状态数据。"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2591
+msgid "No Multipath status to show."
+msgstr "暂无 Multipath 状态。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1575
 msgid "No subscription available"
@@ -2048,11 +1949,12 @@ msgstr "混淆密码"
 msgid "Obfuscate type"
 msgstr "混淆类型"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:551
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:797
 msgid "Occurrences"
-msgstr "累计发生次数"
+msgstr "累计次数"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:580
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:951
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:979
 msgid "Offline"
 msgstr "离线"
 
@@ -2141,7 +2043,7 @@ msgstr "密码"
 msgid "Path"
 msgstr "路径"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:488
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:685
 msgid "Peer closed"
 msgstr "对端关闭"
 
@@ -2217,27 +2119,13 @@ msgstr "优先 IPv4"
 msgid "Prefer IPv6"
 msgstr "优先 IPv6"
 
-#: htdocs/luci-static/resources/view/homeproxy/node.js:534
-#: htdocs/luci-static/resources/view/homeproxy/node.js:551
-msgid "Preferred leg"
-msgstr "首选链路"
-
 #: htdocs/luci-static/resources/view/homeproxy/node.js:602
 msgid "Preferred leg bandwidth"
-msgstr "首选链路带宽"
+msgstr "首选 leg 带宽"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:575
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:671
-msgid "Preferred only"
-msgstr "仅首选链路"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:626
-msgid "Preferred queue"
-msgstr "首选链路队列"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:502
-msgid "Primary handshake response"
-msgstr "主链路握手响应"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:700
+msgid "First handshake reply"
+msgstr "首个握手回复"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:834
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1059
@@ -2273,6 +2161,7 @@ msgstr "进程路径（正则表达式）"
 #: htdocs/luci-static/resources/view/homeproxy/node.js:675
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1107
 #: htdocs/luci-static/resources/view/homeproxy/server.js:250
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1557
 msgid "Protocol"
 msgstr "协议"
 
@@ -2362,21 +2251,9 @@ msgstr "QUIC 流接收窗口"
 msgid "Query type"
 msgstr "请求类型"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:686
-msgid "Queue"
-msgstr "队列"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:742
-msgid "Queue backlog"
-msgstr "队列积压"
-
 #: htdocs/luci-static/resources/view/homeproxy/node.js:596
 msgid "Queue frames"
 msgstr "队列帧数"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:779
-msgid "Queue utilization: %s"
-msgstr "队列利用率：%s"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1229
 msgid "RCode"
@@ -2411,18 +2288,6 @@ msgstr "REALITY 标识符"
 msgid "RUNNING"
 msgstr "运行中"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:660
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:665
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:750
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:753
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:799
-msgid "RX %s"
-msgstr "接收 %s"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:673
-msgid "RX aggregation observed"
-msgstr "检测到接收聚合"
-
 #: htdocs/luci-static/resources/view/homeproxy/node.js:821
 msgid "Random version will be used if empty."
 msgstr "如留空，则使用随机版本。"
@@ -2431,7 +2296,7 @@ msgstr "如留空，则使用随机版本。"
 msgid "Rate measurement window in seconds."
 msgstr "速率测量窗口，单位为秒。"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:552
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:798
 msgid "Recorded at"
 msgstr "记录时间"
 
@@ -2480,21 +2345,13 @@ msgstr "移除 %s 个节点"
 msgid "Remove all nodes from subscriptions"
 msgstr "移除所有订阅节点"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:696
-msgid "Reorder buffered"
-msgstr "重排缓冲"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:687
+msgid "Leg stalled"
+msgstr "leg 停滞"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:695
-msgid "Replay pending"
-msgstr "待重放"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:490
-msgid "Replay timeout"
-msgstr "重放超时"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:506
-msgid "Replay watchdog"
-msgstr "重放看门狗"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:704
+msgid "Stall check"
+msgstr "停滞检测"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1217
 msgid "Reply with REFUSED"
@@ -2523,11 +2380,6 @@ msgstr "资源管理"
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1151
 msgid "Respond"
 msgstr "响应"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:578
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:775
-msgid "Retrying"
-msgstr "重试中"
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:880
 msgid "Reuse address"
@@ -2645,41 +2497,38 @@ msgstr "保存当前设置"
 msgid "Save subscriptions settings"
 msgstr "保存订阅设置"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:741
-msgid "Scheduler weight"
-msgstr "调度权重"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:698
+msgid "Joining: attach"
+msgstr "加入：接入"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:501
-msgid "Secondary attach"
-msgstr "加速链路接入"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:696
+msgid "Joining: dial"
+msgstr "加入：拨号"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:499
-msgid "Secondary dial"
-msgstr "加速链路拨号"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:500
-msgid "Secondary handshake"
-msgstr "加速链路握手"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js:542
-#: htdocs/luci-static/resources/view/homeproxy/node.js:552
-msgid "Secondary leg"
-msgstr "辅助链路"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:697
+msgid "Joining: handshake"
+msgstr "加入：握手"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:609
 msgid "Secondary leg bandwidth"
-msgstr "辅助链路带宽"
+msgstr "辅助 leg 带宽"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:621
 msgid "Secondary leg replay bytes"
-msgstr "辅助链路重放字节数"
+msgstr "辅助 leg 重放字节数"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:626
 msgid "Secondary leg replay timeout"
-msgstr "辅助链路重放超时"
+msgstr "辅助 leg 重放超时"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1164
 #: htdocs/luci-static/resources/view/homeproxy/server.js:156
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1242
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1252
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1554
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1635
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2473
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2476
 msgid "Server"
 msgstr "服务器"
 
@@ -2701,8 +2550,7 @@ msgstr "服务器设置"
 msgid "Service Status"
 msgstr "服务状态"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:549
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:721
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:795
 msgid "Session"
 msgstr "会话"
 
@@ -2723,9 +2571,9 @@ msgstr "ShadowTLS 版本"
 msgid "Shadowsocks"
 msgstr "Shadowsocks"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:664
-msgid "Since process start"
-msgstr "进程启动以来"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2441
+msgid "Traffic since start"
+msgstr "启动以来流量"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:355
 msgid "Sniff the application protocol and domain for routing."
@@ -2738,11 +2586,12 @@ msgstr "嗅探到的客户端类型（QUIC 客户端类型或 SSH 客户端名�
 #: htdocs/luci-static/resources/view/homeproxy/client.js:618
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1097
 msgid ""
-"Sniffed protocol, see <a target=\"_blank\" href=\"https://sing-"
-"box.sagernet.org/configuration/route/sniff/\">Sniff</a> for details."
+"Sniffed protocol, see <a target=\"_blank\" "
+"href=\"https://sing-box.sagernet.org/configuration/route/sniff/\">Sniff</a> "
+"for details."
 msgstr ""
-"嗅探协议，具体参见 <a target=\"_blank\" href=\"https://sing-box.sagernet.org/"
-"configuration/route/sniff/\">Sniff</a>。"
+"嗅探协议，具体参见 <a target=\"_blank\" "
+"href=\"https://sing-box.sagernet.org/configuration/route/sniff/\">Sniff</a>。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:465
 #: htdocs/luci-static/resources/view/homeproxy/server.js:185
@@ -2798,18 +2647,15 @@ msgid ""
 "frame, so if there is no other traffic on the connection, the health check "
 "will be executed every interval."
 msgstr ""
-"如果连接上没有收到任何帧，指定一段时间（单位：秒）后将使用 PING 帧执行健康检"
-"查。<br/>需要注意的是，PING 响应被视为已接收的帧，因此如果连接上没有其他流"
-"量，则健康检查将在每个间隔执行一次。"
+"如果连接上没有收到任何帧，指定一段时间（单位：秒）后将使用 PING 帧执行健康检查。<br/>需要注意的是，PING "
+"响应被视为已接收的帧，因此如果连接上没有其他流量，则健康检查将在每个间隔执行一次。"
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:422
 #: htdocs/luci-static/resources/view/homeproxy/server.js:457
 msgid ""
 "Specifies the time (in seconds) until idle clients should be closed with a "
 "GOAWAY frame. PING frames are not considered as activity."
-msgstr ""
-"指定闲置客户端应在多长时间（单位：秒）内使用 GOAWAY 帧关闭。PING 帧不被视为活"
-"动。"
+msgstr "指定闲置客户端应在多长时间（单位：秒）内使用 GOAWAY 帧关闭。PING 帧不被视为活动。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:956
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1012
@@ -2819,8 +2665,7 @@ msgid ""
 "frame is not received within the specified timeout duration, the connection "
 "will be closed."
 msgstr ""
-"指定发送 PING 帧后，在指定的超时时间（单位：秒）内必须接收到响应。<br/>如果在"
-"指定的超时时间内没有收到 PING 帧的响应，则连接将关闭。"
+"指定发送 PING 帧后，在指定的超时时间（单位：秒）内必须接收到响应。<br/>如果在指定的超时时间内没有收到 PING 帧的响应，则连接将关闭。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:267
 msgid ""
@@ -2828,16 +2673,11 @@ msgid ""
 "commas."
 msgstr "指定需要被代理的目标端口。多个端口必须用逗号隔开。"
 
-#: htdocs/luci-static/resources/view/homeproxy/node.js:535
-msgid "Stable low-latency node used before aggregation is activated."
-msgstr "启用聚合前使用的稳定低延迟节点。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:547
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:793
 msgid "Stage"
 msgstr "阶段"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:576
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:773
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:967
 msgid "Standby"
 msgstr "待命"
 
@@ -2875,9 +2715,7 @@ msgstr "更新成功。"
 msgid ""
 "Support Hysteria, Shadowsocks, Trojan, v2rayN (VMess), and XTLS (VLESS) "
 "online configuration delivery standard."
-msgstr ""
-"支持 Hysteria、Shadowsocks、Trojan、v2rayN（VMess）和 XTLS（VLESS）在线配置交"
-"付标准。"
+msgstr "支持 Hysteria、Shadowsocks、Trojan、v2rayN（VMess）和 XTLS（VLESS）在线配置交付标准。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:182
 msgid ""
@@ -2904,11 +2742,7 @@ msgstr "系统 DNS"
 msgid "TCP"
 msgstr "TCP"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:681
-msgid "TCP Fast Open"
-msgstr "TCP Fast Open"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:652
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1807
 msgid "TCP connections"
 msgstr "TCP 连接数"
 
@@ -2958,29 +2792,16 @@ msgstr "不强制执行 TLS。如未配置 TLS，将使用纯 HTTP 1.1。"
 msgid "TLS record fragment"
 msgstr "TLS 记录分片"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:743
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2287
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2287
 msgid "TX %d · RX %d"
 msgstr "发送 %d · 接收 %d"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:661
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:666
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:751
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:754
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:798
-msgid "TX %s"
-msgstr "发送 %s"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:672
-msgid "TX aggregating"
-msgstr "发送聚合中"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:981
 msgid ""
 "Tag of a another server to resolve the domain name in the address. Required "
 "if address contains domain."
-msgstr ""
-"用于解析本 DNS 服务器的域名的另一个 DNS 服务器的标签。如果服务器地址包括域名"
-"则必须。"
+msgstr "用于解析本 DNS 服务器的域名的另一个 DNS 服务器的标签。如果服务器地址包括域名则必须。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1020
 msgid "Tag of an outbound for connecting to the dns server."
@@ -3000,7 +2821,8 @@ msgstr "目标出站标签。"
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:327
 msgid ""
-"Tell the client to use the BBR flow control algorithm instead of Hysteria CC."
+"Tell the client to use the BBR flow control algorithm instead of Hysteria "
+"CC."
 msgstr "让客户端使用 BBR 流控算法。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:189
@@ -3057,64 +2879,47 @@ msgstr "DNS 服务器的地址。"
 #: htdocs/luci-static/resources/view/homeproxy/server.js:679
 msgid ""
 "The alternate port to use for the ACME HTTP challenge; if non-empty, this "
-"port will be used instead of 80 to spin up a listener for the HTTP challenge."
-msgstr ""
-"用于 ACME HTTP 质询的备用端口；如果非空，将使用此端口而不是 80 来启动 HTTP 质"
-"询的侦听器。"
+"port will be used instead of 80 to spin up a listener for the HTTP "
+"challenge."
+msgstr "用于 ACME HTTP 质询的备用端口；如果非空，将使用此端口而不是 80 来启动 HTTP 质询的侦听器。"
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:685
 msgid ""
 "The alternate port to use for the ACME TLS-ALPN challenge; the system must "
 "forward 443 to this port for challenge to succeed."
-msgstr ""
-"用于 ACME TLS-ALPN 质询的备用端口； 系统必须将 443 转发到此端口以使质询成功。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:522
-msgid ""
-"The booster did not make replay progress before the watchdog expired. The "
-"connection continues on the preferred leg."
-msgstr "加速链路在看门狗超时前没有取得重放进展。连接将继续使用优选链路。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:516
-msgid ""
-"The booster reached the server after the control session had already closed. "
-"This is expected for some short connections because leg1 is established "
-"asynchronously."
-msgstr ""
-"加速链路到达服务器时，控制会话已经关闭。由于 leg1 是异步建立的，部分短连接出"
-"现此事件属于正常现象。"
+msgstr "用于 ACME TLS-ALPN 质询的备用端口； 系统必须将 443 转发到此端口以使质询成功。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:598
 msgid ""
 "The default rule uses the following matching logic:<br/><code>(domain || "
 "domain_suffix || domain_keyword || domain_regex || ip_cidr || "
-"ip_is_private)</code> &&<br/><code>(port || port_range)</code> &&<br/"
-"><code>(source_ip_cidr || source_ip_is_private)</code> &&<br/"
-"><code>(source_port || source_port_range)</code> &&<br/><code>other fields</"
-"code>.<br/>Additionally, included rule sets can be considered merged rather "
-"than as a single rule sub-item."
+"ip_is_private)</code> &&<br/><code>(port || port_range)</code> "
+"&&<br/><code>(source_ip_cidr || source_ip_is_private)</code> "
+"&&<br/><code>(source_port || source_port_range)</code> &&<br/><code>other "
+"fields</code>.<br/>Additionally, included rule sets can be considered merged "
+"rather than as a single rule sub-item."
 msgstr ""
-"默认规则使用以下匹配逻辑：<br/><code>(domain || domain_suffix || "
-"domain_keyword || domain_regex || ip_cidr || ip_is_private)</code> &&<br/"
-"><code>(port || port_range)</code> &&<br/><code>(source_ip_cidr || "
+"默认规则使用以下匹配逻辑：<br/><code>(domain || domain_suffix || domain_keyword || "
+"domain_regex || ip_cidr || ip_is_private)</code> &&<br/><code>(port || "
+"port_range)</code> &&<br/><code>(source_ip_cidr || "
 "source_ip_is_private)</code> &&<br/><code>(source_port || "
-"source_port_range)</code> &&<br/><code>其他字段</code>。此外，包含的所有规则"
-"集会被合并而不是独立生效。"
+"source_port_range)</code> &&<br/><code>其他字段</code>。此外，包含的所有规则集会被合并而不是独立生效。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1068
 msgid ""
 "The default rule uses the following matching logic:<br/><code>(domain || "
 "domain_suffix || domain_keyword || domain_regex)</code> &&<br/><code>(port "
-"|| port_range)</code> &&<br/><code>(source_ip_cidr || source_ip_is_private)</"
-"code> &&<br/><code>(source_port || source_port_range)</code> &&<br/"
-"><code>other fields</code>.<br/>Additionally, included rule sets can be "
-"considered merged rather than as a single rule sub-item."
+"|| port_range)</code> &&<br/><code>(source_ip_cidr || "
+"source_ip_is_private)</code> &&<br/><code>(source_port || "
+"source_port_range)</code> &&<br/><code>other "
+"fields</code>.<br/>Additionally, included rule sets can be considered merged "
+"rather than as a single rule sub-item."
 msgstr ""
-"默认规则使用以下匹配逻辑：<br/><code>(domain || domain_suffix || "
-"domain_keyword || domain_regex)</code> &&<br/><code>(port || port_range)</"
-"code> &&<br/><code>(source_ip_cidr || source_ip_is_private)</code> &&<br/"
-"><code>(source_port || source_port_range)</code> &&<br/><code>其他字段</"
-"code>。此外，包含的所有规则集会被合并而不是独立生效。"
+"默认规则使用以下匹配逻辑：<br/><code>(domain || domain_suffix || domain_keyword || "
+"domain_regex)</code> &&<br/><code>(port || port_range)</code> "
+"&&<br/><code>(source_ip_cidr || source_ip_is_private)</code> "
+"&&<br/><code>(source_port || source_port_range)</code> "
+"&&<br/><code>其他字段</code>。此外，包含的所有规则集会被合并而不是独立生效。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:220
 msgid ""
@@ -3149,11 +2954,11 @@ msgstr "当 TLS 分段无法自动确定等待时间时使用的回退值（单�
 msgid "The idle timeout in seconds."
 msgstr "空闲超时时间（单位：秒）。"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:525
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:727
 msgid ""
-"The leg failed during transport I/O. Use the stage and destination below to "
-"identify the affected operation."
-msgstr "链路在传输 I/O 过程中失败。可根据下方阶段和目标定位受影响的操作。"
+"Reading or writing on this leg failed. The stage and destination below show "
+"where."
+msgstr "这条 leg 读写失败。下方的阶段和目标指出了出错的位置。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1583
 msgid "The listen port for sing-box API and dashboard."
@@ -3207,14 +3012,11 @@ msgstr "PEM 格式的 ECH 配置路径。如果为空，将尝试从 DNS 加载�
 msgid "The path to the server certificate, in PEM format."
 msgstr "服务端证书路径，需要 PEM 格式。"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:514
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:712
 msgid ""
-"The peer closed this leg. This commonly appears when a short connection "
-"ends; investigate the underlying outbound only if the count rises while "
-"active traffic stalls."
-msgstr ""
-"对端关闭了此链路。短连接结束时经常会出现此事件；仅当活动流量停滞且计数持续上"
-"升时，才需要排查底层出站。"
+"The other end closed this leg, as it does when a short connection ends. A "
+"count that keeps rising while traffic stalls points at the leg's node."
+msgstr "对端关闭了这条 leg，短连接结束时就会这样。如果次数持续上升、同时流量停滞，问题在这条 leg 的节点上。"
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:199
 msgid "The port must be unique."
@@ -3236,19 +3038,11 @@ msgstr "服务端私钥，需要 PEM 格式。"
 msgid "The server public key, in PEM format."
 msgstr "服务端公钥，需要 PEM 格式。"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:518
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:722
 msgid ""
-"The server rejected this leg but did not provide a reason. Upgrade the "
-"server binary to obtain a detailed rejection reason."
-msgstr "服务器拒绝了此链路，但未提供原因。升级服务端二进制可获得详细拒绝原因。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:520
-msgid ""
-"The server rejected this leg during the multipath handshake. The message "
-"above contains the server-provided reason when available."
-msgstr ""
-"服务器在 multipath 握手期间拒绝了此链路。如果服务端提供了原因，会显示在上方消"
-"息中。"
+"The server rejected this leg in the handshake; the message above gives its "
+"reason."
+msgstr "服务器在握手时拒绝了这条 leg，原因见上方消息。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:463
 msgid ""
@@ -3274,40 +3068,27 @@ msgid ""
 "The timeout (in seconds) that after performing a keepalive check, the client "
 "will wait for activity. If no activity is detected, the connection will be "
 "closed."
-msgstr ""
-"经过一段时间（单位：秒）之后，客户端将执行 keepalive 检查并等待活动。如果没有"
-"检测到任何活动，则会关闭连接。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js:410
-msgid "The two multipath legs must use different nodes."
-msgstr "两条多路径链路必须使用不同节点。"
+msgstr "经过一段时间（单位：秒）之后，客户端将执行 keepalive 检查并等待活动。如果没有检测到任何活动，则会关闭连接。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1199
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1548
 msgid ""
 "This is <strong>DANGEROUS</strong>, your traffic is almost like "
 "<strong>PLAIN TEXT</strong>! Use at your own risk!"
-msgstr ""
-"这是危险行为，您的流量将几乎等同于<strong>明文</strong>！使用风险自负！"
+msgstr "这是危险行为，您的流量将几乎等同于<strong>明文</strong>！使用风险自负！"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:873
 msgid ""
 "This is the TUIC port of the UDP over TCP protocol, designed to provide a "
 "QUIC stream based UDP relay mode that TUIC does not provide."
-msgstr ""
-"这是 TUIC 的 UDP over TCP 协议移植， 旨在提供 TUIC 不提供的基于 QUIC 流的 "
-"UDP 中继模式。"
+msgstr "这是 TUIC 的 UDP over TCP 协议移植， 旨在提供 TUIC 不提供的基于 QUIC 流的 UDP 中继模式。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:190
 #: htdocs/luci-static/resources/view/homeproxy/client.js:225
 msgid "ThreatBook Public DNS (117.50.10.10)"
 msgstr "微步在线公共 DNS（117.50.10.10）"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:625
-msgid "Throughput"
-msgstr "吞吐率"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:491
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:688
 msgid "Timeout"
 msgstr "超时"
 
@@ -3319,48 +3100,30 @@ msgstr "UDP 连接的超时时间。<br/>设置比入站的 UDP 超时更大的�
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:491
 msgid ""
-"To be compatible with Xray-core, set this to <code>Sec-WebSocket-Protocol</"
-"code>."
-msgstr ""
-"要与 Xray-core 兼容，请将其设置为 <code>Sec-WebSocket-Protocol</code>。"
+"To be compatible with Xray-core, set this to "
+"<code>Sec-WebSocket-Protocol</code>."
+msgstr "要与 Xray-core 兼容，请将其设置为 <code>Sec-WebSocket-Protocol</code>。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:294
 msgid ""
 "To enable Tun support, you need to install <code>ip-full</code> and "
 "<code>kmod-tun</code>"
-msgstr ""
-"要启用 Tun 支持，您需要安装 <code>ip-full</code> 和 <code>kmod-tun</code>。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:783
-msgid "Top 10 flows by current speed"
-msgstr "按当前速度排序的前 10 个流"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:725
-msgid "Total"
-msgstr "总计"
+msgstr "要启用 Tun 支持，您需要安装 <code>ip-full</code> 和 <code>kmod-tun</code>。"
 
 #: htdocs/luci-static/resources/view/homeproxy/status.js:144
 msgid "Trace"
 msgstr "跟踪"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:657
-msgid "Traffic"
-msgstr "流量"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:624
-msgid "Transferred bytes"
-msgstr "已传输字节数"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:559
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:804
 msgid "Transient"
-msgstr "瞬态事件"
+msgstr "暂时性"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:929
 #: htdocs/luci-static/resources/view/homeproxy/server.js:399
 msgid "Transport"
 msgstr "传输层"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:492
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:689
 msgid "Transport error"
 msgstr "传输错误"
 
@@ -3405,19 +3168,6 @@ msgstr "协议默认值"
 msgid "UDP NAT expiration time"
 msgstr "UDP NAT 过期时间"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:752
-msgid "UDP cumulative traffic"
-msgstr "UDP 累计流量"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:749
-msgid "UDP current speed"
-msgstr "UDP 当前速度"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:680
-#: htdocs/luci-static/resources/view/homeproxy/node.js:550
-msgid "UDP outbound"
-msgstr "UDP 出站"
-
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1334
 msgid "UDP over TCP"
 msgstr "UDP over TCP"
@@ -3460,9 +3210,13 @@ msgstr "URLTest 节点"
 msgid "UUID"
 msgstr "UUID"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:494
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:508
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:583
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:599
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:599
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:691
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:706
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:755
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:958
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:983
 msgid "Unknown"
 msgstr "未知"
 
@@ -3511,13 +3265,24 @@ msgstr "更新时间"
 msgid "Update via proxy"
 msgstr "使用代理更新"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:856
-msgid "Updated %s · process started %s"
-msgstr "更新于 %s · 进程启动于 %s"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2663
+msgid "Updated %s · sing-box started %s"
+msgstr "更新于 %s · sing-box 启动于 %s"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:654
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:724
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:768
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1806
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1886
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2164
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2405
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2410
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2426
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2438
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2446
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2452
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2458
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2461
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2464
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2467
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2500
 msgid "Upload"
 msgstr "上传"
 
@@ -3605,9 +3370,9 @@ msgstr "WAN DNS（从接口获取）"
 msgid "WAN IP Policy"
 msgstr "WAN IP 策略"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:856
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2663
 msgid "Waiting for sing-box status data."
-msgstr "正在等待 sing-box 状态数据。"
+msgstr "等待 sing-box 状态数据。"
 
 #: htdocs/luci-static/resources/view/homeproxy/status.js:147
 msgid "Warn"
@@ -3697,14 +3462,6 @@ msgstr "gRPC 服务名称"
 msgid "gVisor"
 msgstr "gVisor"
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:737
-msgid "leg0 · Preferred"
-msgstr "leg0 · 首选链路"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:737
-msgid "leg1 · Booster"
-msgstr "leg1 · 辅助链路"
-
 #: htdocs/luci-static/resources/homeproxy.js:306
 #: htdocs/luci-static/resources/homeproxy.js:326
 #: htdocs/luci-static/resources/view/homeproxy/client.js:197
@@ -3757,8 +3514,7 @@ msgstr "uTLS 指纹"
 msgid ""
 "uTLS is a fork of \"crypto/tls\", which provides ClientHello fingerprinting "
 "resistance."
-msgstr ""
-"uTLS 是 \"crypto/tls\" 的一个分支，拥有抵抗 ClientHello 指纹识别的能力。"
+msgstr "uTLS 是 \"crypto/tls\" 的一个分支，拥有抵抗 ClientHello 指纹识别的能力。"
 
 #: htdocs/luci-static/resources/view/homeproxy/status.js:68
 msgid "unchecked"
@@ -3831,12 +3587,16 @@ msgid "valid uuid"
 msgstr "有效 uuid"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Active"
-msgstr "活跃"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2475
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2476
+msgid "Under pressure"
+msgstr "紧张"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Dismiss until a new event occurs"
-msgstr "关闭，直到出现新事件"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:808
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:809
+msgid "Hide until the next event"
+msgstr "隐藏，直到下一个事件"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
 msgid "Effective RTT"
@@ -3851,90 +3611,111 @@ msgid "Fallback recovery"
 msgstr "回注恢复"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2479
 msgid "Fresh"
 msgstr "最新"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Last remote failure stage"
-msgstr "最近远端失败阶段"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2316
+msgid "Latest failure at the server"
+msgstr "服务器端最近的失败"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Leg lifecycle"
-msgstr "链路生命周期"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2288
+msgid "Joins and dials"
+msgstr "加入与拨号"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
 msgid "Local TX policy"
 msgstr "本地发送策略"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2475
 msgid "Memory pressure"
 msgstr "内存压力"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2472
 msgid "Memory usage"
 msgstr "内存占用"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2475
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2476
 msgid "Normal"
 msgstr "正常"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Peak 1-second average"
-msgstr "1 秒平均峰值"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2268
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2440
 msgid "Peak 1-second speed"
-msgstr "1 秒速率峰值"
+msgstr "1 秒峰值速率"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
 msgid "Probe health"
 msgstr "探测状态"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Remote sender status"
-msgstr "远端发送侧状态"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2478
+msgid "Server reports"
+msgstr "服务器报告"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2470
 msgid "Reorder buffer"
-msgstr "重排缓冲区"
+msgstr "乱序缓冲"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Sender backpressure"
-msgstr "发送侧反压"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2467
+msgid "Waits for send capacity"
+msgstr "等待发送容量"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
 msgid "Sender replay"
 msgstr "发送侧重放"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1664
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2479
 msgid "Stale"
 msgstr "已过期"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2292
 msgid "UDP traffic"
 msgstr "UDP 流量"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:370
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:956
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:973
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2425
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2478
 msgid "Unavailable"
 msgstr "不可用"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2282
 msgid "Writer state"
 msgstr "写入状态"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "attempts"
-msgstr "尝试"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2289
+msgid "dials"
+msgstr "拨号"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2256
 msgid "average"
 msgstr "平均"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2256
 msgid "jitter"
 msgstr "抖动"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2289
 msgid "joins"
 msgstr "加入"
 
@@ -3943,6 +3724,10 @@ msgid "latest"
 msgstr "最新"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2277
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2280
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2458
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2459
 msgid "peak"
 msgstr "峰值"
 
@@ -3951,14 +3736,18 @@ msgid "range"
 msgstr "范围"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "remote failures"
-msgstr "远端失败"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2289
+msgid "failures at the server"
+msgstr "服务器端失败"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1278
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2259
 msgid "sent"
 msgstr "已发送"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2259
 msgid "timeouts"
 msgstr "超时"
 
@@ -3966,411 +3755,73 @@ msgstr "超时"
 msgid "weight"
 msgstr "权重"
 
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Enable local TX aggregation (upload)"
-msgstr "启用本地发送聚合（上传）"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Local TX aggregation"
-msgstr "本地发送聚合"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Controls client upload only. When enabled, any enabled queue, rate, or byte-count trigger activates aggregation (OR). When disabled, upload data always uses the preferred leg; server downlink and UDP are unchanged."
-msgstr "仅控制客户端上传。开启时，队列、速率、累计字节三个独立条件之间为“或”关系，任一已启用条件满足即可触发聚合。关闭时，上传数据始终使用优选路径；服务端下行和 UDP 不受影响。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Activate on preferred queue"
-msgstr "优选路径队列触发"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Independent OR trigger: activate when the preferred send queue stays at least 80% full for the activation window. All triggers disabled means preferred-only TX."
-msgstr "独立的“或”触发条件：优选路径发送队列占用持续达到 80%，且持续时间达到激活窗口时触发。关闭全部触发条件后，发送数据仅使用优选路径。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Independent OR trigger: average local TX rate per connection, in Mbps. 0 disables this trigger. If empty, sing-box uses 150 unless a non-zero byte-count trigger is configured."
-msgstr "独立的“或”触发条件：每连接的本地平均发送速率，单位 Mbps。0 关闭此条件。留空时，未启用累计字节触发则默认为 150，已启用则默认为 0。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Independent OR trigger: cumulative locally sent bytes per connection. 0 or empty disables this trigger. Accepts bytes or a memory size such as <code>2MB</code>."
-msgstr "独立的“或”触发条件：每连接本地累计发送字节数。0 或留空关闭此条件。支持字节数或 <code>2MB</code> 等大小写法。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Independent OR trigger: cumulative locally sent bytes per connection. 0 disables this trigger."
-msgstr "独立的“或”触发条件：每连接本地累计发送字节数。0 关闭此条件。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Only the byte-count trigger requires this minimum average rate over a complete activation window, in Mbps. 0 or empty removes the rate gate; queue and rate triggers remain independent."
-msgstr "仅累计字节触发需要额外满足完整激活窗口内的最低平均速率，单位 Mbps。0 或留空取消此速率门槛；队列和速率触发仍独立生效。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Rate measurement window and sustained high-queue duration, in seconds. Applies independently to each connection and local sending direction."
-msgstr "速率测量窗口及高队列占用持续时间，单位秒。对每个连接和本地发送方向独立生效。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Additional node for aggregation. It remains available for server downlink when local TX aggregation is disabled."
-msgstr "用于聚合的附加节点。即使关闭本地发送聚合，服务端下行仍可使用该节点。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Preferred leg bandwidth weight"
-msgstr "优选路径带宽权重"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Secondary leg bandwidth weight"
-msgstr "辅助路径带宽权重"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Expected local TX capacity in Mbps, used only as a relative scheduling weight. This does not limit bandwidth."
-msgstr "预计的本地发送容量，单位 Mbps，仅用作相对调度权重，不会限制带宽。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Configured bandwidth hint · normalized weight share · scheduler weight. These guide local TX scheduling; the percentage is not measured traffic share and none of these values imposes a rate limit."
-msgstr "配置的带宽参考值 · 归一化权重占比 · 调度权重。仅用于本地发送调度；百分比不是实测速率占比，这些数值均不限制带宽。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Upload: current backlog / queue capacity (peak backlog). Download: remote current backlog (peak backlog); remote capacity is not shown."
-msgstr "上传：当前积压 / 队列容量（积压峰值）。下载：远端当前积压（积压峰值）；未显示远端队列容量。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Traffic on this leg since process start, including TCP payload and UDP when this child is selected for UDP. Download is RX; upload is TX. Protocol overhead is excluded."
-msgstr "本路径自进程启动以来的累计流量，包含 TCP 载荷及该节点被选为 UDP 出口时的 UDP 流量。下载为 RX，上传为 TX，不含协议封装开销。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Controls client upload only. When disabled, upload data always uses the preferred leg; server downlink and UDP are unchanged. Saved trigger settings are retained while hidden."
-msgstr "仅控制客户端上传。关闭时，上传数据始终使用优选路径；服务端下行和 UDP 不受影响。隐藏触发条件时会保留已保存的设置。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Activation logic: condition 1 OR condition 2 OR condition 3. Any enabled condition can activate aggregation; disabling all three keeps upload on the preferred leg."
-msgstr "触发逻辑：条件 1 或 条件 2 或 条件 3。任意一个已启用的条件满足即可触发聚合；三个条件全部关闭时，上传仅使用优选路径。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Condition 1: preferred queue"
-msgstr "条件 1：优选路径队列"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Condition 2: average TX rate"
-msgstr "条件 2：平均发送速率"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Condition 3: cumulative TX bytes"
-msgstr "条件 3：累计发送字节"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Additional minimum rate for condition 3"
-msgstr "条件 3 的附加最低速率"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Extra requirement for condition 3 only: the byte count and this minimum average rate over a complete activation window must both be satisfied. In Mbps; 0 or empty removes the rate gate. Conditions 1 and 2 remain independent."
-msgstr "仅为条件 3 的附加要求：累计字节数与完整激活窗口内的最低平均速率必须同时满足。单位 Mbps；0 或留空取消此速率门槛。条件 1 和条件 2 仍独立生效。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Multipath scheduling"
-msgstr "Multipath 调度"
-
-msgid "Automatic delivery-based scheduling"
-msgstr "基于交付反馈自动调度"
-
-msgid "Requires singbox-multipath beta5 (protocol v8). Scheduling uses end-to-end delivery feedback, not configured bandwidth weights. Old bandwidth settings are ignored and are no longer generated. Both endpoints must use the same protocol version."
-msgstr "需要 singbox-multipath beta5（协议 v8）。调度依据端到端交付反馈，不再使用手动带宽权重。旧带宽设置会被忽略，不再写入生成配置。两端必须使用相同协议版本。"
-
-msgid "Independent OR trigger: activate when preferred-path in-flight plus local unsent bytes remain at least 80% of the pending-send byte capacity for the activation window. All triggers disabled means preferred-only TX."
-msgstr "独立的“或”触发条件：优选路径在途字节与本地待发送字节之和，在激活窗口内持续达到待发送容量的 80%。所有条件均关闭时，仅通过优选路径发送。"
-
-msgid "Independent OR trigger: activate when the preferred path in-flight plus local unsent bytes remain at least 80% of the configured pending-send byte capacity for the activation window. All triggers disabled means preferred-only TX."
-msgstr "独立的“或”触发条件：优选路径在途字节与本地待发送字节之和，在激活窗口内持续达到待发送容量的 80%。所有条件均关闭时，仅通过优选路径发送。"
-
-msgid "Pending send capacity"
-msgstr "待发送容量"
-
-msgid "Local unsent byte capacity per connection, in chunk-size units. It does not cap whole-path in-flight data. Path scheduling uses measured delivery, with no bandwidth weights."
-msgstr "每条连接的本地待发送容量，以 chunk_size 为单位。不限制整条路径的在途数据。调度依据实际交付反馈，不使用带宽权重。"
-
-msgid "Maximum receive window"
-msgstr "最大接收窗口"
-
-msgid "Local RX byte window, including in-order data awaiting application reads. Empty or 0 derives the ceiling from the shared memory budget: 224 MiB with a 512 MiB budget. Receive storage is allocated only for arriving data. This ceiling and the optional chunk-count ceiling both apply."
-msgstr "本地接收字节窗口，包含等待应用读取的连续数据。留空或 0 时由共享内存预算推导上限：预算为 512 MiB 时上限为 224 MiB。仅为实际到达的数据分配存储。此上限与可选的块数上限同时生效。"
-
-msgid "Additional receive window cap (chunks)"
-msgstr "附加接收窗口上限（块）"
-
-msgid "Optional local RX ceiling in negotiated chunk-size units, not a count of received wire frames. Empty or 0 adds no extra ceiling. Otherwise use 64–65536; the smaller of this byte capacity and the receive-window byte limit applies."
-msgstr "可选的本地接收上限，以协商后的 chunk_size 为单位，不是收到的协议帧数量。留空或 0 表示不附加此上限；否则范围为 64–65536。换算后的字节容量与接收窗口字节上限取较小值。"
-
-msgid "Connection send buffer bytes"
-msgstr "连接发送缓冲区字节数"
-
-msgid "Retained local TX bytes for both legs, released only by the peer cumulative Data ACK. Empty or 0 derives the ceiling from the shared memory budget. This is not a per-path bandwidth limit."
-msgstr "为两条路径保留的本地发送数据，仅在收到对端累计 Data ACK 后释放。留空或 0 时由共享内存预算推导上限。这不是路径带宽限制。"
-
-msgid "Minimum reinjection timeout"
-msgstr "最小重注入超时"
-
-msgid "In seconds. Empty or 0 uses adaptive delivery timing. A stalled path is paused, not automatically disconnected."
-msgstr "单位为秒。留空或 0 时根据交付时延自适应计算。停滞的路径会暂停调度，不会因此自动断开。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Scheduling"
-msgstr "调度方式"
-
-msgid "Both paths share a byte stream, cumulative Data ACK and receive window. Path delivery feedback drives scheduling; manual bandwidth weights are not used."
-msgstr "两条路径共享字节流、累计 Data ACK 和接收窗口。调度依据路径交付反馈，不使用手动带宽权重。"
-
-msgid "Upload preferred only"
-msgstr "上传仅用优选路径"
-
-msgid "Upload aggregation active"
-msgstr "上传聚合已激活"
-
-msgid "Download on leg1"
-msgstr "当前经 leg1 下载"
-
-msgid "Connections using preferred-only local TX. This does not disable server downlink aggregation."
-msgstr "本地发送仅使用优选路径的连接数，不代表服务端下行聚合被关闭。"
-
-msgid "Connections with local TX aggregation activated, even if currently idle."
-msgstr "已激活本地发送聚合的连接数，包含当前空闲的连接。"
-
-msgid "Connections with leg1 receive traffic in the current sample, not a persistent activation count."
-msgstr "当前采样中有 leg1 接收流量的连接数，不是持续记录的激活连接数。"
-
-msgid "No extra chunk cap"
-msgstr "无附加块数上限"
-
-msgid "%d chunks"
-msgstr "%d 块"
-
-msgid "Send history / Recovery floor"
-msgstr "发送历史 / 恢复时延下限"
-
 msgid "Adaptive"
 msgstr "自适应"
 
 msgid "Connection send history"
 msgstr "连接发送历史"
 
-msgid "Reinjection"
-msgstr "重注入"
-
 msgid "peak flow"
 msgstr "单连接峰值"
 
-msgid "Path in-flight data"
-msgstr "路径在途数据"
+msgid "Waiting for a sample"
+msgstr "等待样本"
 
-msgid "Remote delivery estimate"
-msgstr "远端交付估计"
-
-msgid "No delivery sample"
-msgstr "暂无交付样本"
-
-msgid "Historical totals only"
-msgstr "仅保留历史统计"
+msgid "Totals of closed connections"
+msgstr "已关闭连接的累计"
 
 msgid "%s (stale)"
 msgstr "%s（已过期）"
 
-msgid "Each direction: logical bytes accepted but not yet Data-ACKed, including both paths and unsent data. Current is summed across active connections. Peak is the maximum of sampled node totals and observed per-connection peaks since process start; it is not an exact continuous aggregate high-water mark. Download is remote telemetry."
-msgstr "各方向：已接受但尚未收到 Data ACK 的逻辑字节，包含两条路径及待发送数据。当前值为活跃连接之和；峰值取进程启动以来节点采样总量与各连接已观测峰值的最大值，并非连续精确测得的聚合峰值。下行数据来自远端遥测。"
-
-msgid "Each direction: reinjected bytes / reinjected mappings / path stall detections. Recovery can use either available path; these are not packet loss counters."
-msgstr "各方向：重注入字节数 / 重注入映射数 / 检测到路径停滞的次数。恢复可使用任一可用路径；这些不是网络丢包计数。"
-
-msgid "Out-of-order receive storage: bytes / 16 KiB pages. Current is summed across active connections. Each peak is the largest per-connection peak among currently active connections; it may disappear when a connection closes. Byte and page peaks may occur at different times. Pages are not wire frames."
-msgstr "乱序接收存储：字节数 / 16 KiB 页数。当前值为活跃连接之和；峰值是当前活跃连接各自峰值中的最大值，连接关闭后可能下降。字节峰值与页数峰值可能不在同一时刻出现。页数不是协议帧数。"
-
-msgid "Remote telemetry availability and freshness. With no active sample, historical totals may remain. Stale values are retained and marked, not treated as live measurements. Timestamp: last received update."
-msgstr "远端遥测的可用性和新鲜度。没有活跃样本时仍可能保留历史统计。过期值会保留并标记，不作为实时测量。时间戳表示最近收到更新的时间。"
-
-msgid "Scheduling uses bytes outstanding through the whole child path and peer-observed delivery rate. No configured bandwidth ratio or rate limit is applied."
-msgstr "调度依据整条子路径的在途字节以及对端观测的交付速率，不使用手动配置的带宽比例或速率上限。"
-
-msgid "Remote sender estimate: sum of path delivery rates across active connections · largest smoothed DATA delivery RTT · smallest recorded DATA delivery RTT. These are scheduler observations, not configured bandwidth, physical ping latency, or packet-loss measurements."
-msgstr "远端发送侧估计：活跃连接的路径交付速率之和 · 最大平滑 DATA 交付 RTT · 最小已记录 DATA 交付 RTT。这些是调度器观测值，不是配置带宽、物理 ping 延迟或丢包率。"
-
-msgid "Each direction: bytes assigned to this path but not yet covered by a whole-path receipt, including child transport buffers. Current is summed across active connections. Peak is the maximum of sampled node totals and observed per-connection peaks since process start. This is not local queue utilization. Download is remote telemetry."
-msgstr "各方向：已分配到此路径但尚未获整条路径收讫确认的字节，包括子传输缓冲区。当前值为活跃连接之和；峰值取进程启动以来节点采样总量与各连接已观测峰值的最大值。这不是本地队列利用率。下行数据来自远端遥测。"
-
-msgid "Each direction: bytes currently held by writers, summed across connections / longest current write-blocked duration among active connections. Download is reported by the remote sender."
-msgstr "各方向：各连接写入器当前持有的总字节数 / 活跃连接中当前最长的写入阻塞时间。下行数据由远端发送侧报告。"
-
-msgid "Path delivery stalled. The sender can reinject missing byte ranges on another available path; a timing stall alone does not close the leg."
-msgstr "路径交付停滞。发送侧可在另一条可用路径上重注入缺失的字节范围；仅时延停滞不会关闭路径。"
-
-msgid "Unsupported status schema: %s. This page requires singbox-multipath beta5 status schema 3; upgrade sing-box and restart HomeProxy."
-msgstr "不支持的状态格式：%s。此页面需要 singbox-multipath beta5 的状态格式 3；请升级 sing-box 并重启 HomeProxy。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Requires the updated singbox-multipath beta5 (protocol v9) on both endpoints. Legacy bandwidth settings are ignored."
-msgstr "两端均需要更新后的 singbox-multipath beta5（协议 v9）。旧带宽设置会被忽略。"
+msgid ""
+"Data of a connection on this leg went unacknowledged too long. The "
+"connection dropped the leg, resent the data on its other legs and dials the "
+"leg again."
+msgstr "某条连接在这条 leg 上的数据太久没有得到确认。该连接撤下了这条 leg，把数据在其他 leg 上重发，并重新拨号。"
 
 msgid "Multipath transport"
 msgstr "Multipath 传输"
 
 msgid "Service shutdown"
-msgstr "服务关闭"
+msgstr "服务停止"
 
-msgid "Local application endpoint"
-msgstr "本端业务连接"
+msgid "Application on this side"
+msgstr "本端应用"
 
-msgid "Remote application endpoint"
-msgstr "对端业务连接"
+msgid "Application on the other side"
+msgstr "对端应用"
 
-msgid "Unattributed"
-msgstr "来源未确认"
-
-msgid "Confirmed application-endpoint closures are hidden. Unattributed events remain visible; the destination identifies the affected flow, not the cause. Occurrences includes hidden events."
-msgstr "已确认由业务端引起的关闭不会显示。来源未确认的事件仍保留；目标地址表示受影响的流，不代表故障来源。事件次数包含已隐藏事件。"
+msgid ""
+"Shows events of the leg itself; closures by the applications at either end "
+"only add to the count. The destination is the connection the event happened "
+"on."
+msgstr "这里显示 leg 自身的事件；两端应用关闭连接只计入次数。目标是事件发生时所在的连接。"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Remote scheduler estimate"
-msgstr "远端调度器估计"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2261
+msgid "Server's rate estimate"
+msgstr "服务器的速率估计"
 
 msgid "Feedback RTT"
 msgstr "交付反馈 RTT"
 
-msgid "Probe RTT (active flows)"
-msgstr "探测 RTT（活跃连接）"
+msgid "Ping RTT (active flows)"
+msgstr "ping RTT（活跃连接）"
 
-msgid "Probe health (active flows)"
-msgstr "探测状态（活跃连接）"
-
-msgid "Each direction, cumulative since process start: reinjected bytes / reinjected mappings / path stall detections. A stall can recover before reinjection, so detections may be nonzero with zero reinjected bytes. These are not TCP/QUIC retransmissions or IP packet loss counters."
-msgstr "各方向，自进程启动累计：重注入字节 / 重注入映射数 / 路径停滞检测次数。停滞可能在重注入前恢复，因此检测次数非零时重注入字节仍可能为零。这些不是 TCP/QUIC 重传或 IP 丢包计数。"
-
-msgid "Each direction, summed across connections since process start: wait count / accumulated wait time for pending-send or retained-history capacity. This is not the longest stall or network queueing delay. Shared-memory pressure has separate counters."
-msgstr "各方向，自进程启动跨连接累计：等待次数 / 因待发送容量或发送历史容量不足而等待的总时间。这不是最长单次停顿或网络排队延迟。共享内存压力使用独立计数。"
-
-msgid "Sum of the remote scheduler delivery-rate estimates for active connections; idle connections may retain their last estimate. This is neither current one-second throughput nor physical link capacity. Feedback RTT is DATA via this leg plus feedback via leg0, including queueing: largest smoothed RTT / smallest recorded RTT across active connections."
-msgstr "远端调度器对活跃连接的交付速率估计之和，空闲连接可能保留上次估计。它既不是当前一秒吞吐，也不是物理链路容量。交付反馈 RTT 为数据经此路径发出、反馈经 leg0 返回的总时延，包含排队；显示活跃连接中的最大平滑 RTT / 最小已记录 RTT。"
-
-msgid "Since process start: locally attached leg transports, independent of TX activation · secondary dial attempts (leg0: logical connections created) · last-reported remote failures, including closed connections. An attached lazy leg0 may still be completing its handshake. Unreported remote events cannot be counted."
-msgstr "自进程启动累计：本地成功挂接的路径传输实例，与发送聚合是否激活无关 · 次路径拨号尝试次数（leg0 为创建的逻辑连接数）· 已报告的远端失败次数，包含已关闭连接。延迟建连的 leg0 挂接时握手可能尚未完成。未报告的远端事件无法计入。"
-
-msgid "Same-leg multipath ping/pong RTT, including child transport queueing. Active connections only: sample-weighted latest value · mean across samples · sample-weighted EWMA · minimum-maximum · sample-weighted jitter. Closed connections are excluded; one sample cannot characterize variability."
-msgstr "同一路径的 multipath ping/pong 往返时延，包含子传输排队。仅统计活跃连接：按样本数加权的最新值 · 全部样本均值 · 加权 EWMA · 最小-最大值 · 加权抖动。已关闭连接不计入；单个样本无法反映波动。"
-
-msgid "Active connections only: probes sent · probe timeouts · timeout/sent ratio. These counters can decrease when connections close. A pending probe is not yet a success or timeout; zero timeouts with few samples does not establish link quality. This is not raw IP packet loss."
-msgstr "仅统计活跃连接：已发送探测数 · 超时数 · 超时/发送比例。连接关闭时这些计数可能下降。等待响应的探测尚不能算成功或超时；样本很少时零超时不能证明链路质量。这不是原始 IP 丢包率。"
-
-msgid "Last remote failure stage reported by an active connection. Unlike the cumulative failure counter, this detail is not retained after that connection closes."
-msgstr "活跃连接报告的最近远端失败阶段。与累计失败次数不同，此详情不会在对应连接关闭后保留。"
-
-msgid "Enable TCP and UDP failover"
-msgstr "启用 TCP 和 UDP 故障接管"
+msgid "Ping timeouts (active flows)"
+msgstr "ping 超时（活跃连接）"
 
 msgid "Failover active"
 msgstr "故障接管中"
-
-msgid "Upload single-path"
-msgstr "上传单路径"
-
-msgid "Connections without local TX aggregation. Optional failover may use leg1; server downlink aggregation remains independent."
-msgstr "未启用本端发送聚合的连接。可选的故障接管可使用 leg1，服务端下行聚合仍独立控制。"
-
-msgid "Preferred UDP child. Without recovery it forwards directly; with recovery both paths use the same server UDP relay. UDP is not aggregated."
-msgstr "UDP 首选子节点。未启用接管时直接转发；启用后双路径均使用同一服务端 UDP 中继。UDP 不进行聚合。"
-
-msgid "Controls client upload aggregation only. Any enabled condition activates aggregation (OR). Disabling aggregation does not disable optional failover or change server downlink policy."
-msgstr "仅控制客户端上传聚合，任一已启用条件均可触发（或）。关闭聚合不关闭可选故障接管，也不改变服务端下行策略。"
 
 msgid "Failover timeout"
 msgstr "故障判定超时"
 
 msgid "Failback stability period"
-msgstr "回切稳定等待时间"
-
-msgid "TCP and UDP failover"
-msgstr "TCP 和 UDP 故障接管"
-
-msgid "Recovery paths"
-msgstr "当前接管路径"
-
-msgid "Failure timeout / Stable return"
-msgstr "故障超时 / 稳定回切"
-
-msgid "Shared recovery health"
-msgstr "共享接管探测状态"
+msgstr "回切稳定期"
 
 msgid "TCP reply age / UDP reply age / Healthy for"
 msgstr "TCP 响应距今 / UDP 响应距今 / 持续健康"
-
-msgid "Recovery role"
-msgstr "接管角色"
-
-msgid "Healthy"
-msgstr "健康"
-
-msgid "TCP control"
-msgstr "TCP 控制路径"
-
-msgid "TCP standby or aggregation"
-msgstr "TCP 备用或聚合路径"
-
-msgid "UDP selected"
-msgstr "UDP 当前路径"
-
-msgid "UDP standby"
-msgstr "UDP 备用路径"
-
-msgid "Without failover, UDP uses this child directly. With failover, this is the preferred UDP leg; both legs relay through the multipath server to preserve its UDP source port. Choosing leg1 does not make UDP follow TCP failback to leg0."
-msgstr "未启用接管时，UDP 直接使用此子节点。启用后，此项表示 UDP 首选路径，两条路径均通过 multipath 服务端中继并保持 UDP 出口端口。选择 leg1 时，UDP 不会跟随 TCP 回切至 leg0。"
-
-msgid "Requires singbox-multipath beta6 on both endpoints. Legacy bandwidth settings are ignored."
-msgstr "双端均需使用 singbox-multipath beta6。旧版带宽配置会被忽略。"
-
-msgid "Controls client upload aggregation only. When disabled, upload uses leg0 unless optional failover is active. Server downlink is independent. Saved trigger settings are retained while hidden."
-msgstr "仅控制客户端上传聚合。关闭时上传使用 leg0，但可选的故障接管仍可使用 leg1。服务端下行独立控制。隐藏的触发条件保留已保存值。"
-
-msgid "Client-only, disabled by default, with no additional recovery probes. The server always supports recovery and has no failover_enabled option. Allow both TCP and UDP on its listening port; both child nodes must support UDP. Existing TCP sessions and the server UDP socket survive a leg0 outage; UDP is not aggregated."
-msgstr "仅客户端配置，默认关闭，不增加接管探测。服务端始终支持接管，没有 failover_enabled 选项。需放行监听端口的 TCP 和 UDP，两个子节点均需支持 UDP。leg0 中断后保留原 TCP 会话及服务端 UDP socket；UDP 不进行聚合。"
-
-msgid "Seconds without a fresh TCP or UDP health reply before the shared path is unavailable. Default: 5 seconds. These probes are shared by all connections, not sent per flow."
-msgstr "TCP 或 UDP 健康探测连续未收到有效响应达到此秒数后，判定路径不可用。默认 5 秒。所有连接共享探测，不为每条流单独探测。"
-
-msgid "Seconds the preferred path must stay healthy before returning to it. Default: 30 seconds. A single missed probe does not restart this period; another full failure timeout does. If the fallback fails, an available preferred path is used immediately."
-msgstr "首选路径持续健康达到此秒数后回切，默认 30 秒。单次漏回包不重置计时，再次达到完整故障超时才重置。若备用路径故障，则立即使用已可用的首选路径。"
-
-msgid "Optional recovery is independent of the aggregation switches. With recovery disabled, no recovery probes or UDP relay are created."
-msgstr "故障接管独立于聚合开关。关闭后不创建接管探测或 UDP 中继。"
-
-msgid "Current TCP control path and selected UDP leg. UDP retains its own preference. A zero usable mask means no path is currently healthy."
-msgstr "当前 TCP 控制路径及 UDP 所选路径。UDP 保持独立的首选路径设置。可用路径掩码为零表示当前没有健康路径。"
-
-msgid "No fresh reply timeout · continuous healthy period before returning to the preferred path. Values are controlled by the client and synchronized to the server."
-msgstr "未收到有效响应的超时 · 回切首选路径前的持续健康时长。由客户端控制并同步切换结果至服务端。"
-
-msgid "Requires fresh TCP and native UDP replies on this child. Shared by all flows. This is reachability, not the per-flow probe loss estimate."
-msgstr "此子节点的 TCP 和原生 UDP 均需收到有效响应，所有流共享此状态。表示路径可达性，不是各流探测的丢包估计。"
-
-msgid "Time since the last valid TCP reply · time since the last valid UDP reply · continuous healthy duration. Missing samples are shown as a dash."
-msgstr "最近一次有效 TCP 响应距今时长 · 最近一次有效 UDP 响应距今时长 · 连续健康时长。无样本显示短横线。"
-
-msgid "TCP returns to leg0 after the stability period. UDP returns to its separately configured preferred leg."
-msgstr "TCP 在稳定等待期后返回 leg0。UDP 返回单独配置的首选路径。"
-
-msgid "Sum of remote delivery-rate estimates across active connections, not current throughput or link capacity. Feedback RTT includes DATA on this leg and feedback on the control path (normally leg0, leg1 during failover), including queueing: largest smoothed RTT / smallest recorded RTT."
-msgstr "活跃连接的远端交付速率估计之和，并非当前吞吐或链路容量。反馈 RTT 包含此路径传输 DATA 及控制路径回传反馈（通常为 leg0，接管时为 leg1），含排队时延：最大平滑 RTT / 最小记录 RTT。"
-
-msgid "Since process start: attached leg transports · business TCP dial attempts (without recovery, leg0 counts logical connections) · reported remote failures, including closed connections. Shared recovery probes are excluded. An attached lazy transport may still be handshaking; unreported remote events cannot be counted."
-msgstr "自进程启动累计：挂接的路径传输实例 · 业务 TCP 拨号尝试（未启用接管时 leg0 为逻辑连接数）· 已报告的远端失败，包含已关闭连接。共享接管探测不计入。延迟建连的传输实例可能仍在握手；未报告的远端事件无法计入。"
 
 #~ msgid "Last error: %s"
 #~ msgstr "最近错误：%s"
@@ -4418,497 +3869,1374 @@ msgid "a duration between %s and %s"
 msgstr "介于 %s 与 %s 之间的时长"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Both legs are bound to %s. They may leave through the same uplink and cannot aggregate two lines."
-msgstr "两条 leg 都绑定到 %s，可能从同一条上行线路出去，无法聚合两条线路。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Neither leg binds an interface. Unless their nodes route through different uplinks, both legs may leave through the same line and cannot aggregate two lines."
-msgstr "两条 leg 都没有绑定接口。除非两个节点经不同上行线路路由，否则可能从同一条线路出去，无法聚合两条线路。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Second path for aggregation, traffic-saving switching and optional failover. Upload and download activate it independently."
-msgstr "用于聚合、节流切换和可选故障接管的第二条路径。上传和下载分别独立激活。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Must match the server. Every handshake is authenticated with HMAC-SHA256 and checked against replay. Data encryption is provided by the child nodes, not by this key. Empty disables authentication."
-msgstr "须与服务端一致。每次握手都经 HMAC-SHA256 认证并防重放。数据加密由子节点负责，而非此密钥。留空则不认证。"
+msgid ""
+"The same key as on the server. Each handshake is authenticated with "
+"HMAC-SHA256 and checked against replay; the legs' nodes encrypt the data. "
+"Empty: no authentication."
+msgstr "与服务器相同的密钥。每次握手都用 HMAC-SHA256 认证并防重放；数据由各 leg 的节点加密。留空则不认证。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
 msgid "Leg interfaces"
 msgstr "leg 接口"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Multipath beta10"
-msgstr "Multipath beta10"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Requires beta10 (protocol v14) on both endpoints. Defaults are the recommended values: leave the activation and buffer fields empty unless you need a specific behavior. Buffer fields are ceilings, not capacities."
-msgstr "两端须为 beta10（协议 v14）。默认值即推荐值：除非需要特定行为，激活和缓冲字段请留空。缓冲字段是上限，不是容量。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Ignored legacy settings"
-msgstr "已忽略的旧设置"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2428
 msgid "Frame size"
 msgstr "帧大小"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Maximum DATA payload bytes, excluding headers; shared by upload and download. Frames may be smaller and are read incrementally. Accepts 65536 or 64KB. Default: 64 KiB."
-msgstr "DATA 最大载荷字节数，不含帧头；上传和下载共用。帧可以更短，并按增量读取。可填 65536 或 64KB。默认：64 KiB。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Enable aggregation / switching"
-msgstr "启用聚合 / 切换"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Client-controlled policy for this direction. When disabled, new data stay on leg0 and move to leg1 only if leg0 fails. Activation logic: condition 1 OR condition 2 OR condition 3. Any enabled condition activates leg1; all three disabled keeps the direction on leg0."
-msgstr "由客户端控制的本方向策略。关闭时新数据留在 leg0，仅在 leg0 失效时转到 leg1。激活逻辑：条件 1 或条件 2 或条件 3。任一已启用条件满足即激活 leg1；三者全部关闭则本方向保持在 leg0。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Save leg0 traffic (switch instead of aggregate)"
-msgstr "节省 leg0 流量（切换而非聚合）"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "After activation and leg1 readiness, new data uses leg1 only. Normal backpressure waits rather than spilling onto leg0. A missing or stalled leg1 lets leg0 take over until it recovers; some control traffic may remain. Disabled by default."
-msgstr "激活且 leg1 就绪后，新数据只走 leg1。正常反压时等待，不会溢出到 leg0。leg1 缺失或停滞时由 leg0 接替直至其恢复；仍可能有少量控制流量。默认关闭。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Condition 1: leg0 is the bottleneck"
-msgstr "条件 1：leg0 成为瓶颈"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Independent OR trigger, enabled by default: unsent data stay at or above half of the current unsent limit for the activation window, and leg0's delivery rate has stopped growing (leg0 has left slow start)."
-msgstr "独立的“或”触发条件，默认启用：未发送数据在激活窗口内持续不低于当前未发送上限的一半，且 leg0 的交付速率已不再增长（leg0 已走出慢启动）。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Independent OR trigger in Mbps per connection. Empty or 0 disables it. For the behavior before beta10, use 150 with a 1s activation window."
-msgstr "独立的“或”触发条件，单位为每连接 Mbps。留空或 0 为关闭。如需 beta10 之前的行为，填 150 并将激活窗口设为 1s。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Independent OR trigger counting accepted application bytes in this direction. 0 or empty disables it. Accepts 2097152 or 2MB."
-msgstr "独立的“或”触发条件，统计本方向已接收的应用字节数。0 或留空为关闭。可填 2097152 或 2MB。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "The byte threshold AND this average rate must both be met. Only condition 3 uses this gate; conditions 1 and 2 remain independent. 0 removes the rate gate."
-msgstr "字节阈值与此平均速率须同时满足。仅条件 3 使用此门限；条件 1 和 2 保持独立。0 表示取消速率门限。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Duration used for rate sampling and sustained queue pressure, such as 200ms or 1s; a bare number means seconds. Range 20ms to 10s. Default: 200ms. Each connection and direction triggers independently."
-msgstr "速率采样与持续排队判断所用的时长，如 200ms 或 1s；纯数字表示秒。范围 20ms–10s。默认：200ms。每个连接、每个方向独立触发。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Advanced ceiling: unsent data"
-msgstr "高级上限：未发送数据"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Upper bound of data waiting to be assigned to a path, in frame-size units. The working value follows the delivery rate (about 10ms of data, at least 1 MiB). Empty uses 256; range 8 to 4096."
-msgstr "等待分配到路径的数据上限，以帧大小为单位。实际值跟随交付速率（约 10ms 的数据量，至少 1 MiB）。留空为 256；范围 8–4096。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Advanced ceiling: send history"
-msgstr "高级上限：发送历史"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Upper bound of bytes retained at this direction's sender until Data ACK, both legs and unsent data included. The working value is about twice the bandwidth-delay product within the host's fair share. Empty is 512 MiB."
-msgstr "本方向发送端在 Data ACK 之前保留的字节上限，含两条 leg 与未发送数据。实际值约为两倍带宽时延积，并受本机公平份额约束。留空为 512 MiB。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Advanced ceiling: receive window"
-msgstr "高级上限：接收窗口"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Upper bound of the window at this direction's receiver: server for upload, client for download. The working window follows each connection's use, up to the fair share of the receiver's memory. Empty is 512 MiB."
-msgstr "本方向接收端窗口的上限：上传为服务端，下载为客户端。实际窗口随各连接的用量变化，最多到接收端内存的公平份额。留空为 512 MiB。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2457
 msgid "Path stall timeout floor"
 msgstr "路径停滞超时下限"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Duration such as 500ms or 2s; empty keeps adaptive timing. Range 100ms to 5m. This is a lower bound on no-progress detection, not a fixed retransmission interval or a disconnect timer."
-msgstr "时长，如 500ms 或 2s；留空为自适应。范围 100ms–5m。这是无进展检测的下限，不是固定重传间隔或断连计时。"
+msgid ""
+"Shortest time without progress before a leg counts as stalled, such as 500ms "
+"or 2s. 100ms to 5m. Empty: adaptive."
+msgstr "leg 至少多久没有进展才判为停滞，如 500ms 或 2s。范围 100ms 到 5m。留空为自适应。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Duration such as 10s; a bare number means seconds. Range 1s to 60s. Default: 10s."
-msgstr "时长，如 10s；纯数字表示秒。范围 1s–60s。默认：10s。"
+msgid ""
+"Longest time a leg handshake may take, such as 10s; a bare number means "
+"seconds. 1s to 60s, default 10s."
+msgstr "leg 握手最长可用的时间，如 10s；纯数字表示秒。范围 1s 到 60s，默认 10s。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2427
 msgid "Multipath early write"
 msgstr "Multipath 提前写入"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Send the multipath handshake together with the first data and save one round trip. Enabled by default. TCP Fast Open inside the child nodes is configured on those nodes."
-msgstr "把 multipath 握手与首批数据一起发送，节省一个往返。默认启用。子节点内部的 TCP Fast Open 在各自节点上配置。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Client-only, disabled by default. TCP sessions already survive the loss of either leg without it; failover adds shared health checks, path selection for new sessions, a UDP relay that keeps the server UDP socket across path switches, and session retention across long outages. Allow both TCP and UDP on the server port; both child nodes must support UDP. UDP is not aggregated."
-msgstr "仅客户端，默认关闭。不开启时 TCP 会话也能在任一 leg 丢失后继续；故障接管额外提供共享健康检查、新会话选路、切换路径时保留服务端 UDP socket 的 UDP 中继，以及长时间中断时的会话保留。服务端端口须同时放行 TCP 和 UDP；两个子节点都必须支持 UDP。UDP 不做聚合。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Time without a fresh TCP or UDP health reply before the shared path is unavailable, such as 5s; a bare number means seconds. Range 1s to 5m. Default: 5s. These probes are shared by all connections, not sent per flow."
-msgstr "共享路径在多久没有新的 TCP 或 UDP 健康回应后判为不可用，如 5s；纯数字表示秒。范围 1s–5m。默认：5s。这些探测由所有连接共享，不按流发送。"
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Longest time the preferred path must stay healthy before returning after it failed: 3s at first, doubling with repeated failures up to this value. Range 1s to 1h. Default: 30s. First healthy discovery at startup has no return delay. A single missed probe does not restart the hold; another full failure timeout does. If the fallback fails, an available preferred path is used immediately."
-msgstr "首选路径故障后需持续健康多久才回切的最长时间：首次 3s，反复故障时翻倍，至多此值。范围 1s–1h。默认：30s。启动时首次确认健康无需等待。单次漏探测不会重置计时，完整的失效超时才会。若备用路径也失效，则立即使用可用的首选路径。"
+msgid ""
+"Sends the Multipath handshake with the first data, saving one round trip. "
+"Enabled by default. TCP Fast Open of the legs' nodes is set on those nodes."
+msgstr "Multipath 握手随首批数据一起发送，省一个往返。默认开启。各 leg 节点自己的 TCP Fast Open 在那些节点上设置。"
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js
-msgid "Must match the clients. Every handshake is authenticated with HMAC-SHA256 and checked against replay. Data encryption is provided by the child protocols, not by this key. Without a key or allowed sources, anyone who can reach this port can relay through this server."
-msgstr "须与客户端一致。每次握手都经 HMAC-SHA256 认证并防重放。数据加密由子协议负责，而非此密钥。既无密钥也无来源限制时，任何能访问此端口的人都能经本服务端转发流量。"
+msgid ""
+"The same key as on the clients. Each handshake is authenticated with "
+"HMAC-SHA256 and checked against replay; the legs' protocols encrypt the "
+"data. Without a key or allowed sources, anyone reaching this port can relay "
+"through this server."
+msgstr ""
+"与客户端相同的密钥。每次握手都用 HMAC-SHA256 认证并防重放；数据由各 leg "
+"的协议加密。既无密钥也无来源限制时，任何能访问此端口的人都能经本服务器转发。"
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js
 msgid "Allowed sources"
 msgstr "允许的来源"
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js
-msgid "Accept multipath legs only from these addresses or prefixes, as seen by this server. Empty allows any source."
-msgstr "只接受来自这些地址或前缀（以本服务端看到的来源为准）的 multipath leg。留空则不限制来源。"
+msgid ""
+"Addresses or prefixes, as this server sees them, that legs may come from. "
+"Empty: any."
+msgstr "允许 leg 来自的地址或前缀（以本服务器看到的为准）。留空为任意来源。"
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js
-msgid "Shared multipath memory budget of this server, such as <code>256MB</code>. Empty or 0 uses min(512 MiB, half of the available memory)."
-msgstr "本服务端 multipath 的共享内存预算，如 <code>256MB</code>。留空或 0 为 min(512 MiB, 可用内存的一半)。"
+msgid ""
+"Memory all Multipath connections of this server share, such as "
+"<code>256MB</code>. Empty or 0: half the available memory, at most 512 MiB."
+msgstr "本服务器所有 Multipath 连接共用的内存，如 <code>256MB</code>。留空或 0：可用内存的一半，最多 512 MiB。"
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js
-msgid "Seconds allowed for a leg handshake. Range 1 to 60. Default: 10."
-msgstr "leg 握手允许的秒数。范围 1–60。默认：10。"
+msgid "Longest time a leg handshake may take, in seconds. 1 to 60, default 10."
+msgstr "leg 握手最长可用的时间，单位秒。范围 1 到 60，默认 10。"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "A leg reached the server after the session had already closed. This is expected for some short connections because the second leg is established asynchronously."
-msgstr "某条 leg 到达服务端时会话已关闭。由于第二条 leg 异步建立，部分短连接出现这种情况属正常。"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:714
+msgid ""
+"This leg reached the server after its connection had ended. Legs join a "
+"connection after it starts, so a short connection can end first."
+msgstr "这条 leg 到达服务器时连接已经结束。leg 在连接开始后才加入，短连接可能先结束。"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "The server rejected the pre-shared key. Configure the same key on this node and on the server inbound, and check that both clocks are within two minutes."
-msgstr "服务端拒绝了预共享密钥。请在本节点和服务端入站配置相同的密钥，并确认两端时钟相差不超过两分钟。"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:716
+msgid ""
+"The server rejected the pre-shared key. This node and the server inbound "
+"need the same key, and their clocks need to agree within two minutes."
+msgstr "服务器拒绝了预共享密钥。本节点和服务器入站需要相同的密钥，两端时钟相差需在两分钟以内。"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "The two endpoints run different multipath protocol versions. Upgrade sing-box on both the client and the server to beta10."
-msgstr "两端运行的 multipath 协议版本不同。请把客户端和服务端的 sing-box 都升级到 beta10。"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:720
+msgid ""
+"The server holds this connection with other parameters, as after a settings "
+"change while connections were open. New connections use the new parameters."
+msgstr "服务器按另一组参数保存着这条连接，通常是在连接打开期间改了设置。新连接会用新参数。"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "The server holds this session with different parameters. This can follow a configuration change while connections were open; new connections use the new parameters."
-msgstr "服务端以不同参数持有该会话。这可能是连接未关闭时修改了配置所致；新连接会使用新参数。"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:726
+msgid ""
+"Dialing or the handshake took too long. The leg is dialed again after a "
+"growing delay; connections continue on the other legs."
+msgstr "拨号或握手超时。这条 leg 会在逐渐加长的间隔后重新拨号，连接在其他 leg 上继续。"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "A dial or handshake operation timed out. The leg is redialed with backoff while the session continues on the other leg."
-msgstr "拨号或握手超时。该 leg 会按退避重拨，会话在另一条 leg 上继续。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:792
 msgid "Source"
 msgstr "来源"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Traffic saving active"
-msgstr "节流模式运行中"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "leg0 recovery fallback"
-msgstr "leg0 恢复回退"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "leg0"
-msgstr "leg0"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Aggregate"
-msgstr "聚合"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "leg1 only"
-msgstr "仅 leg1"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "leg0 fallback"
-msgstr "leg0 回退"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:599
 msgid "Failover"
 msgstr "故障接管"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:647
 msgid "No active connections"
-msgstr "没有活跃连接"
+msgstr "无活跃连接"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Upload policy"
-msgstr "上传策略"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2449
+msgid "Unsent data: ceiling · current"
+msgstr "待发送数据：上限 · 当前"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Download policy"
-msgstr "下载策略"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2451
+msgid "Send history: ceiling · current"
+msgstr "发送历史：上限 · 当前"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Data policy"
-msgstr "数据策略"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "leg0 only (leg1 if leg0 fails)"
-msgstr "仅 leg0（leg0 失效时用 leg1）"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Switch to leg1 after activation"
-msgstr "激活后切换到 leg1"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Aggregate after activation"
-msgstr "激活后聚合"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Configured by the client for this direction. Traffic-saving waits on healthy leg1 backpressure; a missing or stalled leg1 lets leg0 take over. Control traffic may use either leg. UDP is independent."
-msgstr "由客户端为本方向配置。节流模式下健康 leg1 反压时等待；leg1 缺失或停滞时由 leg0 接替。控制流量可走任一 leg。UDP 独立。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Activation: 1 OR 2 OR 3"
-msgstr "激活：1 或 2 或 3"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Any enabled condition activates leg1"
-msgstr "任一已启用条件即可激活 leg1"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Disabled by master switch"
-msgstr "已被总开关关闭"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Per connection and direction: condition 1 OR condition 2 OR condition 3. All disabled means no activation. Activation persists for the connection lifetime; there is no low-rate deactivation."
-msgstr "按连接和方向：条件 1 或条件 2 或条件 3。全部关闭则不激活。激活在连接生命周期内保持，不会因速率降低而退出。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "1. leg0 is the bottleneck"
-msgstr "1. leg0 成为瓶颈"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Unsent data stay at or above half of the current unsent limit for the activation window, and leg0's delivery rate has stopped growing (leg0 has left slow start)."
-msgstr "未发送数据在激活窗口内持续不低于当前未发送上限的一半，且 leg0 的交付速率已不再增长（leg0 已走出慢启动）。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "2. Average TX rate"
-msgstr "2. 平均发送速率"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Sender average application rate over the activation window. Zero disables this condition."
-msgstr "发送端在激活窗口内的平均应用速率。0 关闭此条件。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "3. Cumulative bytes / Minimum rate"
-msgstr "3. 累计字节 / 最低速率"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "No rate gate"
-msgstr "无速率门限"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Cumulative accepted application bytes AND the minimum average rate over a complete window. The rate gate applies only to condition 3. Zero bytes disables condition 3; zero minimum removes the gate."
-msgstr "累计接收的应用字节，且完整窗口内的最低平均速率。速率门限仅作用于条件 3。字节为 0 关闭条件 3；最低速率为 0 取消门限。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Sender sampling interval for rate and sustained queue checks."
-msgstr "发送端用于速率和持续排队判断的采样间隔。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Unsent data: ceiling · live"
-msgstr "未发送数据：上限 · 实时"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Data waiting to be assigned to a path. The live limit follows the delivery rate of the carrying paths (about 10 ms of data, at least 1 MiB) and is the largest among open connections."
-msgstr "等待分配到路径的数据。实时上限跟随承载路径的交付速率（约 10 ms 的数据量，至少 1 MiB），取开放连接中的最大值。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Send history: ceiling · live"
-msgstr "发送历史：上限 · 实时"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Bytes retained at the sender until cumulative Data ACK, both paths and unsent data included. The live limit is about twice the bandwidth-delay product within the sender's fair memory share, largest among open connections."
-msgstr "发送端在累计 Data ACK 前保留的字节，含两条路径和未发送数据。实时上限约为两倍带宽时延积，受发送端公平内存份额约束，取开放连接中的最大值。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2455
 msgid "Receive window: ceiling · fair share"
 msgstr "接收窗口：上限 · 公平份额"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "server share"
-msgstr "服务端份额"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Window at the receiver: server for upload, client for download. The fair share is the level at which the receiver's memory is divided by demand (max-min): a connection whose window limits its sender may grow up to it, while the others keep what they use. It is not the window of any one connection."
-msgstr "接收端的窗口：上传为服务端，下载为客户端。公平份额是接收端内存按需求公平分配（max-min）的水位：受窗口限制的连接最多增长到这里，其他连接只保留实际用量；它不是某一条连接的实际窗口。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Optional lower bound on adaptive sender no-progress detection. Applies to either path, not a fixed retransmission or disconnect timer."
-msgstr "发送端自适应无进展检测的可选下限。适用于任一路径，不是固定的重传或断连计时。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Upload modes"
-msgstr "上传模式"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2405
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2406
 msgid " (stale)"
 msgstr "（过期）"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Current connections by sender policy: leg0 before activation; aggregate uses both; leg1 is traffic-saving; leg0 fallback permits recovery; failover uses the surviving path. Busy leg1 writers do not cause fallback."
-msgstr "按发送策略统计的当前连接：激活前为 leg0；聚合使用两条；leg1 为节流；leg0 回退用于恢复；故障接管使用存活路径。leg1 写入繁忙不会导致回退。"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1257
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1557
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2461
+msgid "Resends"
+msgstr "重发"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Download modes"
-msgstr "下载模式"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Server-reported modes for current connections. Missing or stale samples are Unknown. Aggregate and traffic-saving modes also require the same connection to have a locally attached booster; zero throughput alone does not invalidate a mode."
-msgstr "服务端报告的当前连接模式。缺失或过期的样本为未知。聚合和节流模式还要求同一连接在本地挂接了第二条 leg；仅吞吐为零不会使模式失效。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "No fresh reply timeout · continuous healthy period before returning after a previously healthy path fails. First healthy discovery at startup has no return delay. Values are controlled by the client and synchronized to the server."
-msgstr "无新回应的超时 · 曾健康的路径故障后回切前须连续健康的时长。启动时首次确认健康无需等待。数值由客户端控制并同步到服务端。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Maximum DATA payload in either direction, excluding headers. Short frames and incremental reads remain supported."
-msgstr "任一方向的 DATA 最大载荷，不含帧头。仍支持短帧和增量读取。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Repairs"
-msgstr "修复"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Each direction, cumulative since process start: repaired bytes / repaired ranges / path stall detections. Repairs cover receiver-dropped ranges, failed or stalled paths and opportunistic reinjection. A stall can recover before any repair. These are not TCP/QUIC retransmissions or IP packet loss counters."
-msgstr "每个方向自进程启动以来的累计值：修复字节 / 修复区间 / 路径停滞检测次数。修复包括接收端丢弃的区间、失效或停滞的路径以及机会性重注入。停滞可能在修复前恢复。这些不是 TCP/QUIC 重传或 IP 丢包计数。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Opportunistic / tail reinjection"
-msgstr "机会性 / 尾部重注入"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Each direction, cumulative: head data resent on an idle path because the other path held the connection head back · data resent at the end of a transfer because the slower path would deliver it later (bytes). Whichever copy arrives first is used."
-msgstr "每个方向的累计值：因另一路径卡住连接队头而在空闲路径上重发队头数据的次数 · 因较慢路径会更晚送达而在传输尾部重发的次数（字节）。先到的副本生效。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Local current / peak / limit memory, followed by remote current / peak memory. Remote values come from server telemetry."
-msgstr "本地当前 / 峰值 / 上限内存，其后为远端当前 / 峰值内存。远端数值来自服务端遥测。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Local memory regions"
-msgstr "本地内存分区"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "TX"
-msgstr "发送"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "RX"
-msgstr "接收"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "reserved"
-msgstr "预留"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "cache"
-msgstr "缓存"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Transmit payload · receive pages · fixed session reservations · reusable cache. Transmit and receive borrow from each other but always leave the other side a reserve."
-msgstr "发送载荷 · 接收页 · 固定会话预留 · 可复用缓存。发送与接收互相借用，但总会给对方留出保底。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Fair shares"
-msgstr "公平份额"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "senders"
-msgstr "发送会话"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "receivers"
-msgstr "接收会话"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "receive window"
-msgstr "接收窗口"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Sessions that moved data within the last second, and the receive window each active receiver currently gets."
-msgstr "最近一秒内有数据移动的会话数，以及每个活跃接收会话当前获得的接收窗口。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "leg1 · Secondary"
-msgstr "leg1 · 第二路径"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2464
+msgid "Early resends: idle leg / tail"
+msgstr "提前重发：空闲 leg / 末尾"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
 msgid "minimum"
 msgstr "最小"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Sum of remote delivery-rate estimates across connections sending on this leg (bytes sent within the last 3 s, or still in flight), not current throughput or link capacity. Idle connections keep outdated estimates and are excluded. Feedback RTT includes DATA on this leg and the first feedback copy to return on either leg, including queueing: largest smoothed RTT / smallest recorded RTT."
-msgstr "正在此 leg 上发送的连接（3 秒内有发送字节或仍有在途数据）的远端交付速率估计之和，不是当前吞吐或链路容量。空闲连接保留着过时的估计，不计入。反馈 RTT 包括本 leg 上的 DATA 与任一 leg 上最先返回的反馈副本，含排队：最大平滑 RTT / 最小记录 RTT。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2270
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2273
 msgid "In flight / limit"
 msgstr "在途 / 上限"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Each direction: bytes sent on this path and not yet confirmed by a path receipt · the most this path may hold (only bounded until its first delivery sample). Summed across active connections. Download is remote telemetry."
-msgstr "每个方向：已在本路径发送、尚未被路径回执确认的字节 · 本路径最多可持有的量（仅在首个交付样本前受限）。为活跃连接之和。下载为远端遥测。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2287
 msgid "Feedback frames"
 msgstr "反馈帧"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Window feedback frames sent and received on this leg since process start. Feedback uses the least blocked leg and copies the other leg at least every 20 ms, so both legs normally carry some."
-msgstr "自进程启动以来本 leg 收发的窗口反馈帧。反馈走写入阻塞最轻的 leg，并至少每 20 ms 在另一条 leg 上发一份副本，因此两条 leg 通常都会承载一些。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2276
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2279
 msgid "Writer queue"
 msgstr "写入队列"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Each direction: bytes queued to this leg's writer and not yet handed to the child transport. Current is summed across active connections; peak since process start. Download is remote telemetry."
-msgstr "每个方向：已排给本 leg 写入器、尚未交给子传输的字节。当前值为活跃连接之和；峰值自进程启动起。下载为远端遥测。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Unsupported status schema: %s. This page requires singbox-multipath beta10 status schema 5; upgrade sing-box on both endpoints and restart HomeProxy."
-msgstr "不支持的状态 schema：%s。本页面需要 singbox-multipath beta10 的状态 schema 5；请升级两端的 sing-box 并重启 HomeProxy。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:608
 msgid "TCP reply missing"
-msgstr "缺少 TCP 回复"
+msgstr "TCP 无回复"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "UDP reply missing"
-msgstr "缺少 UDP 回复"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "TCP and UDP replies missing"
-msgstr "TCP 与 UDP 回复均缺失"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:619
 msgid "%d · unavailable for %s (%s)"
 msgstr "%d · 已不可用 %s（%s）"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:620
 msgid "%d · last %s ago, lasted %s (%s)"
-msgstr "%d · 上次在 %s 前，持续 %s（%s）"
+msgstr "%d · 最近一次在 %s 前，持续 %s（%s）"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:628
 msgid "healthy %s"
 msgstr "健康 %s"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:628
 msgid "unhealthy %s"
 msgstr "不健康 %s"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2247
 msgid "Times unavailable"
 msgstr "不可用次数"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Since process start: how often this healthy child stopped replying in time and was declared unavailable · when the latest such outage began and how long it lasted · which reply was missing. A short continuous healthy duration with zero per-flow probe timeouts is normal: closed connections drop their probe counters."
-msgstr "自进程启动起：此子出站在健康时未能及时回复、被判为不可用的次数 · 最近一次不可用开始于多久前、持续多久 · 缺失的是哪种回复。连续健康时长很短而每连接探测超时为 0 是正常的：连接关闭后其探测计数随之消失。"
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2245
 msgid "Healthy / unhealthy time"
 msgstr "健康 / 不健康时长"
 
+#: htdocs/luci-static/resources/view/homeproxy/node.js
+msgid "Each leg needs its own node."
+msgstr "每条 leg 需使用不同的节点。"
+
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Since process start: total time this child was healthy · total time it was not, including the wait for its first replies · healthy share."
-msgstr "自进程启动起：此子出站健康的总时长 · 不健康的总时长（含等待首次回复的时间）· 健康占比。"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2423
+msgid "Server protocol"
+msgstr "服务器协议"
+
+msgid "At least one leg needs to carry all upload flows."
+msgstr "至少一条 leg 要承载全部上行流。"
+
+msgid "At least one leg needs to carry all download flows."
+msgstr "至少一条 leg 要承载全部下行流。"
+
+msgid ""
+"Some legs have no bound interface. Two lines aggregate when the legs' nodes "
+"route through different uplinks."
+msgstr "有的 leg 没有绑定接口。只有各 leg 的节点经不同的上行线路出去，才能聚合两条线路。"
+
+msgid "Several legs are bound to %s and leave through the same uplink."
+msgstr "多条 leg 绑定到 %s，会从同一条上行线路出去。"
+
+msgid "Leg %d"
+msgstr "leg %d"
+
+msgid ""
+"A small flow (below the small flow rate) sends every byte on every leg "
+"carrying small flows, so the fastest leg delivers it; a bulk flow is spread "
+"over the legs carrying all flows. To aggregate two lines, the legs leave "
+"through different uplinks."
+msgstr ""
+"小流量（低于小流量阈值）的每个字节在每条承载小流量的 leg 上都发送，由最快的 leg 送达；大流量分摊到承载全部流的 leg 上。要聚合两条线路，各 "
+"leg 需从不同的上行线路出去。"
+
+msgid "Optional third leg."
+msgstr "可选的第三条 leg。"
+
+msgid "Not used"
+msgstr "不使用"
+
+msgid "Leg %d upload"
+msgstr "leg %d 上行"
+
+msgid "Leg %d download"
+msgstr "leg %d 下行"
+
+msgid ""
+"All flows: small flows and a share of bulk flows. Small flows only: small "
+"flows, for a leg whose traffic is costly. Backup only: carries traffic while "
+"the other legs are unavailable; a leg that is a backup in both directions "
+"connects when needed. When every leg carrying all flows is unavailable, the "
+"legs carrying small flows only take over, then the backups."
+msgstr ""
+"全部流：小流量，加上一部分大流量。仅小流量：只承载小流量，适合流量较贵的 leg。仅备用：其他 leg 都不可用时才承载；上下行都是仅备用的 leg "
+"在需要时才连接。承载全部流的 leg 都不可用时，由仅小流量的 leg 接手，再由备用 leg 接手。"
+
+msgid "All flows"
+msgstr "全部流"
+
+msgid "Small flows only"
+msgstr "仅小流量"
+
+msgid "Backup only"
+msgstr "仅备用"
+
+msgid "Small flow rate"
+msgstr "小流量阈值"
+
+msgid ""
+"A TCP connection or UDP association sending below this rate, in Mbps and per "
+"direction, is a small flow: interactive traffic, pages, games, calls. Faster "
+"flows, and flows backlogged on their legs, are bulk. Empty: 24. 0: every "
+"flow is bulk."
+msgstr ""
+"发送速率低于此值（Mbps，上下行分别计）的 TCP 连接或 UDP 关联是小流量：交互、网页、游戏、通话。更快的流和在 leg "
+"上积压的流是大流量。留空为 24；0 表示所有流都是大流量。"
+
+msgid "Bulk flows become small again"
+msgstr "大流量可回到小流量"
+
+msgid "Experimental: small flows as UDP datagrams"
+msgstr "实验：小流量改走 UDP 数据报"
+
+msgid ""
+"Sends the TCP data of small flows, and their acknowledgements, as UDP "
+"datagrams on every leg whose node relays UDP natively, such as Hysteria2 or "
+"TUIC. Per connection: up to 8 Mbps with 128 KB bursts, while it sends below "
+"a quarter of the small flow rate. Multipath resends lost datagrams itself, "
+"so a lost packet delays only its own data. Bulk flows, acknowledgements "
+"included, use the streams, as do the other legs. Disabled by default."
+msgstr ""
+"小流量的 TCP 数据和它们的确认改以 UDP 数据报发送，走节点原生转发 UDP 的 leg，例如 Hysteria2、TUIC。每条连接最多 8 "
+"Mbps、突发 128 KB，且只在发送速率低于小流量阈值四分之一时使用。丢失的数据报由 Multipath "
+"自己重发，丢一个包只耽误它自己的数据。大流量连同确认走 stream，其他 leg 也在 stream 上发送。默认关闭。"
+
+msgid "Experimental: error correction for small-flow datagrams"
+msgstr "实验：小流量数据报纠删码"
+
+msgid ""
+"Sends the data of small-flow datagrams once, on the fastest leg, plus "
+"Reed-Solomon parity on every leg carrying small flows, sized to the loss "
+"measured on that leg. Most lost datagrams are rebuilt from parity on "
+"arrival, a round trip before a resend. Without loss the traffic equals "
+"sending copies: one more for each further leg. The more a leg loses, the "
+"more parity it carries; a leg losing over 60% carries none and relies on "
+"resends. Disabled by default."
+msgstr ""
+"小流量数据报的数据只在最快的 leg 上发一份，每条承载小流量的 leg 再按自己测得的丢包率加发 Reed-Solomon "
+"校验片。多数丢失的数据报到达时就能用校验片还原，比重发早一个往返。无丢包时流量与发副本相同：每多一条 leg 多一份。leg "
+"丢包越多，校验片越多；丢包超过 60% 的 leg 不发校验片，靠重发。默认关闭。"
+
+msgid ""
+"A bulk flow that has sent below half the small flow rate for two seconds, "
+"with nothing backlogged, becomes small again and is sent on every leg "
+"carrying small flows. Suits long-lived connections that mix downloads and "
+"interactive traffic, such as tunnels or HTTP/2. Each time such a flow speeds "
+"up again, its first burst is sent twice. When disabled, a bulk flow stays "
+"bulk."
+msgstr ""
+"大流量连续两秒低于小流量阈值的一半且没有积压时，回到小流量，在每条承载小流量的 leg 上发送。适合下载和交互混在一起的长连接，例如隧道或 "
+"HTTP/2。这类流每次重新提速，开头的突发会多发一份。关闭时，大流量一直是大流量。"
+
+msgid ""
+"Client and server run Multipath protocol v16. Allow TCP and UDP on the "
+"server port: UDP carries the health checks and the UDP relay."
+msgstr "客户端和服务器都运行 Multipath 协议 v16。服务器端口需放行 TCP 和 UDP：UDP 承载健康检查和 UDP 中继。"
+
+msgid "Show advanced settings"
+msgstr "显示高级设置"
+
+msgid ""
+"Largest payload of a data frame, both directions, such as 32768 or 32KB. 1 "
+"KiB to 1 MiB, default: 32 KiB."
+msgstr "数据帧的最大载荷，两个方向相同，如 32768 或 32KB。1 KiB 到 1 MiB，默认 32 KiB。"
+
+msgid ""
+"Time without a health check reply before a leg is unavailable, such as 5s; a "
+"bare number means seconds. 1s to 5m, default 5s. TCP and UDP are judged "
+"separately. All connections share the checks."
+msgstr ""
+"多久收不到健康检查回复就判定 leg 不可用，如 5s；纯数字表示秒。范围 1s 到 5m，默认 5s。TCP 和 UDP "
+"分别判定。所有连接共用这些检查。"
+
+msgid ""
+"How long a failed leg stays healthy before it is used again: 3s at first, "
+"doubling with each further failure up to this value. 1s to 1h, default 30s. "
+"At startup a leg is used as soon as it is healthy."
+msgstr ""
+"故障过的 leg 需持续健康多久才重新使用：首次 3s，每再故障一次加倍，最多到此值。范围 1s 到 1h，默认 30s。启动时 leg 一健康就使用。"
+
+msgid ""
+"Memory all Multipath connections share, such as <code>256MB</code>. Empty: "
+"set from the available memory."
+msgstr "所有 Multipath 连接共用的内存，如 <code>256MB</code>。留空则按可用内存设定。"
+
+msgid "Ceiling: unsent data"
+msgstr "上限：待发送数据"
+
+msgid ""
+"Most data that may wait for a leg, in frames. The working limit follows the "
+"delivery rate (about 10 ms of data, at least 1 MiB). 8 to 4096 frames and 64 "
+"MiB in all (2048 frames of 32 KiB), empty: 256, or as many as 64 MiB holds "
+"for frames above 256 KiB."
+msgstr ""
+"等待分配到 leg 的数据最多多少，以帧为单位。实际上限跟随送达速率（约 10 ms 的数据，至少 1 MiB）。范围 8 到 4096 "
+"帧，且总共不超过 64 MiB（32 KiB 的帧最多 2048 帧），留空为 256，帧大于 256 KiB 时为 64 MiB 能容纳的帧数。"
+
+msgid "Ceiling: send history"
+msgstr "上限：发送历史"
+
+msgid ""
+"Most bytes each sender keeps until they are acknowledged. The working limit "
+"is about twice the bandwidth-delay product, within the host's fair share of "
+"memory. From the frame size to 512 MiB, empty: 512 MiB."
+msgstr ""
+"每个发送端在确认前最多保留的字节。实际上限约为带宽时延积的两倍，在本机内存的公平份额以内。范围从帧大小到 512 MiB，留空为 512 MiB。"
+
+msgid "Ceiling: receive window"
+msgstr "上限：接收窗口"
+
+msgid ""
+"Largest window of each receiver. The working window follows each "
+"connection's use, up to its fair share of the receiver's memory. From the "
+"frame size to 512 MiB, empty: 512 MiB."
+msgstr "每个接收端窗口的上限。实际窗口跟随各连接的用量，最多到接收端内存的公平份额。范围从帧大小到 512 MiB，留空为 512 MiB。"
+
+msgid ""
+"The two ends run different Multipath protocol versions. Client and server "
+"need the same version, v16."
+msgstr "两端的 Multipath 协议版本不同。客户端和服务器需要同为 v16。"
+
+msgid "Small flows"
+msgstr "小流量"
+
+msgid "Bulk flows"
+msgstr "大流量"
+
+msgid "Connects when needed"
+msgstr "需要时连接"
+
+msgid "Small"
+msgstr "小流量"
+
+msgid "Bulk"
+msgstr "大流量"
+
+msgid "Faster than the small flow rate"
+msgstr "超过小流量阈值"
+
+msgid "Backlogged on its legs"
+msgstr "在 leg 上积压"
+
+msgid "Version mismatch: client and server need the same version"
+msgstr "版本不一致：客户端和服务器需要相同版本"
+
+msgid "Known after the first connection"
+msgstr "首个连接后可知"
+
+msgid "Leg"
+msgstr "leg"
+
+msgid ""
+"Copies of small flows within the legs' traffic: downloads are copies the "
+"server sent, uploads those this router sent."
+msgstr "各 leg 流量中小流量的副本：下载为服务器发出的副本，上传为本机发出的副本。"
+
+msgid "Copies"
+msgstr "副本"
+
+msgid ""
+"Current TCP connections by the state of their upload: small (sent on every "
+"leg carrying small flows), bulk (spread over the legs carrying all flows) or "
+"failover (carried by another kind of leg while the usual ones are "
+"unavailable)."
+msgstr ""
+"当前 TCP 连接按上行状态统计：小流量（在每条承载小流量的 leg 上发送）、大流量（分摊到承载全部流的 leg 上）、接管（平常的 leg "
+"不可用时由其他类型的 leg 承载）。"
+
+msgid ""
+"The same for downloads, as the server reports it; Unknown while a report is "
+"missing or stale."
+msgstr "下行同理，由服务器报告；报告缺失或过期时记为未知。"
+
+msgid "UDP associations"
+msgstr "UDP 关联"
+
+msgid "%d · direct through a node (the server's UDP port is unreachable)"
+msgstr "%d · 经节点直连（服务器 UDP 端口不可达）"
+
+msgid "%d · upload small %d · bulk %d"
+msgstr "%d · 上行小流量 %d · 大流量 %d"
+
+msgid ""
+"Relayed UDP associations. A small one sends every datagram on every leg "
+"carrying small flows; a bulk one uses the leg chosen for bulk UDP. While the "
+"server's UDP port is unreachable on every leg (since start, or no reply for "
+"two failover timeouts), new UDP associations go directly through a node, "
+"without failover."
+msgstr ""
+"经中继的 UDP 关联。小流量关联的每个数据报在每条承载小流量的 leg 上各发一份；大流量关联走为大流量 UDP 选定的 leg。服务器的 UDP "
+"端口在所有 leg 上都不可达时（启动以来一直如此，或连续两个故障判定超时无回复），新的 UDP 关联直接经节点转发，没有故障接管。"
+
+msgid "Became bulk"
+msgstr "成为大流量"
+
+msgid ""
+"Since sing-box started, each direction: flows that became bulk / bulk flows "
+"that became small again (with that option enabled)."
+msgstr "启动以来，每个方向：成为大流量的流 / 回到小流量的大流量（开启该选项时）。"
+
+msgid "Latest upload to become bulk"
+msgstr "最近成为大流量的上行"
+
+msgid ""
+"Why this router's latest flow became bulk: it sent faster than the small "
+"flow rate, or it backlogged on its legs."
+msgstr "本机最近一条流成为大流量的原因：发送速率超过小流量阈值，或在 leg 上积压。"
+
+msgid "Policy"
+msgstr "策略"
+
+msgid "0: every flow is bulk"
+msgstr "0：所有流都是大流量"
+
+msgid "Below this rate, per connection and direction, a flow is small."
+msgstr "每个连接每个方向低于此速率即为小流量。"
+
+msgid "When enabled, a bulk flow that slows down becomes small again."
+msgstr "开启时，降速的大流量会回到小流量。"
+
+msgid "Multipath protocol version of the server; this client runs v16."
+msgstr "服务器的 Multipath 协议版本；本机为 v16。"
+
+msgid "Health checks"
+msgstr "健康检查"
+
+msgid ""
+"Failover timeout: time without a reply before a leg is unavailable · longest "
+"stability period before a failed leg is used again. TCP and UDP are judged "
+"separately."
+msgstr "故障判定超时：多久无回复判定 leg 不可用 · 故障过的 leg 重新启用前最长的稳定期。TCP 和 UDP 分别判定。"
+
+msgid "New connections start on"
+msgstr "新连接建立于"
+
+msgid ""
+"A new connection starts on the leg with the shortest round trip among those "
+"carrying all uploads and joins the other legs at once; legs that are backups "
+"in both directions join when needed."
+msgstr "新连接在承载全部上行的 leg 中往返最短的那条上建立，随即加入其他 leg；上下行都是仅备用的 leg 在需要时加入。"
+
+msgid "Bulk UDP"
+msgstr "大流量 UDP"
+
+msgid "No leg relays UDP"
+msgstr "没有 leg 转发 UDP"
+
+msgid ""
+"The leg each direction sends bulk UDP on: the one with the shortest UDP "
+"round trip among the legs carrying all flows of that direction. It changes "
+"to a clearly faster leg, or when the leg fails."
+msgstr ""
+"每个方向发送大流量 UDP 的 leg：该方向承载全部流的 leg 中 UDP 往返最短的一条。出现明显更快的 leg 或这条 leg 故障时更换。"
+
+msgid "The Multipath handshake travels with the first data."
+msgstr "Multipath 握手随首批数据一起发送。"
+
+msgid "Largest payload of a data frame, both directions."
+msgstr "数据帧的最大载荷，两个方向相同。"
+
+msgid "Longest time a leg handshake may take."
+msgstr "leg 握手最长可用的时间。"
+
+msgid "Diagnostics"
+msgstr "诊断"
+
+msgid ""
+"Data waiting to be assigned to a leg. The current limit follows the delivery "
+"rate of the carrying legs (about 10 ms of data, at least 1 MiB); shown is "
+"the largest among open connections."
+msgstr "等待分配到 leg 的数据。当前上限跟随承载 leg 的送达速率（约 10 ms 的数据，至少 1 MiB）；显示的是所有打开连接中的最大值。"
+
+msgid ""
+"Bytes each sender keeps until they are acknowledged. The current limit is "
+"about twice the bandwidth-delay product, within the sender's fair share of "
+"memory."
+msgstr "每个发送端保留到被确认为止的字节。当前上限约为带宽时延积的两倍，在发送端的内存公平份额以内。"
+
+msgid ""
+"Window of each receiver. The fair share is what each connection may use when "
+"this router's memory is divided by demand."
+msgstr "每个接收端的窗口。公平份额是本机内存按需求分配时每条连接可用的量。"
+
+msgid "Lower bound of the stall detection."
+msgstr "停滞检测的下限。"
+
+msgid ""
+"Each direction: bytes accepted and waiting for acknowledgement, all active "
+"connections together."
+msgstr "每个方向：已接收、等待确认的字节，全部活跃连接合计。"
+
+msgid ""
+"Each direction, since sing-box started: bytes resent / ranges resent / leg "
+"stalls detected."
+msgstr "每个方向，启动以来：重发字节 / 重发区段 / 检测到的 leg 停滞次数。"
+
+msgid ""
+"Each direction: head data resent on an idle leg · data resent at the end of "
+"a transfer (bytes)."
+msgstr "每个方向：在空闲 leg 上重发的队首数据 · 传输末尾重发的数据（字节）。"
+
+msgid "Each direction: number of waits / total wait time."
+msgstr "每个方向：等待次数 / 累计等待时间。"
+
+msgid "Data that arrived out of order: bytes / 16 KiB pages."
+msgstr "乱序到达的数据：字节 / 16 KiB 页数。"
+
+msgid "This router: current / peak / limit; the server: current / peak."
+msgstr "本机：当前 / 峰值 / 上限；服务器：当前 / 峰值。"
+
+msgid "Each side: state / times under pressure / waits for memory."
+msgstr "每端：状态 / 内存紧张次数 / 等待内存的次数。"
+
+msgid "Whether the server's reports arrive, and how recent they are."
+msgstr "服务器报告是否到达，以及有多新。"
+
+msgid "TCP connections opened since sing-box started."
+msgstr "启动以来建立的 TCP 连接数。"
+
+msgid "Became small again %d times"
+msgstr "%d 次回到小流量"
+
+msgid "Legs"
+msgstr "leg"
+
+msgid "TCP-only node"
+msgstr "节点只转发 TCP"
+
+msgid "healthy"
+msgstr "健康"
+
+msgid "unavailable"
+msgstr "不可用"
+
+msgid "Health"
+msgstr "健康"
+
+msgid "UDP RTT"
+msgstr "UDP RTT"
+
+msgid ""
+"Since sing-box started: how often TCP checks on this leg went unanswered "
+"past the failover timeout, the latest outage, and the same count for UDP."
+msgstr "启动以来：这条 leg 的 TCP 检查超过故障判定超时无回复的次数、最近一次中断，以及 UDP 的同类次数。"
+
+msgid ""
+"TCP health since sing-box started: time healthy · time unhealthy, the wait "
+"for the first reply included · healthy share."
+msgstr "启动以来的 TCP 健康：健康时长 · 不健康时长（含等待首次回复）· 健康占比。"
+
+msgid ""
+"The server's delivery-rate estimates of the connections sending on this leg, "
+"added up."
+msgstr "服务器对在这条 leg 上发送的各连接的送达速率估计之和。"
+
+msgid ""
+"Each direction: bytes held by the writers / longest time a write has been "
+"blocked now."
+msgstr "每个方向：写入器持有的字节 / 当前写入阻塞的最长时间。"
+
+msgid "Frames sent and received on this leg; window feedback frames among them."
+msgstr "这条 leg 上收发的帧数，以及其中的窗口反馈帧。"
+
+msgid ""
+"Since sing-box started: times this leg joined a connection · dials · "
+"failures the server reported."
+msgstr "启动以来：这条 leg 加入连接的次数 · 拨号次数 · 服务器报告的失败次数。"
+
+msgid "Highest one-second speed since sing-box started."
+msgstr "启动以来最高的 1 秒速率。"
+
+msgid ""
+"Pings of active connections on this leg: sent · timed out · share timed out."
+msgstr "活跃连接在这条 leg 上的 ping：已发送 · 超时 · 超时比例。"
+
+msgid "copies sent %s"
+msgstr "发出副本 %s"
+
+msgid ""
+"The stage of the latest failure the server reported for an active "
+"connection."
+msgstr "服务器为某条活跃连接报告的最近一次失败所在的阶段。"
+
+msgid "bulk UDP upload"
+msgstr "大流量 UDP 上行"
+
+msgid "bulk UDP download"
+msgstr "大流量 UDP 下行"
+
+msgid ""
+"Copies of small flows within this leg's traffic: downloads are copies the "
+"server sent, uploads those this router sent."
+msgstr "这条 leg 流量中小流量的副本：下载为服务器发出的副本，上传为本机发出的副本。"
+
+msgid ""
+"Status schema %s is unsupported. This page reads schema 6, from Multipath "
+"protocol v16: upgrade sing-box on both ends and restart HomeProxy."
+msgstr ""
+"不支持状态格式 %s。此页面读取 Multipath 协议 v16 的状态格式 6：请升级两端的 sing-box 并重启 HomeProxy。"
+
+msgid ""
+"The server refused this router's Multipath protocol version. Client and "
+"server need the same version, v16."
+msgstr "服务器拒绝了本机的 Multipath 协议版本。客户端和服务器需要同为 v16。"
+
+msgid "UDP copies received"
+msgstr "收到的 UDP 副本"
+
+msgid "%s received · %s first (%s)"
+msgstr "收到 %s · 先到 %s（%s）"
+
+msgid ""
+"Relayed UDP fragments received on this leg, copies of small associations "
+"included, and how many of them arrived first. The leg that is first most "
+"often carries the small UDP flows."
+msgstr "这条 leg 收到的中继 UDP 分片（含小流量关联的副本），以及其中最先到达的数量。最常先到的 leg 承担了小流量 UDP。"
+
+msgid "Datagrams received"
+msgstr "收到的数据报"
+
+msgid ""
+"Small-flow datagrams (experimental): TCP data received on this leg as UDP "
+"datagrams, parity aside, and the part that arrived first, ahead of the other "
+"legs, resends and parity."
+msgstr ""
+"小流量数据报（实验）：这条 leg 以 UDP 数据报收到的 TCP 数据（不计校验片），以及其中最先送达的部分，即早于其他 "
+"leg、重发和校验片的部分。"
+
+msgid ""
+"Small-flow datagrams (experimental): TCP data sent as UDP datagrams. "
+"Download: received by this router, and the share that arrived first. Upload: "
+"sent by this router, every leg and resend counted. Parity of error "
+"correction is listed separately."
+msgstr ""
+"小流量数据报（实验）：以 UDP 数据报发送的 TCP 数据。下载：本机收到的量，以及其中先到的比例。上传：本机发出的量，所有 leg "
+"和重发都计入。纠删码的校验片单独列出。"
+
+msgid "Small-flow datagrams"
+msgstr "小流量数据报"
+
+msgid "%s received · %s new (%s)"
+msgstr "收到 %s · 新数据 %s（%s）"
+
+msgid "%s parity"
+msgstr "校验片 %s"
+
+msgid "%s, new %s"
+msgstr "%s，新数据 %s"
+
+msgid "UDP check loss"
+msgstr "UDP 检查丢包"
+
+msgid "recent"
+msgstr "最近"
+
+msgid "since start"
+msgstr "启动以来"
+
+msgid ""
+"UDP health checks on this leg that went unanswered within the failover "
+"timeout: the round-trip loss of small datagrams. Recent: the last 64 checks, "
+"about a minute; checks run four times as often while a reply is overdue."
+msgstr ""
+"这条 leg 上在故障判定超时内没有回复的 UDP 健康检查所占比例，即小数据报的往返丢包率。最近：最近 64 "
+"次检查，约一分钟；回复逾期时检查频率提高到四倍。"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Backup"
+msgstr "备用"
+
+msgid "S"
+msgstr "小"
+
+msgid "B"
+msgstr "大"
+
+msgid "F"
+msgstr "接"
+
+msgid "Mismatch"
+msgstr "不匹配"
+
+msgid "Unavailable %s"
+msgstr "不可用 %s"
+
+msgid "Observing %s"
+msgstr "观察中 %s"
+
+msgid "Observing"
+msgstr "观察中"
+
+msgid "Reply late %s"
+msgstr "回复延迟 %s"
+
+msgid "No data"
+msgstr "无数据"
+
+msgid "Was unavailable for %s (%s)"
+msgstr "曾不可用 %s（%s）"
+
+msgid "Unavailable: %s"
+msgstr "不可用：%s"
+
+msgid "No reply for %s, taken out of use (%s)"
+msgstr "%s 无回复，停用（%s）"
+
+msgid "Replies again after %s, observing"
+msgstr "中断 %s 后恢复回复，观察中"
+
+msgid "In use again"
+msgstr "恢复使用"
+
+msgid "UDP replies missing"
+msgstr "UDP 无回复"
+
+msgid "UDP replies again"
+msgstr "UDP 恢复回复"
+
+msgid "Schematic"
+msgstr "调度示意图"
+
+msgid "This router"
+msgstr "本机"
+
+msgid "Details of leg%d"
+msgstr "leg%d 详情"
+
+msgid "Loss"
+msgstr "丢包"
+
+msgid "%d direct"
+msgstr "%d 直连"
+
+msgid "%s ago"
+msgstr "%s 前"
+
+msgid "Control screen"
+msgstr "控制屏"
+
+msgid "Memory"
+msgstr "内存"
+
+msgid "Last report"
+msgstr "上次报告"
+
+msgid "Load: current / peak since start"
+msgstr "负载：当前 / 启动以来峰值"
+
+msgid "Orange: over 90% of the peak, the leg runs at capacity"
+msgstr "橙色：超过峰值的 90%，这条 leg 已满载"
+
+msgid "Events"
+msgstr "事件"
+
+msgid "Live"
+msgstr "实时"
+
+msgid "of %s"
+msgstr "上限 %s"
+
+msgid "peak %s"
+msgstr "峰值 %s"
+
+msgid "No events since this page opened"
+msgstr "页面打开以来没有事件"
+
+msgid "Copy overhead"
+msgstr "副本开销"
+
+msgid "Flow map"
+msgstr "流向图"
+
+msgid "RTT, 60 s"
+msgstr "RTT，60 秒"
+
+msgid ""
+"Health over the last 5 minutes while this page was open: green usable, amber "
+"late or observing, red unavailable, grey on standby."
+msgstr "页面打开期间最近 5 分钟的状态：绿色可用，黄色回复延迟或观察中，红色不可用，灰色待命。"
+
+msgid "Connections to legs"
+msgstr "连接 → leg"
+
+msgid "fastest connections now"
+msgstr "当前最快的连接"
+
+msgid "Direction"
+msgstr "方向"
+
+msgid "Bulk flow: its share on each leg"
+msgstr "大流量：在各 leg 上的份额"
+
+msgid "Small flow: on every leg carrying small flows"
+msgstr "小流量：在每条承载小流量的 leg 上发送"
+
+msgid "Other connections and UDP"
+msgstr "其他连接和 UDP"
+
+msgid "Widths on a log scale; hover for numbers, select a leg for its details."
+msgstr "宽度为对数刻度；悬停看数值，点选 leg 看详情。"
+
+msgid "Download: small %d · bulk %d"
+msgstr "下载：小流量 %d · 大流量 %d"
+
+msgid "failover %d"
+msgstr "接管 %d"
+
+msgid "usable · %d backup"
+msgstr "可用 · %d 条备用"
+
+msgid "usable"
+msgstr "可用"
+
+msgid "Share of the legs' downloads that are copies of small flows"
+msgstr "各 leg 下载中小流量副本的比例"
+
+msgid "UDP: %d associations, direct"
+msgstr "UDP：%d 个关联，直连"
+
+msgid "UDP: %d associations, small %d, bulk %d"
+msgstr "UDP：%d 个关联，小流量 %d，大流量 %d"
+
+msgid "leg%d: %s, copies and parity included"
+msgstr "leg%d：%s，含副本和校验片"
+
+msgid "sent on every leg carrying small flows"
+msgstr "在每条承载小流量的 leg 上发送"
+
+msgid "Download, 60 s"
+msgstr "下载，60 秒"
+
+msgid "Upload, 60 s"
+msgstr "上传，60 秒"
+
+msgid "Speed of each leg over the last 60 seconds"
+msgstr "最近 60 秒各 leg 速率"
+
+msgid "60 s ago"
+msgstr "60 秒前"
+
+msgid "now"
+msgstr "现在"
+
+msgid "Last 60 seconds"
+msgstr "最近 60 秒"
+
+msgid "download above, upload below, each on its own scale"
+msgstr "上方下载，下方上传，各用各的刻度"
+
+msgid "Fastest connections"
+msgstr "最快的连接"
+
+msgid "Upload: %s"
+msgstr "上传：%s"
+
+msgid "Download: %s"
+msgstr "下载：%s"
+
+msgid "(not attached)"
+msgstr "（未接入）"
+
+msgid "waiting for the first reply"
+msgstr "等待首次回复"
+
+msgid "reply %s ago"
+msgstr "%s 前回复"
+
+msgid ""
+"TCP health check of this leg: time since the last reply; the bar fills at "
+"the failover timeout."
+msgstr "这条 leg 的 TCP 健康检查：距上次回复的时间，满格为故障判定超时。"
+
+msgid "The same over UDP. TCP on the leg is judged separately."
+msgstr "UDP 的同一检查。leg 上的 TCP 单独判定。"
+
+msgid "Healthy for"
+msgstr "连续健康"
+
+msgid "How long TCP checks have been answered in a row."
+msgstr "TCP 检查连续得到回复的时长。"
+
+msgid ""
+"Round trip of the UDP health checks. The leg with the shortest one among "
+"those carrying all flows carries bulk UDP."
+msgstr "UDP 健康检查的往返时间。承载全部流的 leg 中往返最短的一条承载大流量 UDP。"
+
+msgid ""
+"Round trips of the pings that active connections send on this leg, queueing "
+"in the node included. The bar spans the range; the mark is the average."
+msgstr "活跃连接在这条 leg 上发送的 ping 的往返时间，含节点内的排队。横条为范围，竖线为平均值。"
+
+msgid "Speed / peak"
+msgstr "速率 / 峰值"
+
+msgid ""
+"Current speed on this leg; the bar fills at its highest one-second speed "
+"since sing-box started."
+msgstr "这条 leg 的当前速率；满格为启动以来最高的 1 秒速率。"
+
+msgid ""
+"Bytes this router sent on this leg that wait for acknowledgement · the most "
+"this leg may hold."
+msgstr "本机在这条 leg 上已发出、等待确认的字节 · 这条 leg 最多可容纳的量。"
+
+msgid "The same for downloads, as the server reports it."
+msgstr "下载方向的同一数值，由服务器报告。"
+
+msgid ""
+"Bytes queued for this leg's writer, waiting to go to the node; the bar fills "
+"at the peak."
+msgstr "排队等这条 leg 的写入器交给节点的字节；满格为峰值。"
+
+msgid "The same at the server."
+msgstr "服务器上的同一数值。"
+
+msgid "UDP relayed on this leg now: download · upload."
+msgstr "这条 leg 当前转发的 UDP：下载 · 上传。"
+
+msgid "UDP since start"
+msgstr "启动以来 UDP"
+
+msgid ""
+"UDP relayed on this leg since sing-box started: download · upload · copies "
+"of small associations sent."
+msgstr "启动以来这条 leg 转发的 UDP：下载 · 上传 · 发出的小流量关联副本。"
+
+msgid "UDP queue drops"
+msgstr "UDP 队列丢弃"
+
+msgid "Datagrams dropped because this leg's send queue was full."
+msgstr "这条 leg 的发送队列已满而丢弃的数据报。"
+
+msgid "Delay"
+msgstr "时延"
+
+msgid "Transfer"
+msgstr "传输"
+
+msgid "UDP and copies"
+msgstr "UDP 与副本"
+
+msgid ""
+"Highest one-second speed of all connections together since sing-box started."
+msgstr "启动以来全部连接合计的最高 1 秒速率。"
+
+msgid ""
+"Traffic of all connections since sing-box started, each byte counted once."
+msgstr "启动以来全部连接的流量，每个字节只计一次。"
+
+msgid "states and counts"
+msgstr "状态和计数"
+
+msgid "leg modes and settings"
+msgstr "leg 的模式和设置"
+
+msgid "all other counters"
+msgstr "其余计数"
+
+msgid "health changes since this page opened"
+msgstr "页面打开后的健康变化"
+
+msgid "View"
+msgstr "视图"
+
+msgid "by current speed; a connection that just went idle stays a few seconds"
+msgstr "按当前速率排序；刚空闲的连接会保留几秒"
+
+msgid "Where one connection's bytes are: send buffer, legs, receive buffer."
+msgstr "一条连接的数据在发送缓冲、各 leg 和接收缓冲中的位置。"
+
+msgid "↑ Upload: this router sends"
+msgstr "↑ 上传：本机发送"
+
+msgid "↓ Download: this router receives"
+msgstr "↓ 下载：本机接收"
+
+msgid "All connections"
+msgstr "全部连接"
+
+msgid "send buffer"
+msgstr "发送缓冲"
+
+msgid "In flight"
+msgstr "在途"
+
+msgid "Sent and waiting for acknowledgement."
+msgstr "已发出，等待确认。"
+
+msgid "Unsent"
+msgstr "待发送"
+
+msgid "Written by the application, waiting to be sent."
+msgstr "应用已写入，等待发送。"
+
+msgid "Peer window"
+msgstr "对端窗口"
+
+msgid "How much more the server accepts beyond the acknowledged data."
+msgstr "服务器在已确认数据之后还能接收的量。"
+
+msgid "Oldest in flight"
+msgstr "最早在途"
+
+msgid "Time since the oldest byte in flight was sent."
+msgstr "在途最早的字节已发出的时间。"
+
+msgid "resends"
+msgstr "重发"
+
+msgid "Datagram RTT / RTO"
+msgstr "数据报 RTT / 超时"
+
+msgid ""
+"Round trip of this connection's datagrams, and how long a datagram waits for "
+"its acknowledgement before it is resent."
+msgstr "这条连接数据报的往返时间，以及数据报等待确认多久后重发。"
+
+msgid "Datagrams in flight"
+msgstr "在途数据报"
+
+msgid "Pieces sent only as datagrams and waiting for acknowledgement."
+msgstr "只以数据报发出、等待确认的分片。"
+
+msgid "Resent as datagrams"
+msgstr "数据报重发"
+
+msgid "Pieces lost on every leg and sent again as datagrams."
+msgstr "在所有 leg 上都丢失、再次以数据报发出的分片。"
+
+msgid "Resent on streams"
+msgstr "在 stream 上重发"
+
+msgid ""
+"Bytes resent on a leg's stream: after datagrams failed, or a leg was lost or "
+"stalled."
+msgstr "在 leg 的 stream 上重发的字节：数据报发送失败、leg 断开或停滞之后。"
+
+msgid "Copies on other legs"
+msgstr "其他 leg 上的副本"
+
+msgid "Copies of this small flow's data on the other legs' streams."
+msgstr "这条小流量的数据在其他 leg 的 stream 上的副本。"
+
+msgid "Send buffer"
+msgstr "发送缓冲"
+
+msgid ""
+"Data the server keeps until it is acknowledged, all connections together."
+msgstr "服务器保留到被确认为止的数据，全部连接合计。"
+
+msgid "Unsent limit"
+msgstr "待发送上限"
+
+msgid "The most a connection may queue on the server for sending."
+msgstr "每条连接在服务器上最多可排队待发送的量。"
+
+msgid "Bytes the server resent, all connections together."
+msgstr "服务器重发的字节，全部连接合计。"
+
+msgid "When the server last reported its state."
+msgstr "服务器上次报告状态的时间。"
+
+msgid "receive buffer"
+msgstr "接收缓冲"
+
+msgid "Waiting to be read"
+msgstr "待读取"
+
+msgid "Arrived in order, waiting for the application to read it."
+msgstr "已按顺序到达，等待应用读取。"
+
+msgid "Missing at the head"
+msgstr "队头缺失"
+
+msgid ""
+"Bytes still on their way while later bytes have arrived and wait for them."
+msgstr "还在路上的字节，后面已到的字节在等它们。"
+
+msgid "Stored out of order"
+msgstr "乱序暂存"
+
+msgid "Later bytes that arrived early and wait for the missing ones."
+msgstr "提前到达、等待缺失部分的后续字节。"
+
+msgid "Head waiting"
+msgstr "队头等待"
+
+msgid "How long the later bytes have waited for the first missing one."
+msgstr "后续字节等待第一个缺失字节的时长。"
+
+msgid "Window"
+msgstr "窗口"
+
+msgid "How much more the server may send beyond what the application has read."
+msgstr "服务器在应用已读取的数据之后还可发送的量。"
+
+msgid "next expected"
+msgstr "待收位置"
+
+msgid "acknowledged"
+msgstr "已确认"
+
+msgid "read by the application"
+msgstr "应用已读取"
+
+msgid "This leg's speed in this direction, all connections."
+msgstr "这条 leg 在这个方向的速率，全部连接合计。"
+
+msgid "Connection"
+msgstr "连接"
+
+msgid "Connection pipeline"
+msgstr "连接管线"
+
+msgid "Missing"
+msgstr "缺失"
+
+msgid "Stored out of order (drawn at the end)"
+msgstr "乱序暂存（画在末端）"
+
+msgid "Busiest now"
+msgstr "当前最忙"
+
+msgid "idle, last state"
+msgstr "已空闲，最后状态"
+
+msgid "this sing-box does not report connection buffers"
+msgstr "此 sing-box 不报告连接缓冲"
+
+msgid "all connections idle"
+msgstr "所有连接都空闲"
+
+msgid "No connection to show"
+msgstr "没有可显示的连接"
+
+msgid "not attached"
+msgstr "未接入"
+
+msgid "backup"
+msgstr "备用"
+
+msgid "waiting for data"
+msgstr "等待数据"
+
+msgid "lag %s · last data %s ago"
+msgstr "落后 %s · 最近数据 %s 前"
+
+msgid "window"
+msgstr "窗口"
+
+msgid ""
+"This connection's bytes held by this leg, against the leg's own limit; the "
+"end part still waits for the leg's writer."
+msgstr "这条 leg 持有的本连接数据与它自身上限之比；末端部分还在等它写出。"
+
+msgid ""
+"A tape is as long as its buffer can hold: up, the peer's window and the "
+"unsent limit; down, the receive window. The legs use the same scale."
+msgstr "纸带长度即缓冲容量：上行为对端窗口加待发送上限，下行为接收窗口。各 leg 使用同一刻度。"
+
+msgid ""
+"▼ marks a leg: up, the newest byte handed to it, with the bytes it still "
+"holds behind and, below, its holding against its own limit; down, the newest "
+"byte that arrived on it. Select a leg for its details."
+msgstr ""
+"▼ 标出各 leg：上行指向交给它的最新字节，其后是它仍持有的数据，下方小条是持有量与自身上限之比；下行指向经它到达的最新字节。点选 leg 查看详情。"
+
+msgid "%s of %s held (%s)"
+msgstr "已占 %s / 共 %s（%s）"
+
+msgid "delivery %s"
+msgstr "送达 %s"
+
+msgid "%s / %s · lag %s · queued %s"
+msgstr "%s / %s · 落后 %s · 排队 %s"
+
+msgid "Traffic"
+msgstr "流量"
+
+msgid "%d connections"
+msgstr "%d 条连接"
+
+msgid "TCP only"
+msgstr "仅 TCP"
+
+msgid "UDP healthy"
+msgstr "UDP 健康"
+
+msgid "UDP unavailable"
+msgstr "UDP 不可用"
+
+msgid ""
+"Application data on this leg since sing-box started: TCP data on its streams "
+"and as datagrams, and relayed UDP, copies and error-correction parity "
+"included."
+msgstr "sing-box 启动以来这条 leg 承载的应用数据：leg 的 stream 和数据报里的 TCP 数据，加上中继的 UDP，含副本和纠删码校验片。"
+
+msgid ""
+"Every byte Multipath sent and received on this leg since sing-box started: "
+"the data, hellos, frame headers, control frames, feedback, health checks and "
+"datagram headers. The node protocol (such as Hysteria2) adds its own "
+"encryption and headers on top."
+msgstr ""
+"sing-box 启动以来 Multipath 在这条 leg 上收发的全部字节：数据、hello、帧头、控制帧、反馈、健康检查和数据报头。节点协议（如 "
+"Hysteria2）在此之上另加自己的加密和包头。"
+
+msgid "Data ↓%s ↑%s"
+msgstr "数据 ↓%s ↑%s"
+
+msgid "All ↓%s ↑%s"
+msgstr "全部 ↓%s ↑%s"
+
+msgid "Data since start"
+msgstr "启动以来的数据"
+
+msgid "All bytes since start"
+msgstr "启动以来的全部字节"
+
+msgid ""
+"The installed sing-box (%s) speaks Multipath protocol v15 or older. This "
+"version of HomeProxy configures protocol v16: install the matching "
+"singbox-multipath build."
+msgstr ""
+"已安装的 sing-box（%s）使用 v15 或更早的 Multipath 协议。此版本 HomeProxy 配置的是 v16 协议：请安装配套的 "
+"singbox-multipath。"
+
+#: htdocs/luci-static/resources/view/homeproxy/node.js:455
+msgid "the frame size to 512 MiB"
+msgstr "帧大小到 512 MiB 之间的值"
+
+#: htdocs/luci-static/resources/view/homeproxy/node.js:710
+msgid "1 KiB to 1 MiB"
+msgstr "1 KiB 到 1 MiB 之间的值"
+
+#: htdocs/luci-static/resources/view/homeproxy/node.js:749
+msgid "at most %d frames of this frame size (64 MiB in all)"
+msgstr "不超过 %d 帧（按此帧大小共 64 MiB）"
+
+#: htdocs/luci-static/resources/view/homeproxy/node.js:410
+msgid "%s (deleted node)"
+msgstr "%s（已删除的节点）"
+
+#: htdocs/luci-static/resources/view/homeproxy/node.js:423
+msgid "Node %s was deleted; choose another node for this leg."
+msgstr "节点 %s 已删除，请为这个 leg 另选节点。"
+
+msgid "Dial"
+msgstr "拨号"
+
+msgid "data shards"
+msgstr "数据片"
+
+msgid "data shards, parity as its loss needs"
+msgstr "数据片，按丢包加校验片"
+
+msgid "parity shards"
+msgstr "校验片"
+
+msgid "one parity shard per batch"
+msgstr "每批 1 片校验片"
+
+msgid "Datagram loss"
+msgstr "数据报丢包"
+
+msgid "One-way loss of this router's small-flow datagrams on this leg: from their acknowledgements, or estimated from the UDP checks until there are some. Error correction gives each leg parity by it."
+msgstr "这台路由器发出的小流量数据报在这条 leg 上的单向丢包率：有确认后按确认计算，之前由 UDP 检查估计。纠删码按它给每条 leg 分配校验片。"
+
+msgid "%s (from acknowledgements)"
+msgstr "%s（按确认）"
+
+msgid "%s (estimated from checks)"
+msgstr "%s（由检查估计）"
+
+msgid "Datagram RTT"
+msgstr "数据报 RTT"
+
+msgid "Round trip of small-flow datagrams on this leg as this router measures it from their acknowledgements, and its variation. With error correction, each upload batch's data shards go on the leg with the shortest one."
+msgstr "这台路由器根据确认测得的这条 leg 上小流量数据报的往返时间及其波动。启用纠删码时，上行每批的数据片走往返时间最短的 leg。"
+
+msgid "Error correction"
+msgstr "纠删码"
+
+msgid "What this leg takes of each upload batch with error correction, by the rule this router applies: the data shards go on the leg with the shortest datagram round trip among those whose UDP works and that carry small flows; every other one takes parity, a batch's worth without loss and more with it, so that it alone would complete the batch; a leg losing more than 60% takes one parity shard per batch. Downloads follow the same rule with the server's measurements."
+msgstr "启用纠删码时这条 leg 承载上行每批的哪一部分，按这台路由器使用的规则：数据片走 UDP 可用且承载小流量的 leg 中数据报往返时间最短的那条；其他 leg 走校验片，无丢包时一批一份，有丢包时加到它单独就能凑齐一批；丢包超过 60% 的 leg 每批只走 1 片校验片。下行按同样的规则，用服务器的测量。"
+
+msgid "data shards: %s"
+msgstr "数据片：%s"
+
+msgid "parity: %s"
+msgstr "校验片：%s"
+
+msgid "Error correction of this router's uploads: the leg that takes each batch's data shards now, and the legs that take its parity. The server decides downloads by the same rule with its own measurements."
+msgstr "这台路由器上行的纠删码：当前每批数据片走的 leg，以及走校验片的 leg。下行由服务器按同样的规则、用它自己的测量决定。"

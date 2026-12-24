@@ -17,86 +17,113 @@ mkdir('/var/run');
 mkdir('/var/run/homeproxy');
 mkdir('/var/run/homeproxy/multipath-status');
 const directory = '/var/run/homeproxy/multipath-status/';
-writefile(directory + 'current.json', '{"schema_version":5,"node":{"tag":"test"}}');
-writefile(directory + 'old.json', '{"schema_version":4,"node":{"tag":"old"}}');
+writefile(directory + 'current.json', '{"schema_version":6,"node":{"tag":"test"}}');
+writefile(directory + 'old.json', '{"schema_version":5,"node":{"tag":"old"}}');
 writefile(directory + 'broken.json', '{broken');
-writefile(directory + 'wrong.json', '{"schema_version":5,"node":false}');
+writefile(directory + 'wrong.json', '{"schema_version":6,"node":false}');
 writefile(directory + 'large.json', sprintf('%1100000s', 'x'));
 symlink(directory + 'current.json', directory + 'link.json');
 const methods = loadfile('/src/root/usr/share/rpcd/ucode/luci.homeproxy')()['luci.homeproxy'];
 const result = methods.multipath_status.call();
-check(length(result.nodes) === 1 && result.nodes[0].node.tag === 'test', 'RPC must accept only valid regular schema-5 files');
-check(length(result.incompatible_schemas) === 1 && result.incompatible_schemas[0] === 4, 'RPC must report old schema');
+check(length(result.nodes) === 1 && result.nodes[0].node.tag === 'test', 'RPC must accept only valid regular schema-6 files');
+check(length(result.incompatible_schemas) === 1 && result.incompatible_schemas[0] === 5, 'RPC must report old schema');
 for (let name in ['current', 'old', 'broken', 'wrong', 'large', 'link']) unlink(directory + name + '.json');
-print('PASS: real ucode RPC: schema 5, old-schema diagnostic, malformed/oversized/symlink rejection\n');
+print('PASS: real ucode RPC: schema 6, old-schema diagnostic, malformed/oversized/symlink rejection\n');
 
-/* Migration from beta9: early-write flag, default-valued ceiling, untouched example values. */
+/* Migration to protocol v16: equal legs with a mode per direction. */
 writefile('/etc/config/homeproxy', readfile('/src/root/etc/config/homeproxy'));
 let migration = cursor();
-// The example node exactly as shipped before beta10.
-const shipped_example = {
+function set_node(name, values) {
+	migration.delete('homeproxy', name);
+	migration.set('homeproxy', name, 'node');
+	for (let key in values)
+		migration.set('homeproxy', name, key, values[key]);
+}
+// beta12 example: upload not aggregated, download aggregated, leg0 saving downloads.
+set_node('multipath_example', {
 	label: 'Multipath (example)', type: 'multipath', multipath_preferred: 'multipath_leg0_example',
 	multipath_secondary: 'multipath_leg1_example', multipath_udp_outbound: 'preferred', multipath_server: '10.66.67.1',
 	multipath_server_port: '39000', multipath_upload_aggregation_enabled: '0', multipath_download_aggregation_enabled: '1',
-	multipath_download_leg0_traffic_saving: '0', multipath_failover_enabled: '0', multipath_failover_timeout: '5',
-	multipath_failback_delay: '30', multipath_download_activation_on_queue: '1', multipath_download_activation_threshold_mbps: '120',
-	multipath_download_activation_window: '1', multipath_frame_size: '64KB', multipath_download_queue_frames: '256', tcp_fast_open: '1'
-};
-function set_example(name, overrides) {
-	migration.delete('homeproxy', name);
-	migration.set('homeproxy', name, 'node');
-	for (let key in shipped_example)
-		migration.set('homeproxy', name, key, (key in overrides) ? overrides[key] : shipped_example[key]);
-}
-set_example('multipath_example', {});
-migration.set('homeproxy', 'mine', 'node');
-migration.set('homeproxy', 'mine', 'type', 'multipath');
-migration.set('homeproxy', 'mine', 'multipath_upload_queue_frames', '512');
-migration.set('homeproxy', 'mine', 'multipath_upload_activation_threshold_mbps', '120');
-migration.set('homeproxy', 'mine', 'multipath_upload_activation_window', '1');
+	multipath_download_leg0_traffic_saving: '1', multipath_failover_enabled: '0', multipath_failover_timeout: '5',
+	multipath_failback_delay: '30', multipath_download_activation_threshold_mbps: '120', multipath_frame_size: '64KB',
+	multipath_download_queue_frames: '512', multipath_upload_receive_window_bytes: '64MB', multipath_queue_frames: 'legacy', tcp_fast_open: '1'
+});
+// v15 prototype: a third leg spared, with copies, redundancy and failover.
+set_node('mine', {
+	type: 'multipath', multipath_preferred: 'a', multipath_secondary: 'b', multipath_extra: [ 'c' ], multipath_saving: [ 'c' ],
+	multipath_redundancy_includes_saving: '1', multipath_upload_redundancy_mbps: '8', multipath_download_redundancy_mbps: '16',
+	multipath_failover_enabled: '1', multipath_failover_timeout: '7', multipath_preferred_auto: '1', multipath_udp_redundancy_mbps: '4'
+});
+// Every other leg spared without copies: leg0 keeps carrying all flows.
+set_node('spared', {
+	type: 'multipath', multipath_preferred: 'a', multipath_secondary: 'b', multipath_saving: [ 'b' ],
+	multipath_download_leg0_traffic_saving: '1', multipath_upload_redundancy_mbps: '0', multipath_download_redundancy_mbps: '0'
+});
 migration.commit('homeproxy');
 check(system('ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/migrate_config.uc') === 0, 'Migration failed');
 migration = cursor();
-check(migration.get('homeproxy', 'multipath_example', 'multipath_tcp_fast_open') === '1' && migration.get('homeproxy', 'multipath_example', 'tcp_fast_open') == null, 'Early-write flag not moved');
-for (let key in ['queue_frames', 'activation_threshold_mbps', 'activation_window'])
-	check(migration.get('homeproxy', 'multipath_example', 'multipath_download_' + key) == null, 'Example default not cleared: ' + key);
-check(migration.get('homeproxy', 'mine', 'multipath_upload_queue_frames') === '512', 'Custom ceiling must stay');
-check(migration.get('homeproxy', 'mine', 'multipath_upload_activation_threshold_mbps') === '120' && migration.get('homeproxy', 'mine', 'multipath_upload_activation_window') === '1', 'User activation settings must stay');
+const get = (name, key) => migration.get('homeproxy', name, key);
+check(get('multipath_example', 'multipath_leg1') === 'multipath_leg0_example' && get('multipath_example', 'multipath_leg2') === 'multipath_leg1_example', 'Example legs lost');
+check(get('multipath_example', 'multipath_leg1_upload') == null && get('multipath_example', 'multipath_leg1_download') === 'small', 'leg0 traffic saving must become small downloads');
+check(get('multipath_example', 'multipath_leg2_upload') === 'backup' && get('multipath_example', 'multipath_leg2_download') == null, 'Disabled upload aggregation must make leg2 an upload backup');
+check(get('multipath_example', 'multipath_queue_frames') === '512' && get('multipath_example', 'multipath_receive_window_bytes') === '64MB', 'Ceilings must merge');
+check(get('multipath_example', 'multipath_failover_timeout') == null && get('multipath_example', 'multipath_small_flow_mbps') == null, 'Defaults must stay unset');
+check(get('multipath_example', 'multipath_tcp_fast_open') === '1' && get('multipath_example', 'tcp_fast_open') == null, 'Early-write flag not moved');
+for (let key in [ 'multipath_preferred', 'multipath_secondary', 'multipath_udp_outbound', 'multipath_failover_enabled', 'multipath_upload_aggregation_enabled', 'multipath_download_activation_threshold_mbps' ])
+	check(get('multipath_example', key) == null, 'Old option kept: ' + key);
+check(get('mine', 'multipath_leg3') === 'c' && get('mine', 'multipath_leg3_upload') === 'small' && get('mine', 'multipath_leg3_download') === 'small', 'A spared leg with copies must carry small flows only');
+check(get('mine', 'multipath_leg1_download') == null && get('mine', 'multipath_small_flow_mbps') === '16' && get('mine', 'multipath_failover_timeout') === '7', 'v15 settings lost');
+for (let key in [ 'multipath_extra', 'multipath_saving', 'multipath_redundancy_includes_saving', 'multipath_preferred_auto', 'multipath_udp_redundancy_mbps', 'multipath_upload_redundancy_mbps' ])
+	check(get('mine', key) == null, 'Old option kept: ' + key);
+check(get('spared', 'multipath_leg2_upload') === 'backup' && get('spared', 'multipath_leg1_download') == null && get('spared', 'multipath_small_flow_mbps') === '0', 'Each direction must keep a leg carrying all flows');
+check(system('ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/migrate_config.uc') === 0, 'Second migration failed');
+migration = cursor();
+check(get('multipath_example', 'multipath_leg1_download') === 'small' && get('mine', 'multipath_leg3') === 'c', 'Migration must be idempotent');
+print('PASS: v16 migration: legs, modes from spared legs, leg0 saving and disabled aggregation, merged ceilings, small flow rate, idempotent\n');
 
-/* An edited example keeps its values: they may be the user's own. */
+/* Migration edge cases: what old configurations meant, odd or re-upgraded nodes */
 writefile('/etc/config/homeproxy', readfile('/src/root/etc/config/homeproxy'));
 migration = cursor();
-set_example('multipath_example', { label: 'My aggregate', multipath_secondary: 'other_leg' });
+// nleg-dev: redundancy left empty was off, so a spared leg carried nothing.
+set_node('quiet', { type: 'multipath', multipath_preferred: 'a', multipath_secondary: 'b', multipath_saving: [ 'b' ], multipath_redundancy_includes_saving: '1' });
+// beta: aggregation on but none of its conditions kept uploads on leg0.
+set_node('noact', { type: 'multipath', multipath_preferred: 'a', multipath_secondary: 'b', multipath_upload_aggregation_enabled: '1',
+	multipath_upload_activation_on_queue: '0', multipath_download_aggregation_enabled: '1', multipath_download_activation_on_queue: '0',
+	multipath_download_activation_threshold_mbps: '120' });
+// per-direction ceilings merge to the larger.
+set_node('ceil', { type: 'multipath', multipath_preferred: 'a', multipath_secondary: 'b',
+	multipath_upload_send_buffer_bytes: '256MB', multipath_download_send_buffer_bytes: '64MB',
+	multipath_upload_queue_frames: '1024', multipath_download_queue_frames: '64',
+	multipath_upload_path_stall_timeout_min: '2s', multipath_download_path_stall_timeout_min: '500ms' });
+// a leg listed twice, leftovers of an earlier migration, a bad rate
+set_node('odd', { type: 'multipath', multipath_preferred: 'a', multipath_secondary: 'b', multipath_extra: [ 'b' ],
+	multipath_leg3: 'z', multipath_leg3_upload: 'small', multipath_leg2_download: 'backup', multipath_download_redundancy_mbps: 'abc' });
+// no preferred leg
+set_node('second', { type: 'multipath', multipath_secondary: 'b', multipath_extra: [ 'c' ], multipath_failover_enabled: '1' });
 migration.commit('homeproxy');
 check(system('ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/migrate_config.uc') === 0, 'Migration failed');
 migration = cursor();
-check(migration.get('homeproxy', 'multipath_example', 'multipath_download_activation_threshold_mbps') === '120' && migration.get('homeproxy', 'multipath_example', 'multipath_download_activation_window') === '1', 'Edited example lost its activation settings');
-print('PASS: beta10 migration keeps user settings and clears only the untouched shipped example\n');
+check(get('quiet', 'multipath_leg2_upload') === 'backup' && get('quiet', 'multipath_leg2_download') === 'backup' && get('quiet', 'multipath_small_flow_mbps') === '0', 'Empty nleg-dev redundancy must stay off');
+check(get('noact', 'multipath_leg2_upload') === 'backup' && get('noact', 'multipath_leg2_download') == null, 'Aggregation without conditions must keep the direction on leg0');
+check(get('ceil', 'multipath_send_buffer_bytes') === '256MB' && get('ceil', 'multipath_queue_frames') === '1024' && get('ceil', 'multipath_path_stall_timeout_min') === '2s', 'Ceilings must merge to the larger');
+check(get('odd', 'multipath_leg2') === 'b' && get('odd', 'multipath_leg3') == null && get('odd', 'multipath_leg3_upload') == null && get('odd', 'multipath_leg2_download') == null, 'Duplicate or stale legs kept');
+// an nleg-dev node (it has extra legs) whose rate cannot be read: off, as empty was
+check(get('odd', 'multipath_small_flow_mbps') === '0', 'Bad redundancy rate migrated: ' + get('odd', 'multipath_small_flow_mbps'));
+check(get('second', 'multipath_leg1') === 'b' && get('second', 'multipath_leg2') === 'c' && get('second', 'multipath_secondary') == null && get('second', 'multipath_failover_timeout') == null, 'Node without a preferred leg not migrated');
+print('PASS: v16 migration edge cases: empty nleg-dev redundancy, aggregation without conditions, larger ceilings, duplicate and stale legs, no preferred leg\n');
 
 writefile('/etc/config/homeproxy', readfile('/src/root/etc/config/homeproxy'));
 const uci = cursor();
 uci.set('homeproxy', 'config', 'main_node', 'multipath_example');
 uci.set('homeproxy', 'config', 'routing_mode', 'global');
 // No external connections are opened; only generate and validate JSON.
-uci.set('homeproxy', 'multipath_example', 'multipath_bandwidth_leg0_mbps', '160');
-uci.set('homeproxy', 'multipath_example', 'multipath_bandwidth_leg1_mbps', '750');
-
-const legacy = ['aggregation_enabled', 'activation_on_queue', 'activation_threshold_mbps', 'activation_after_bytes', 'activation_after_bytes_min_mbps', 'activation_window', 'queue_frames', 'chunk_size', 'max_reorder_frames', 'max_reorder_bytes', 'leg1_replay_bytes', 'leg1_replay_timeout'];
-for (let key in legacy) uci.set('homeproxy', 'multipath_example', 'multipath_' + key, 'invalid-ignored-value');
-uci.set('homeproxy', 'multipath_example', 'multipath_upload_aggregation_enabled', '0');
-uci.set('homeproxy', 'multipath_example', 'multipath_download_aggregation_enabled', '1');
-uci.set('homeproxy', 'multipath_example', 'multipath_download_leg0_traffic_saving', '1');
-uci.set('homeproxy', 'multipath_example', 'multipath_download_activation_on_queue', '0');
-uci.set('homeproxy', 'multipath_example', 'multipath_download_activation_threshold_mbps', '0');
-uci.set('homeproxy', 'multipath_example', 'multipath_download_activation_after_bytes', '2MB');
-uci.set('homeproxy', 'multipath_example', 'multipath_download_activation_after_bytes_min_mbps', '0');
-uci.set('homeproxy', 'multipath_example', 'multipath_download_send_buffer_bytes', '64MB');
-uci.set('homeproxy', 'multipath_example', 'multipath_download_receive_window_bytes', '128 MB');
-uci.set('homeproxy', 'multipath_example', 'multipath_download_path_stall_timeout_min', '2');
-uci.set('homeproxy', 'multipath_example', 'multipath_upload_activation_window', '200ms');
 uci.set('homeproxy', 'multipath_example', 'multipath_handshake_timeout', '15');
 uci.set('homeproxy', 'multipath_example', 'multipath_frame_size', '64KB');
 uci.set('homeproxy', 'multipath_example', 'multipath_memory_limit', '256MB');
+uci.set('homeproxy', 'multipath_example', 'multipath_send_buffer_bytes', '64MB');
+uci.set('homeproxy', 'multipath_example', 'multipath_receive_window_bytes', '128 MB');
+uci.set('homeproxy', 'multipath_example', 'multipath_path_stall_timeout_min', '2');
+uci.set('homeproxy', 'multipath_example', 'multipath_queue_frames', '512');
 uci.commit('homeproxy');
 
 function generate() {
@@ -104,60 +131,60 @@ function generate() {
  let config = json(readfile('/var/run/homeproxy/sing-box-c.json'));
  let mp = filter(config.outbounds, node => node.type === 'multipath')[0];
  check(mp != null, 'Missing multipath outbound');
- for (let key in legacy) check(!(key in mp), 'Legacy must not be emitted: ' + key);
- check(!('bandwidth_mbps' in mp), 'Legacy weights must not be emitted');
- check(length(filter(config.outbounds, node => node.tag === mp.outbounds[0] || node.tag === mp.outbounds[1])) === 2, 'Missing child outbounds');
+ for (let key in [ 'outbounds', 'preferred', 'udp_outbound', 'saving_outbounds', 'upload', 'download', 'failover_enabled', 'udp_redundancy_mbps' ])
+  check(!(key in mp), 'Replaced field must not be emitted: ' + key);
+ for (let leg in mp.legs)
+  check(length(filter(config.outbounds, node => node.tag === leg.outbound)) === 1, 'Missing child outbound ' + leg.outbound);
  return mp;
 }
 
 let mp = generate();
-check(mp.upload.aggregation_enabled === false && mp.download.aggregation_enabled === true, 'Direction flags lost');
-check(mp.download.leg0_traffic_saving === true && mp.download.activation_on_queue === false, 'Direction flags lost');
-check(mp.download.activation_threshold_mbps === 0 && mp.download.activation_after_bytes_min_mbps === 0, 'Explicit zero lost');
-check(mp.download.activation_after_bytes === '2MB' && mp.memory_limit === '256MB' && mp.frame_size === '64KB', 'Size strings lost');
-check(mp.download.send_buffer_bytes === '64MB' && mp.download.receive_window_bytes === '128 MB', 'Window strings lost');
-check(mp.download.path_stall_timeout_min === '2s', 'Stall floor not emitted as duration');
-check(mp.upload.activation_window === '200ms' && mp.handshake_timeout === '15s', 'Duration strings lost');
+check(length(mp.legs) === 2 && mp.legs[0].outbound === 'cfg-multipath_leg0_example-out' && !('upload' in mp.legs[0]) && !('download' in mp.legs[1]), 'Default legs carry all flows');
+check(mp.memory_limit === '256MB' && mp.frame_size === '64KB' && mp.send_buffer_bytes === '64MB' && mp.receive_window_bytes === '128 MB', 'Size strings lost');
+check(mp.path_stall_timeout_min === '2s' && mp.handshake_timeout === '15s' && mp.queue_frames === 512, 'Advanced settings lost');
 check(mp.psk === 'change-me-to-a-long-random-string', 'Pre-shared key lost');
-check(!('tcp_fast_open' in mp), 'Unset early write must use the sing-box default');
-writefile('/tmp/homeproxy-beta10-zero.json', readfile('/var/run/homeproxy/sing-box-c.json'));
+check(!('tcp_fast_open' in mp) && !('small_flow_mbps' in mp) && !('bulk_fallback' in mp) && !('small_flow_datagrams' in mp) && !('small_flow_fec' in mp) && !('failover_timeout' in mp), 'Unset options must use the sing-box defaults');
+writefile('/tmp/homeproxy-v16-default.json', readfile('/var/run/homeproxy/sing-box-c.json'));
 
-uci.set('homeproxy', 'multipath_example', 'multipath_download_activation_after_bytes', '0');
-uci.set('homeproxy', 'multipath_example', 'multipath_download_send_buffer_bytes', '67108864');
-uci.set('homeproxy', 'multipath_example', 'multipath_download_receive_window_bytes', '0');
-uci.set('homeproxy', 'multipath_example', 'multipath_frame_size', '16384');
-uci.set('homeproxy', 'multipath_example', 'multipath_memory_limit', '268435456');
-uci.commit('homeproxy');
-mp = generate();
-check(mp.download.activation_after_bytes === 0 && mp.download.send_buffer_bytes === 67108864 && mp.download.receive_window_bytes === 0 && mp.memory_limit === 268435456 && mp.frame_size === 16384, 'Integer sizes lost');
-writefile('/tmp/homeproxy-beta10-integer.json', readfile('/var/run/homeproxy/sing-box-c.json'));
+uci.set('homeproxy', 'multipath_leg2_example', 'node');
+uci.set('homeproxy', 'multipath_leg2_example', 'type', 'direct');
+uci.set('homeproxy', 'multipath_leg2_example', 'bind_interface', 'wwan');
+uci.set('homeproxy', 'multipath_example', 'multipath_leg3', 'multipath_leg2_example');
+uci.set('homeproxy', 'multipath_example', 'multipath_leg3_upload', 'backup');
+uci.set('homeproxy', 'multipath_example', 'multipath_leg3_download', 'backup');
+uci.set('homeproxy', 'multipath_example', 'multipath_leg1_download', 'small');
+uci.set('homeproxy', 'multipath_example', 'multipath_small_flow_mbps', '0');
+uci.set('homeproxy', 'multipath_example', 'multipath_bulk_fallback', '1');
+uci.set('homeproxy', 'multipath_example', 'multipath_small_flow_datagrams', '1');
+uci.set('homeproxy', 'multipath_example', 'multipath_small_flow_fec', '1');
 uci.set('homeproxy', 'multipath_example', 'multipath_tcp_fast_open', '0');
-uci.commit('homeproxy');
-mp = generate();
-check(mp.tcp_fast_open === false, 'Disabled early write lost');
-
-for (let key in ['aggregation_enabled', 'leg0_traffic_saving', 'activation_on_queue', 'activation_threshold_mbps', 'activation_after_bytes', 'activation_after_bytes_min_mbps', 'send_buffer_bytes', 'receive_window_bytes', 'path_stall_timeout_min'])
- uci.delete('homeproxy', 'multipath_example', 'multipath_download_' + key);
-uci.commit('homeproxy');
-mp = generate();
-for (let key in ['aggregation_enabled', 'leg0_traffic_saving', 'activation_on_queue', 'activation_threshold_mbps', 'activation_after_bytes', 'activation_after_bytes_min_mbps', 'send_buffer_bytes', 'receive_window_bytes', 'path_stall_timeout_min'])
- check(!(key in mp.download), 'Empty optional field must be omitted: ' + key);
-print('PASS: full beta10 UCI generator: directional policies, durations, psk, early write, legacy ignored, child recursion, false/zero, memory formats and defaults\n');
-
-uci.set('homeproxy', 'multipath_example', 'multipath_failover_enabled', '1');
 uci.set('homeproxy', 'multipath_example', 'multipath_failover_timeout', '7');
 uci.set('homeproxy', 'multipath_example', 'multipath_failback_delay', '45');
-uci.set('homeproxy', 'multipath_example', 'multipath_udp_outbound', 'secondary');
 uci.commit('homeproxy');
 mp = generate();
-check(mp.failover_enabled === true && mp.failover_timeout === '7s' && mp.failback_delay === '45s', 'Recovery timers must be emitted in seconds');
-check(mp.udp_outbound === mp.outbounds[1], 'UDP preference must remain independent');
-writefile('/tmp/homeproxy-beta10-recovery.json', readfile('/var/run/homeproxy/sing-box-c.json'));
-uci.set('homeproxy', 'multipath_example', 'multipath_failover_enabled', '0');
+check(length(mp.legs) === 3 && mp.legs[2].upload === 'backup' && mp.legs[2].download === 'backup' && mp.legs[0].download === 'small' && !('upload' in mp.legs[0]), 'Leg modes lost');
+check(mp.small_flow_mbps === 0 && mp.bulk_fallback === true && mp.small_flow_datagrams === true && mp.small_flow_fec === true && mp.tcp_fast_open === false, 'Explicit zero or flags lost');
+check(mp.failover_timeout === '7s' && mp.failback_delay === '45s', 'Health check durations lost');
+writefile('/tmp/homeproxy-v16-modes.json', readfile('/var/run/homeproxy/sing-box-c.json'));
+uci.set('homeproxy', 'multipath_example', 'multipath_small_flow_datagrams', '0');
 uci.commit('homeproxy');
 mp = generate();
-check(mp.failover_enabled === false && !('failover_timeout' in mp) && !('failback_delay' in mp), 'Disabled recovery must omit hidden timers');
-print('PASS: recovery flag, durations, independent UDP preference and disabled timer omission\n');
+check(!('small_flow_datagrams' in mp) && !('small_flow_fec' in mp), 'Error correction kept while hidden must not apply without datagrams');
+uci.set('homeproxy', 'multipath_example', 'multipath_small_flow_datagrams', '1');
+uci.commit('homeproxy');
+uci.set('homeproxy', 'multipath_example', 'multipath_leg2_download', 'small');
+uci.commit('homeproxy');
+check(system('ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/generate_client.uc 2>/dev/null') !== 0, 'A direction without a leg carrying all flows must fail');
+uci.delete('homeproxy', 'multipath_example', 'multipath_leg2_download');
+uci.set('homeproxy', 'multipath_example', 'multipath_leg3', 'multipath_leg0_example');
+uci.commit('homeproxy');
+check(system('ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/generate_client.uc 2>/dev/null') !== 0, 'A node used twice must fail');
+for (let key in [ 'multipath_leg3', 'multipath_leg3_upload', 'multipath_leg3_download', 'multipath_leg1_download', 'multipath_small_flow_mbps', 'multipath_bulk_fallback' ])
+	uci.delete('homeproxy', 'multipath_example', key);
+uci.commit('homeproxy');
+mp = generate();
+check(length(mp.legs) === 2 && !('small_flow_mbps' in mp), 'Two-leg configuration must stay simple');
+print('PASS: v16 generator: legs and modes, third leg, small flow rate, bulk fallback, early write, health durations, advanced sizes, validation\n');
 
 /* Server multipath inbound */
 uci.set('homeproxy', 'server', 'enabled', '1');
@@ -176,7 +203,7 @@ let inbound = filter(server.inbounds, node => node.type === 'multipath')[0];
 check(inbound != null && inbound.listen_port === 39000 && inbound.psk === 'secret', 'Server multipath inbound missing');
 check(length(inbound.allowed_ips) === 2 && inbound.memory_limit === '256MB' && inbound.handshake_timeout === '10s', 'Server multipath fields lost');
 check(!('users' in inbound) && !('password' in inbound), 'Multipath inbound must not carry users');
-writefile('/tmp/homeproxy-beta10-server.json', readfile('/var/run/homeproxy/sing-box-s.json'));
+writefile('/tmp/homeproxy-v16-server.json', readfile('/var/run/homeproxy/sing-box-s.json'));
 print('PASS: server multipath inbound with psk, allowed_ips, memory and handshake settings\n');
 
 /* Certificate upload: PKCS#8 and SEC 1 keys, EC parameters, certificate chains */
@@ -210,31 +237,20 @@ for (let method in keys(methods)) {
 check(!('/etc/homeproxy/scripts/update_subscriptions.uc' in keys(acl.read.file)) && acl.write.file?.['/etc/homeproxy/scripts/update_subscriptions.uc']?.[0] === 'exec', 'Subscription update must need write access');
 print('PASS: ACL grants state-changing RPC methods and subscription updates only to the write role\n');
 
-/* Migration: out-of-range activation windows and a dangling default DNS server */
+/* Migration: a dangling default DNS server */
 writefile('/etc/config/homeproxy', readfile('/src/root/etc/config/homeproxy'));
 migration = cursor();
 migration.set('homeproxy', 'dns', 'default_server', 'local-dns');
-migration.set('homeproxy', 'old', 'node');
-migration.set('homeproxy', 'old', 'type', 'multipath');
-migration.set('homeproxy', 'old', 'multipath_upload_activation_window', '30');
-migration.set('homeproxy', 'old', 'multipath_download_activation_window', '0');
-migration.set('homeproxy', 'kept', 'node');
-migration.set('homeproxy', 'kept', 'type', 'multipath');
-migration.set('homeproxy', 'kept', 'multipath_upload_activation_window', '5');
-migration.set('homeproxy', 'kept', 'multipath_download_activation_window', '500ms');
 migration.commit('homeproxy');
 check(system('ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/migrate_config.uc') === 0, 'Migration failed');
 migration = cursor();
 check(migration.get('homeproxy', 'dns', 'default_server') === 'default-dns', 'Dangling default DNS server kept');
-check(migration.get('homeproxy', 'old', 'multipath_upload_activation_window') === '10', 'Activation window above 10s not clamped');
-check(migration.get('homeproxy', 'old', 'multipath_download_activation_window') == null, 'Zero activation window not cleared');
-check(migration.get('homeproxy', 'kept', 'multipath_upload_activation_window') === '5' && migration.get('homeproxy', 'kept', 'multipath_download_activation_window') === '500ms', 'Valid activation windows changed');
 migration.set('homeproxy', 'mydns', 'dns_server');
 migration.set('homeproxy', 'dns', 'default_server', 'mydns');
 migration.commit('homeproxy');
 check(system('ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/migrate_config.uc') === 0, 'Migration failed');
 check(cursor().get('homeproxy', 'dns', 'default_server') === 'mydns', 'Existing DNS server replaced');
-print('PASS: migration clamps activation windows to 10s, clears 0 and repairs a dangling default DNS server\n');
+print('PASS: migration repairs a dangling default DNS server\n');
 
 /* Custom routing: leg dial options do not depend on generation order */
 writefile('/etc/config/homeproxy', readfile('/src/root/etc/config/homeproxy'));
@@ -256,23 +272,16 @@ function outbound(tag) {
 }
 check(system('ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/generate_client.uc') === 0, 'Custom routing generation failed');
 check(outbound('cfg-multipath_leg0_example-out').bind_interface === 'pppoe-a' && outbound('cfg-multipath_leg1_example-out').bind_interface === 'pppoe-b', 'Leg routing-node dial options lost');
-writefile('/tmp/homeproxy-beta10-custom.json', readfile('/var/run/homeproxy/sing-box-c.json'));
+writefile('/tmp/homeproxy-v16-custom.json', readfile('/var/run/homeproxy/sing-box-c.json'));
 
-/* A leg that carries UDP must support it */
+/* A leg whose node relays no UDP still carries TCP: UDP uses the other legs. */
 routing.set('homeproxy', 'multipath_leg1_example', 'type', 'http');
 routing.set('homeproxy', 'multipath_leg1_example', 'address', '192.0.2.1');
 routing.set('homeproxy', 'multipath_leg1_example', 'port', '8080');
-routing.set('homeproxy', 'multipath_example', 'multipath_udp_outbound', 'secondary');
 routing.commit('homeproxy');
 const generate_quiet = 'ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/generate_client.uc 2>/dev/null';
-check(system(generate_quiet) !== 0, 'TCP-only UDP leg accepted');
-routing.set('homeproxy', 'multipath_example', 'multipath_udp_outbound', 'preferred');
-routing.commit('homeproxy');
-check(system(generate_quiet) === 0, 'TCP-only leg rejected though it carries no UDP');
-routing.set('homeproxy', 'multipath_example', 'multipath_failover_enabled', '1');
-routing.commit('homeproxy');
-check(system(generate_quiet) !== 0, 'Failover accepted a TCP-only leg');
-print('PASS: custom routing keeps leg dial options in any order; TCP-only legs cannot carry UDP or failover\n');
+check(system(generate_quiet) === 0, 'A TCP-only leg must be accepted');
+print('PASS: custom routing keeps leg dial options in any order; TCP-only legs are accepted\n');
 
 /* Subscription refresh keeps local settings and applies new subscription fields */
 function md5(str) {
@@ -336,13 +345,21 @@ sources.set('homeproxy', 'server', 'enabled', '1');
 sources.set('homeproxy', 'mp_src', 'server');
 for (let option in { enabled: '1', type: 'multipath', port: '39002', multipath_psk: 'secret' })
 	sources.set('homeproxy', 'mp_src', option, { enabled: '1', type: 'multipath', port: '39002', multipath_psk: 'secret' }[option]);
-sources.set('homeproxy', 'mp_src', 'multipath_allowed_ips', ['192.0.2.1', '2001:db8::1', '198.51.100.0/24']);
+sources.set('homeproxy', 'mp_src', 'multipath_allowed_ips', ['192.0.2.1', '2001:db8::1', '198.51.100.0/24', '10.0.0.0/255.0.0.0', '172.16.0.0/255.255.240.0']);
 sources.commit('homeproxy');
 check(system('ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/generate_server.uc') === 0, 'Server generator failed');
 const allowed = filter(json(readfile('/var/run/homeproxy/sing-box-s.json')).inbounds, (node) => node.type === 'multipath')[0].allowed_ips;
-check(join(',', allowed) === '192.0.2.1/32,2001:db8::1/128,198.51.100.0/24', 'Allowed sources not normalized: ' + join(',', allowed));
-writefile('/tmp/homeproxy-beta10-allowed.json', readfile('/var/run/homeproxy/sing-box-s.json'));
-print('PASS: server allowed_ips turns single addresses into /32 and /128 prefixes\n');
+check(join(',', allowed) === '192.0.2.1/32,2001:db8::1/128,198.51.100.0/24,10.0.0.0/8,172.16.0.0/20', 'Allowed sources not normalized: ' + join(',', allowed));
+writefile('/tmp/homeproxy-v16-allowed.json', readfile('/var/run/homeproxy/sing-box-s.json'));
+print('PASS: server allowed_ips turns single addresses into /32 and /128 prefixes and dotted masks into lengths\n');
+/* set as a single value (uci set, not add_list), the access list still applies */
+const single = cursor();
+single.set('homeproxy', 'mp_src', 'multipath_allowed_ips', '192.0.2.7');
+single.commit('homeproxy');
+check(system('ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/generate_server.uc') === 0, 'Server generator failed');
+const allowedSingle = filter(json(readfile('/var/run/homeproxy/sing-box-s.json')).inbounds, (node) => node.type === 'multipath')[0].allowed_ips;
+check(join(',', allowedSingle) === '192.0.2.7/32', 'Single allowed source dropped: ' + allowedSingle);
+print('PASS: server allowed_ips given as a single value is kept\n');
 
 /* Client durations saved with capitals or spaces are emitted as Go parses them;
  * SOCKS4 legs carry UDP only over TCP */
@@ -350,21 +367,17 @@ writefile('/etc/config/homeproxy', readfile('/src/root/etc/config/homeproxy'));
 const client = cursor();
 client.set('homeproxy', 'config', 'main_node', 'multipath_example');
 client.set('homeproxy', 'config', 'routing_mode', 'global');
-client.set('homeproxy', 'multipath_example', 'multipath_download_activation_window', '500 MS');
+client.set('homeproxy', 'multipath_example', 'multipath_path_stall_timeout_min', '500 MS');
 client.set('homeproxy', 'multipath_example', 'multipath_handshake_timeout', ' 15S ');
 client.commit('homeproxy');
 check(system('ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/generate_client.uc') === 0, 'Generator failed');
 const generated = filter(json(readfile('/var/run/homeproxy/sing-box-c.json')).outbounds, (node) => node.type === 'multipath')[0];
-check(generated.download.activation_window === '500ms' && generated.handshake_timeout === '15s', 'Durations not normalized');
-writefile('/tmp/homeproxy-beta10-durations.json', readfile('/var/run/homeproxy/sing-box-c.json'));
+check(generated.path_stall_timeout_min === '500ms' && generated.handshake_timeout === '15s', 'Durations not normalized');
+writefile('/tmp/homeproxy-v16-durations.json', readfile('/var/run/homeproxy/sing-box-c.json'));
 client.set('homeproxy', 'multipath_leg1_example', 'type', 'socks');
 client.set('homeproxy', 'multipath_leg1_example', 'address', '192.0.2.10');
 client.set('homeproxy', 'multipath_leg1_example', 'port', '1080');
 client.set('homeproxy', 'multipath_leg1_example', 'socks_version', '4a');
-client.set('homeproxy', 'multipath_example', 'multipath_udp_outbound', 'secondary');
 client.commit('homeproxy');
-check(system('ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/generate_client.uc 2>/dev/null') !== 0, 'SOCKS4a leg accepted for UDP');
-client.set('homeproxy', 'multipath_leg1_example', 'udp_over_tcp', '1');
-client.commit('homeproxy');
-check(system('ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/generate_client.uc') === 0, 'SOCKS4a leg with UDP over TCP rejected');
-print('PASS: stored durations normalized for Go; SOCKS4/4a legs carry UDP only over TCP\n');
+check(system('ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/generate_client.uc') === 0, 'A SOCKS4a leg must be accepted for TCP');
+print('PASS: stored durations normalized for Go; legs without UDP still carry TCP\n');

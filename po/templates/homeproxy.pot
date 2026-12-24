@@ -31,16 +31,10 @@ msgstr ""
 msgid "<strong>Save your configuration before uploading files!</strong>"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:524
-msgid ""
-"A dial or handshake operation timed out. The booster will be retried while "
-"the preferred leg remains available."
-msgstr ""
-
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1569
 msgid ""
-"API authentication secret. Required for security since the API is LAN-"
-"accessible."
+"API authentication secret. Required for security since the API is "
+"LAN-accessible."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:664
@@ -79,30 +73,20 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:571
 msgid ""
-"Activate the secondary leg when the preferred leg reaches this rate, in Mbps."
+"Activate the secondary leg when the preferred leg reaches this rate, in "
+"Mbps."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:683
 #: htdocs/luci-static/resources/view/homeproxy/node.js:577
 msgid "Activation after bytes"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js:742
-msgid "Failover requires both legs to support UDP."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:584
 msgid "Minimum rate after bytes"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:682
 #: htdocs/luci-static/resources/view/homeproxy/node.js:570
 msgid "Activation threshold"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:684
-#: htdocs/luci-static/resources/view/homeproxy/node.js:583
-msgid "Activation window"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1048
@@ -155,25 +139,12 @@ msgstr ""
 msgid "Address strategy"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:722
-msgid "Age"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:573
-msgid "Aggregating"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:679
 #: htdocs/luci-static/resources/view/homeproxy/node.js:558
 msgid "Aggregation server"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:564
 msgid "Aggregation server port"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:669
-msgid "Aggregation state"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:640
@@ -255,7 +226,8 @@ msgstr ""
 msgid ""
 "Append a <code>edns0-subnet</code> OPT extra record with the specified IP "
 "prefix to every query by default.<br/>If value is an IP address instead of "
-"prefix, <code>/32</code> or <code>/128</code> will be appended automatically."
+"prefix, <code>/32</code> or <code>/128</code> will be appended "
+"automatically."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1228
@@ -275,7 +247,7 @@ msgstr ""
 msgid "Are you sure to allow insecure?"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:550
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:796
 msgid "Attempt"
 msgstr ""
 
@@ -305,7 +277,7 @@ msgstr ""
 msgid "Auto update subscriptions and geodata."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:739
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2436
 msgid "Automatic"
 msgstr ""
 
@@ -338,8 +310,7 @@ msgid "Bind interface"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1427
-msgid ""
-"Bind outbound traffic to specific interface. Leave empty to auto detect."
+msgid "Bind outbound traffic to specific interface. Leave empty to auto detect."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:619
@@ -353,15 +324,6 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:367
 msgid "Block"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:579
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:674
-msgid "Booster degraded"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:688
-msgid "Booster replay"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:614
@@ -404,15 +366,11 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:772
-msgid "Carrying"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:574
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:965
 msgid "Carrying traffic"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:546
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:791
 msgid "Category"
 msgstr ""
 
@@ -449,7 +407,6 @@ msgstr ""
 msgid "Chromium / Cronet"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:685
 #: htdocs/luci-static/resources/view/homeproxy/node.js:590
 msgid "Chunk size"
 msgstr ""
@@ -502,38 +459,20 @@ msgstr ""
 msgid "Congestion control algorithm"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:577
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:774
-msgid "Connecting"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:745
-msgid "Connection attempts"
-msgstr ""
-
 #: htdocs/luci-static/resources/view/homeproxy/status.js:256
 msgid "Connection check"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:766
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2498
 msgid "Connections"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:697
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2414
 msgid "Connections since start"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:505
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:703
 msgid "Control write"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:655
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:769
-msgid "Cumulative traffic"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:659
-msgid "Current"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:257
@@ -565,7 +504,9 @@ msgid "DNS rule"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:131
-msgid "DNS rule domain strategy cannot be combined with IP version, query type, response matching, or evaluate/respond actions in sing-box 1.14."
+msgid ""
+"DNS rule domain strategy cannot be combined with IP version, query type, "
+"response matching, or evaluate/respond actions in sing-box 1.14."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:181
@@ -611,11 +552,11 @@ msgstr ""
 msgid "Dashboard secret must be at least 6 characters."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:503
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:701
 msgid "Data read"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:504
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:702
 msgid "Data write"
 msgstr ""
 
@@ -674,8 +615,8 @@ msgstr ""
 msgid "Default server name"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:548
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:720
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:794
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2164
 msgid "Destination"
 msgstr ""
 
@@ -762,7 +703,8 @@ msgstr ""
 msgid "Disable dns cache"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:681
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2422
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2427
 msgid "Disabled"
 msgstr ""
 
@@ -775,24 +717,17 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:578
 msgid ""
-"Do not activate the secondary leg before this many bytes have been sent. Accepts "
-"a memory size such as <code>2MB</code>."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js:607
-msgid "This leg's node does not support UDP."
+"Do not activate the secondary leg before this many bytes have been sent. "
+"Accepts a memory size such as <code>2MB</code>."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:585
-msgid "When set, activation_after_bytes also requires this recent rate, in Mbps."
+msgid ""
+"When set, activation_after_bytes also requires this recent rate, in Mbps."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:638
 msgid "Memory limit"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js:639
-msgid "Shared multipath memory budget. Accepts a memory size such as <code>256MB</code>."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:816
@@ -841,9 +776,20 @@ msgstr ""
 msgid "Don't drop requests"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:653
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:723
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:767
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1806
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1886
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2164
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2406
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2411
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2426
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2438
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2445
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2453
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2459
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2462
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2465
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2468
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2500
 msgid "Download"
 msgstr ""
 
@@ -874,8 +820,8 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1538
 msgid ""
 "Drop/keep nodes that contain the specific keywords. <a target=\"_blank\" "
-"href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/"
-"Regular_Expressions\">Regex</a> is supported."
+"href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_"
+"Expressions\">Regex</a> is supported."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1530
@@ -933,10 +879,6 @@ msgstr ""
 msgid "Edit nodes"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:677
-msgid "Effective multipath parameters"
-msgstr ""
-
 #: htdocs/luci-static/resources/view/homeproxy/server.js:612
 msgid "Email"
 msgstr ""
@@ -955,8 +897,9 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/server.js:371
 msgid ""
 "Enable 0-RTT QUIC connection handshake on the client side. This is not "
-"impacting much on the performance, as the protocol is fully multiplexed.<br/"
-">Disabling this is highly recommended, as it is vulnerable to replay attacks."
+"impacting much on the performance, as the protocol is fully "
+"multiplexed.<br/>Disabling this is highly recommended, as it is vulnerable "
+"to replay attacks."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:877
@@ -1019,7 +962,8 @@ msgstr ""
 msgid "Enable traffic sniffing"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:681
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2422
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2427
 msgid "Enabled"
 msgstr ""
 
@@ -1097,8 +1041,8 @@ msgstr ""
 msgid "Failed to generate %s, error: %s."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:875
-msgid "Failed to read multipath status: %s"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2675
+msgid "Failed to read Multipath status: %s"
 msgstr ""
 
 #: htdocs/luci-static/resources/homeproxy.js:261
@@ -1109,7 +1053,7 @@ msgstr ""
 msgid "Fatal"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:559
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:804
 msgid "Fault"
 msgstr ""
 
@@ -1155,7 +1099,7 @@ msgstr ""
 msgid "Fragment fallback delay"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:743
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2286
 msgid "Frames"
 msgstr ""
 
@@ -1265,8 +1209,8 @@ msgstr ""
 msgid "Handshake server port"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:689
 #: htdocs/luci-static/resources/view/homeproxy/node.js:631
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2429
 msgid "Handshake timeout"
 msgstr ""
 
@@ -1279,8 +1223,8 @@ msgstr ""
 msgid "Heartbeat interval"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:489
-msgid "Hello rejected"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:686
+msgid "Handshake rejected"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:55
@@ -1379,7 +1323,8 @@ msgstr ""
 msgid "IPv6 support"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:581
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:957
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:971
 msgid "Idle"
 msgstr ""
 
@@ -1416,14 +1361,14 @@ msgid ""
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:350
-msgid ""
-"If set, the requested domain name will be resolved to IP before routing."
+msgid "If set, the requested domain name will be resolved to IP before routing."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1634
 msgid ""
-"If the dashboard asks for connection settings, fill in: Host = <code>%s</"
-"code>, Port = <code>%s</code>, Secret = your configured secret above."
+"If the dashboard asks for connection settings, fill in: Host = "
+"<code>%s</code>, Port = <code>%s</code>, Secret = your configured secret "
+"above."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:960
@@ -1441,10 +1386,6 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:326
 msgid "Ignore client bandwidth"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:623
-msgid "Immediate"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1448
@@ -1520,10 +1461,6 @@ msgstr ""
 msgid "Invert match result."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:744
-msgid "Join count"
-msgstr ""
-
 #: htdocs/luci-static/resources/view/homeproxy/server.js:775
 msgid "Key path"
 msgstr ""
@@ -1542,20 +1479,12 @@ msgstr ""
 msgid "Label"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:690
-msgid "Last activation"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:558
-msgid "Last recorded leg event"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:802
+msgid "Latest leg event"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1136
 msgid "Latest untagged response"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:777
-msgid "Leg parameters and counters"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:899
@@ -1613,24 +1542,12 @@ msgstr ""
 msgid "Listen port"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:693
-msgid "Live buffers"
-msgstr ""
-
 #: htdocs/luci-static/resources/view/homeproxy/status.js:189
 msgid "Loading"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1349
 msgid "Local"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:739
-msgid "Local TX bandwidth"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:740
-msgid "Local TX share"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1052
@@ -1679,7 +1596,8 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1282
 msgid ""
-"Match IP CIDR with query response. Current rule will be skipped if not match."
+"Match IP CIDR with query response. Current rule will be skipped if not "
+"match."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:833
@@ -1814,12 +1732,8 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1129
 msgid ""
-"Maximum multiplexed streams in a connection before opening a new connection."
-"<br/>Conflict with <code>%s</code> and <code>%s</code>."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:687
-msgid "Maximum reorder buffer"
+"Maximum multiplexed streams in a connection before opening a new "
+"connection.<br/>Conflict with <code>%s</code> and <code>%s</code>."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:616
@@ -1886,24 +1800,28 @@ msgstr ""
 msgid "Multipath"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:854
 #: root/usr/share/luci/menu.d/luci-app-homeproxy.json:46
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2573
 msgid "Multipath Status"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:860
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2586
 msgid "Multipath outbound"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:877
-msgid "Multipath status data is stale."
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2677
+msgid "Multipath status is out of date."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "The installed sing-box (%s) has no Multipath support. Multipath nodes need the singbox-multipath build of sing-box on this device; the sing-box package from the OpenWrt feeds cannot run them."
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2683
+msgid ""
+"The installed sing-box (%s) is a build without Multipath. Multipath nodes "
+"run on the singbox-multipath build of sing-box."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2683
 msgid "unknown version"
 msgstr ""
 
@@ -1954,8 +1872,9 @@ msgstr ""
 msgid "No TCP transport, plain HTTP is merged into the HTTP transport."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:717
-msgid "No active flows in the latest sample."
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1825
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2160
+msgid "No traffic in the latest sample."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:945
@@ -1963,8 +1882,8 @@ msgstr ""
 msgid "No additional encryption support: It's basically duplicate encryption."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:880
-msgid "No multipath status data is available."
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2591
+msgid "No Multipath status to show."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1575
@@ -2010,11 +1929,12 @@ msgstr ""
 msgid "Obfuscate type"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:551
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:797
 msgid "Occurrences"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:580
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:951
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:979
 msgid "Offline"
 msgstr ""
 
@@ -2103,7 +2023,7 @@ msgstr ""
 msgid "Path"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:488
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:685
 msgid "Peer closed"
 msgstr ""
 
@@ -2179,26 +2099,12 @@ msgstr ""
 msgid "Prefer IPv6"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/node.js:534
-#: htdocs/luci-static/resources/view/homeproxy/node.js:551
-msgid "Preferred leg"
-msgstr ""
-
 #: htdocs/luci-static/resources/view/homeproxy/node.js:602
 msgid "Preferred leg bandwidth"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:575
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:671
-msgid "Preferred only"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:626
-msgid "Preferred queue"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:502
-msgid "Primary handshake response"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:700
+msgid "First handshake reply"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:834
@@ -2235,6 +2141,7 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/node.js:675
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1107
 #: htdocs/luci-static/resources/view/homeproxy/server.js:250
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1557
 msgid "Protocol"
 msgstr ""
 
@@ -2324,20 +2231,8 @@ msgstr ""
 msgid "Query type"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:686
-msgid "Queue"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:742
-msgid "Queue backlog"
-msgstr ""
-
 #: htdocs/luci-static/resources/view/homeproxy/node.js:596
 msgid "Queue frames"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:779
-msgid "Queue utilization: %s"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1229
@@ -2373,18 +2268,6 @@ msgstr ""
 msgid "RUNNING"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:660
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:665
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:750
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:753
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:799
-msgid "RX %s"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:673
-msgid "RX aggregation observed"
-msgstr ""
-
 #: htdocs/luci-static/resources/view/homeproxy/node.js:821
 msgid "Random version will be used if empty."
 msgstr ""
@@ -2393,7 +2276,7 @@ msgstr ""
 msgid "Rate measurement window in seconds."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:552
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:798
 msgid "Recorded at"
 msgstr ""
 
@@ -2442,20 +2325,12 @@ msgstr ""
 msgid "Remove all nodes from subscriptions"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:696
-msgid "Reorder buffered"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:687
+msgid "Leg stalled"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:695
-msgid "Replay pending"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:490
-msgid "Replay timeout"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:506
-msgid "Replay watchdog"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:704
+msgid "Stall check"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1217
@@ -2484,11 +2359,6 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1151
 msgid "Respond"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:578
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:775
-msgid "Retrying"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:880
@@ -2607,25 +2477,16 @@ msgstr ""
 msgid "Save subscriptions settings"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:741
-msgid "Scheduler weight"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:698
+msgid "Joining: attach"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:501
-msgid "Secondary attach"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:696
+msgid "Joining: dial"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:499
-msgid "Secondary dial"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:500
-msgid "Secondary handshake"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js:542
-#: htdocs/luci-static/resources/view/homeproxy/node.js:552
-msgid "Secondary leg"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:697
+msgid "Joining: handshake"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:609
@@ -2642,6 +2503,12 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1164
 #: htdocs/luci-static/resources/view/homeproxy/server.js:156
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1242
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1252
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1554
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1635
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2473
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2476
 msgid "Server"
 msgstr ""
 
@@ -2663,8 +2530,7 @@ msgstr ""
 msgid "Service Status"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:549
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:721
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:795
 msgid "Session"
 msgstr ""
 
@@ -2685,8 +2551,8 @@ msgstr ""
 msgid "Shadowsocks"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:664
-msgid "Since process start"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2441
+msgid "Traffic since start"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:355
@@ -2700,8 +2566,9 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/client.js:618
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1097
 msgid ""
-"Sniffed protocol, see <a target=\"_blank\" href=\"https://sing-"
-"box.sagernet.org/configuration/route/sniff/\">Sniff</a> for details."
+"Sniffed protocol, see <a target=\"_blank\" "
+"href=\"https://sing-box.sagernet.org/configuration/route/sniff/\">Sniff</a> "
+"for details."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:465
@@ -2781,16 +2648,11 @@ msgid ""
 "commas."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/node.js:535
-msgid "Stable low-latency node used before aggregation is activated."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:547
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:793
 msgid "Stage"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:576
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:773
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:967
 msgid "Standby"
 msgstr ""
 
@@ -2855,11 +2717,7 @@ msgstr ""
 msgid "TCP"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:681
-msgid "TCP Fast Open"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:652
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1807
 msgid "TCP connections"
 msgstr ""
 
@@ -2909,20 +2767,9 @@ msgstr ""
 msgid "TLS record fragment"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:743
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2287
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2287
 msgid "TX %d · RX %d"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:661
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:666
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:751
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:754
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:798
-msgid "TX %s"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:672
-msgid "TX aggregating"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:981
@@ -2949,7 +2796,8 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:327
 msgid ""
-"Tell the client to use the BBR flow control algorithm instead of Hysteria CC."
+"Tell the client to use the BBR flow control algorithm instead of Hysteria "
+"CC."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:189
@@ -3006,7 +2854,8 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/server.js:679
 msgid ""
 "The alternate port to use for the ACME HTTP challenge; if non-empty, this "
-"port will be used instead of 80 to spin up a listener for the HTTP challenge."
+"port will be used instead of 80 to spin up a listener for the HTTP "
+"challenge."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:685
@@ -3015,38 +2864,26 @@ msgid ""
 "forward 443 to this port for challenge to succeed."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:522
-msgid ""
-"The booster did not make replay progress before the watchdog expired. The "
-"connection continues on the preferred leg."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:516
-msgid ""
-"The booster reached the server after the control session had already closed. "
-"This is expected for some short connections because leg1 is established "
-"asynchronously."
-msgstr ""
-
 #: htdocs/luci-static/resources/view/homeproxy/client.js:598
 msgid ""
 "The default rule uses the following matching logic:<br/><code>(domain || "
 "domain_suffix || domain_keyword || domain_regex || ip_cidr || "
-"ip_is_private)</code> &&<br/><code>(port || port_range)</code> &&<br/"
-"><code>(source_ip_cidr || source_ip_is_private)</code> &&<br/"
-"><code>(source_port || source_port_range)</code> &&<br/><code>other fields</"
-"code>.<br/>Additionally, included rule sets can be considered merged rather "
-"than as a single rule sub-item."
+"ip_is_private)</code> &&<br/><code>(port || port_range)</code> "
+"&&<br/><code>(source_ip_cidr || source_ip_is_private)</code> "
+"&&<br/><code>(source_port || source_port_range)</code> &&<br/><code>other "
+"fields</code>.<br/>Additionally, included rule sets can be considered merged "
+"rather than as a single rule sub-item."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1068
 msgid ""
 "The default rule uses the following matching logic:<br/><code>(domain || "
 "domain_suffix || domain_keyword || domain_regex)</code> &&<br/><code>(port "
-"|| port_range)</code> &&<br/><code>(source_ip_cidr || source_ip_is_private)</"
-"code> &&<br/><code>(source_port || source_port_range)</code> &&<br/"
-"><code>other fields</code>.<br/>Additionally, included rule sets can be "
-"considered merged rather than as a single rule sub-item."
+"|| port_range)</code> &&<br/><code>(source_ip_cidr || "
+"source_ip_is_private)</code> &&<br/><code>(source_port || "
+"source_port_range)</code> &&<br/><code>other "
+"fields</code>.<br/>Additionally, included rule sets can be considered merged "
+"rather than as a single rule sub-item."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:220
@@ -3082,10 +2919,10 @@ msgstr ""
 msgid "The idle timeout in seconds."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:525
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:727
 msgid ""
-"The leg failed during transport I/O. Use the stage and destination below to "
-"identify the affected operation."
+"Reading or writing on this leg failed. The stage and destination below show "
+"where."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1583
@@ -3140,11 +2977,10 @@ msgstr ""
 msgid "The path to the server certificate, in PEM format."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:514
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:712
 msgid ""
-"The peer closed this leg. This commonly appears when a short connection "
-"ends; investigate the underlying outbound only if the count rises while "
-"active traffic stalls."
+"The other end closed this leg, as it does when a short connection ends. A "
+"count that keeps rising while traffic stalls points at the leg's node."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:199
@@ -3167,16 +3003,10 @@ msgstr ""
 msgid "The server public key, in PEM format."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:518
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:722
 msgid ""
-"The server rejected this leg but did not provide a reason. Upgrade the "
-"server binary to obtain a detailed rejection reason."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:520
-msgid ""
-"The server rejected this leg during the multipath handshake. The message "
-"above contains the server-provided reason when available."
+"The server rejected this leg in the handshake; the message above gives its "
+"reason."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:463
@@ -3205,10 +3035,6 @@ msgid ""
 "closed."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/node.js:410
-msgid "The two multipath legs must use different nodes."
-msgstr ""
-
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1199
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1548
 msgid ""
@@ -3227,11 +3053,7 @@ msgstr ""
 msgid "ThreatBook Public DNS (117.50.10.10)"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:625
-msgid "Throughput"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:491
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:688
 msgid "Timeout"
 msgstr ""
 
@@ -3243,8 +3065,8 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:491
 msgid ""
-"To be compatible with Xray-core, set this to <code>Sec-WebSocket-Protocol</"
-"code>."
+"To be compatible with Xray-core, set this to "
+"<code>Sec-WebSocket-Protocol</code>."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:294
@@ -3253,27 +3075,11 @@ msgid ""
 "<code>kmod-tun</code>"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:783
-msgid "Top 10 flows by current speed"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:725
-msgid "Total"
-msgstr ""
-
 #: htdocs/luci-static/resources/view/homeproxy/status.js:144
 msgid "Trace"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:657
-msgid "Traffic"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:624
-msgid "Transferred bytes"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:559
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:804
 msgid "Transient"
 msgstr ""
 
@@ -3282,7 +3088,7 @@ msgstr ""
 msgid "Transport"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:492
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:689
 msgid "Transport error"
 msgstr ""
 
@@ -3322,19 +3128,6 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/client.js:337
 #: htdocs/luci-static/resources/view/homeproxy/server.js:859
 msgid "UDP NAT expiration time"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:752
-msgid "UDP cumulative traffic"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:749
-msgid "UDP current speed"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:680
-#: htdocs/luci-static/resources/view/homeproxy/node.js:550
-msgid "UDP outbound"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1334
@@ -3379,9 +3172,13 @@ msgstr ""
 msgid "UUID"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:494
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:508
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:583
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:599
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:599
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:691
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:706
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:755
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:958
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:983
 msgid "Unknown"
 msgstr ""
 
@@ -3430,13 +3227,24 @@ msgstr ""
 msgid "Update via proxy"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:856
-msgid "Updated %s · process started %s"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2663
+msgid "Updated %s · sing-box started %s"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:654
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:724
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:768
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1806
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1886
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2164
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2405
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2410
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2426
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2438
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2446
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2452
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2458
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2461
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2464
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2467
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2500
 msgid "Upload"
 msgstr ""
 
@@ -3524,7 +3332,7 @@ msgstr ""
 msgid "WAN IP Policy"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:856
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2663
 msgid "Waiting for sing-box status data."
 msgstr ""
 
@@ -3614,14 +3422,6 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:313
 msgid "gVisor"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:737
-msgid "leg0 · Preferred"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js:737
-msgid "leg1 · Booster"
 msgstr ""
 
 #: htdocs/luci-static/resources/homeproxy.js:306
@@ -3749,11 +3549,15 @@ msgid "valid uuid"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Active"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2475
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2476
+msgid "Under pressure"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Dismiss until a new event occurs"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:808
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:809
+msgid "Hide until the next event"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
@@ -3769,15 +3573,18 @@ msgid "Fallback recovery"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2479
 msgid "Fresh"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Last remote failure stage"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2316
+msgid "Latest failure at the server"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Leg lifecycle"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2288
+msgid "Joins and dials"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
@@ -3785,22 +3592,24 @@ msgid "Local TX policy"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2475
 msgid "Memory pressure"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2472
 msgid "Memory usage"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2475
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2476
 msgid "Normal"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Peak 1-second average"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2268
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2440
 msgid "Peak 1-second speed"
 msgstr ""
 
@@ -3813,15 +3622,18 @@ msgid "Protocol default"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Remote sender status"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2478
+msgid "Server reports"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2470
 msgid "Reorder buffer"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Sender backpressure"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2467
+msgid "Waits for send capacity"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
@@ -3829,14 +3641,22 @@ msgid "Sender replay"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1664
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2479
 msgid "Stale"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2292
 msgid "UDP traffic"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:370
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:956
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:973
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2425
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2478
 msgid "Unavailable"
 msgstr ""
 
@@ -3845,22 +3665,27 @@ msgid "Use the protocol default unless explicitly enabled or disabled."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2282
 msgid "Writer state"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "attempts"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2289
+msgid "dials"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2256
 msgid "average"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2256
 msgid "jitter"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2289
 msgid "joins"
 msgstr ""
 
@@ -3869,6 +3694,10 @@ msgid "latest"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2277
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2280
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2458
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2459
 msgid "peak"
 msgstr ""
 
@@ -3877,14 +3706,18 @@ msgid "range"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "remote failures"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2289
+msgid "failures at the server"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1278
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2259
 msgid "sent"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2259
 msgid "timeouts"
 msgstr ""
 
@@ -3901,23 +3734,10 @@ msgid "a duration between %s and %s"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Both legs are bound to %s. They may leave through the same uplink and cannot aggregate two lines."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Neither leg binds an interface. Unless their nodes route through different uplinks, both legs may leave through the same line and cannot aggregate two lines."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Second path for aggregation, traffic-saving switching and optional failover. Upload and download activate it independently."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Without failover, UDP uses this child directly. With failover, this is the preferred UDP leg; both legs relay through the multipath server to preserve its UDP source port. Choosing leg1 does not make UDP follow TCP failback to leg0."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Must match the server. Every handshake is authenticated with HMAC-SHA256 and checked against replay. Data encryption is provided by the child nodes, not by this key. Empty disables authentication."
+msgid ""
+"The same key as on the server. Each handshake is authenticated with "
+"HMAC-SHA256 and checked against replay; the legs' nodes encrypt the data. "
+"Empty: no authentication."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
@@ -3925,127 +3745,36 @@ msgid "Leg interfaces"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Multipath beta10"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Requires beta10 (protocol v14) on both endpoints. Defaults are the recommended values: leave the activation and buffer fields empty unless you need a specific behavior. Buffer fields are ceilings, not capacities."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Ignored legacy settings"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2428
 msgid "Frame size"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Maximum DATA payload bytes, excluding headers; shared by upload and download. Frames may be smaller and are read incrementally. Accepts 65536 or 64KB. Default: 64 KiB."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Enable aggregation / switching"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Client-controlled policy for this direction. When disabled, new data stay on leg0 and move to leg1 only if leg0 fails. Activation logic: condition 1 OR condition 2 OR condition 3. Any enabled condition activates leg1; all three disabled keeps the direction on leg0."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Save leg0 traffic (switch instead of aggregate)"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "After activation and leg1 readiness, new data uses leg1 only. Normal backpressure waits rather than spilling onto leg0. A missing or stalled leg1 lets leg0 take over until it recovers; some control traffic may remain. Disabled by default."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Condition 1: leg0 is the bottleneck"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Independent OR trigger, enabled by default: unsent data stay at or above half of the current unsent limit for the activation window, and leg0's delivery rate has stopped growing (leg0 has left slow start)."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Condition 2: average TX rate"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Independent OR trigger in Mbps per connection. Empty or 0 disables it. For the behavior before beta10, use 150 with a 1s activation window."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Condition 3: cumulative TX bytes"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Independent OR trigger counting accepted application bytes in this direction. 0 or empty disables it. Accepts 2097152 or 2MB."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Additional minimum rate for condition 3"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "The byte threshold AND this average rate must both be met. Only condition 3 uses this gate; conditions 1 and 2 remain independent. 0 removes the rate gate."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Duration used for rate sampling and sustained queue pressure, such as 200ms or 1s; a bare number means seconds. Range 20ms to 10s. Default: 200ms. Each connection and direction triggers independently."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Advanced ceiling: unsent data"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Upper bound of data waiting to be assigned to a path, in frame-size units. The working value follows the delivery rate (about 10ms of data, at least 1 MiB). Empty uses 256; range 8 to 4096."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Advanced ceiling: send history"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Upper bound of bytes retained at this direction's sender until Data ACK, both legs and unsent data included. The working value is about twice the bandwidth-delay product within the host's fair share. Empty is 512 MiB."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Advanced ceiling: receive window"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Upper bound of the window at this direction's receiver: server for upload, client for download. The working window follows each connection's use, up to the fair share of the receiver's memory. Empty is 512 MiB."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2457
 msgid "Path stall timeout floor"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Duration such as 500ms or 2s; empty keeps adaptive timing. Range 100ms to 5m. This is a lower bound on no-progress detection, not a fixed retransmission interval or a disconnect timer."
+msgid ""
+"Shortest time without progress before a leg counts as stalled, such as 500ms "
+"or 2s. 100ms to 5m. Empty: adaptive."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Duration such as 10s; a bare number means seconds. Range 1s to 60s. Default: 10s."
+msgid ""
+"Longest time a leg handshake may take, such as 10s; a bare number means "
+"seconds. 1s to 60s, default 10s."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2427
 msgid "Multipath early write"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Send the multipath handshake together with the first data and save one round trip. Enabled by default. TCP Fast Open inside the child nodes is configured on those nodes."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Enable TCP and UDP failover"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Client-only, disabled by default. TCP sessions already survive the loss of either leg without it; failover adds shared health checks, path selection for new sessions, a UDP relay that keeps the server UDP socket across path switches, and session retention across long outages. Allow both TCP and UDP on the server port; both child nodes must support UDP. UDP is not aggregated."
+msgid ""
+"Sends the Multipath handshake with the first data, saving one round trip. "
+"Enabled by default. TCP Fast Open of the legs' nodes is set on those nodes."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
@@ -4053,19 +3782,15 @@ msgid "Failover timeout"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Time without a fresh TCP or UDP health reply before the shared path is unavailable, such as 5s; a bare number means seconds. Range 1s to 5m. Default: 5s. These probes are shared by all connections, not sent per flow."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/node.js
 msgid "Failback stability period"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/node.js
-msgid "Longest time the preferred path must stay healthy before returning after it failed: 3s at first, doubling with repeated failures up to this value. Range 1s to 1h. Default: 30s. First healthy discovery at startup has no return delay. A single missed probe does not restart the hold; another full failure timeout does. If the fallback fails, an available preferred path is used immediately."
-msgstr ""
-
 #: htdocs/luci-static/resources/view/homeproxy/server.js
-msgid "Must match the clients. Every handshake is authenticated with HMAC-SHA256 and checked against replay. Data encryption is provided by the child protocols, not by this key. Without a key or allowed sources, anyone who can reach this port can relay through this server."
+msgid ""
+"The same key as on the clients. Each handshake is authenticated with "
+"HMAC-SHA256 and checked against replay; the legs' protocols encrypt the "
+"data. Without a key or allowed sources, anyone reaching this port can relay "
+"through this server."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js
@@ -4073,371 +3798,166 @@ msgid "Allowed sources"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js
-msgid "Accept multipath legs only from these addresses or prefixes, as seen by this server. Empty allows any source."
+msgid ""
+"Addresses or prefixes, as this server sees them, that legs may come from. "
+"Empty: any."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js
-msgid "Shared multipath memory budget of this server, such as <code>256MB</code>. Empty or 0 uses min(512 MiB, half of the available memory)."
+msgid ""
+"Memory all Multipath connections of this server share, such as "
+"<code>256MB</code>. Empty or 0: half the available memory, at most 512 MiB."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js
-msgid "Seconds allowed for a leg handshake. Range 1 to 60. Default: 10."
+msgid "Longest time a leg handshake may take, in seconds. 1 to 60, default 10."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:372
 msgid "%s (stale)"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "A leg reached the server after the session had already closed. This is expected for some short connections because the second leg is established asynchronously."
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:714
+msgid ""
+"This leg reached the server after its connection had ended. Legs join a "
+"connection after it starts, so a short connection can end first."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "The server rejected the pre-shared key. Configure the same key on this node and on the server inbound, and check that both clocks are within two minutes."
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:716
+msgid ""
+"The server rejected the pre-shared key. This node and the server inbound "
+"need the same key, and their clocks need to agree within two minutes."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "The two endpoints run different multipath protocol versions. Upgrade sing-box on both the client and the server to beta10."
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:720
+msgid ""
+"The server holds this connection with other parameters, as after a settings "
+"change while connections were open. New connections use the new parameters."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "The server holds this session with different parameters. This can follow a configuration change while connections were open; new connections use the new parameters."
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:724
+msgid ""
+"Data of a connection on this leg went unacknowledged too long. The "
+"connection dropped the leg, resent the data on its other legs and dials the "
+"leg again."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Path delivery stalled. The sender can reinject missing byte ranges on another available path; a timing stall alone does not close the leg."
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:726
+msgid ""
+"Dialing or the handshake took too long. The leg is dialed again after a "
+"growing delay; connections continue on the other legs."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "A dial or handshake operation timed out. The leg is redialed with backoff while the session continues on the other leg."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:750
 msgid "Multipath transport"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:751
 msgid "Service shutdown"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Local application endpoint"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:752
+msgid "Application on this side"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Remote application endpoint"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:753
+msgid "Application on the other side"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Unattributed"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:792
 msgid "Source"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Confirmed application-endpoint closures are hidden. Unattributed events remain visible; the destination identifies the affected flow, not the cause. Occurrences includes hidden events."
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:820
+msgid ""
+"Shows events of the leg itself; closures by the applications at either end "
+"only add to the count. The destination is the connection the event happened "
+"on."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Traffic saving active"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "leg0 recovery fallback"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:955
 msgid "Failover active"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "leg0"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Aggregate"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "leg1 only"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "leg0 fallback"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:599
 msgid "Failover"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:647
 msgid "No active connections"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Upload policy"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2449
+msgid "Unsent data: ceiling · current"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Download policy"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2451
+msgid "Send history: ceiling · current"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Data policy"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "leg0 only (leg1 if leg0 fails)"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Switch to leg1 after activation"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Aggregate after activation"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Configured by the client for this direction. Traffic-saving waits on healthy leg1 backpressure; a missing or stalled leg1 lets leg0 take over. Control traffic may use either leg. UDP is independent."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Activation: 1 OR 2 OR 3"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Any enabled condition activates leg1"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Disabled by master switch"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Per connection and direction: condition 1 OR condition 2 OR condition 3. All disabled means no activation. Activation persists for the connection lifetime; there is no low-rate deactivation."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "1. leg0 is the bottleneck"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Unsent data stay at or above half of the current unsent limit for the activation window, and leg0's delivery rate has stopped growing (leg0 has left slow start)."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "2. Average TX rate"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Sender average application rate over the activation window. Zero disables this condition."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "3. Cumulative bytes / Minimum rate"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "No rate gate"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Cumulative accepted application bytes AND the minimum average rate over a complete window. The rate gate applies only to condition 3. Zero bytes disables condition 3; zero minimum removes the gate."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Sender sampling interval for rate and sustained queue checks."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Unsent data: ceiling · live"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Data waiting to be assigned to a path. The live limit follows the delivery rate of the carrying paths (about 10 ms of data, at least 1 MiB) and is the largest among open connections."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Send history: ceiling · live"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Bytes retained at the sender until cumulative Data ACK, both paths and unsent data included. The live limit is about twice the bandwidth-delay product within the sender's fair memory share, largest among open connections."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2455
 msgid "Receive window: ceiling · fair share"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "server share"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Window at the receiver: server for upload, client for download. The fair share is the level at which the receiver's memory is divided by demand (max-min): a connection whose window limits its sender may grow up to it, while the others keep what they use. It is not the window of any one connection."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2457
 msgid "Adaptive"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Optional lower bound on adaptive sender no-progress detection. Applies to either path, not a fixed retransmission or disconnect timer."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Upload modes"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2405
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2406
 msgid " (stale)"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Current connections by sender policy: leg0 before activation; aggregate uses both; leg1 is traffic-saving; leg0 fallback permits recovery; failover uses the surviving path. Busy leg1 writers do not cause fallback."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Download modes"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Server-reported modes for current connections. Missing or stale samples are Unknown. Aggregate and traffic-saving modes also require the same connection to have a locally attached booster; zero throughput alone does not invalidate a mode."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "TCP and UDP failover"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Optional recovery is independent of the aggregation switches. With recovery disabled, no recovery probes or UDP relay are created."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Recovery paths"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Current TCP control path and selected UDP leg. UDP retains its own preference. A zero usable mask means no path is currently healthy."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Failure timeout / Stable return"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "No fresh reply timeout · continuous healthy period before returning after a previously healthy path fails. First healthy discovery at startup has no return delay. Values are controlled by the client and synchronized to the server."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Preferred UDP child. Without recovery it forwards directly; with recovery both paths use the same server UDP relay. UDP is not aggregated."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Maximum DATA payload in either direction, excluding headers. Short frames and incremental reads remain supported."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2458
 msgid "Connection send history"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Each direction: logical bytes accepted but not yet Data-ACKed, including both paths and unsent data. Current is summed across active connections. Peak is the maximum of sampled node totals and observed per-connection peaks since process start; it is not an exact continuous aggregate high-water mark. Download is remote telemetry."
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1257
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1557
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2461
+msgid "Resends"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Repairs"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2464
+msgid "Early resends: idle leg / tail"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Each direction, cumulative since process start: repaired bytes / repaired ranges / path stall detections. Repairs cover receiver-dropped ranges, failed or stalled paths and opportunistic reinjection. A stall can recover before any repair. These are not TCP/QUIC retransmissions or IP packet loss counters."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Opportunistic / tail reinjection"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Each direction, cumulative: head data resent on an idle path because the other path held the connection head back · data resent at the end of a transfer because the slower path would deliver it later (bytes). Whichever copy arrives first is used."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Each direction, summed across connections since process start: wait count / accumulated wait time for pending-send or retained-history capacity. This is not the longest stall or network queueing delay. Shared-memory pressure has separate counters."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2470
 msgid "peak flow"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Out-of-order receive storage: bytes / 16 KiB pages. Current is summed across active connections. Each peak is the largest per-connection peak among currently active connections; it may disappear when a connection closes. Byte and page peaks may occur at different times. Pages are not wire frames."
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2479
+msgid "Totals of closed connections"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Local current / peak / limit memory, followed by remote current / peak memory. Remote values come from server telemetry."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Local memory regions"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "TX"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "RX"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "reserved"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "cache"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Transmit payload · receive pages · fixed session reservations · reusable cache. Transmit and receive borrow from each other but always leave the other side a reserve."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Fair shares"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "senders"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "receivers"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "receive window"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Sessions that moved data within the last second, and the receive window each active receiver currently gets."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Historical totals only"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Remote telemetry availability and freshness. With no active sample, historical totals may remain. Stale values are retained and marked, not treated as live measurements. Timestamp: last received update."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "leg1 · Secondary"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Remote scheduler estimate"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2261
+msgid "Server's rate estimate"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
@@ -4449,71 +3969,35 @@ msgid "minimum"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "No delivery sample"
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2263
+msgid "Waiting for a sample"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Sum of remote delivery-rate estimates across connections sending on this leg (bytes sent within the last 3 s, or still in flight), not current throughput or link capacity. Idle connections keep outdated estimates and are excluded. Feedback RTT includes DATA on this leg and the first feedback copy to return on either leg, including queueing: largest smoothed RTT / smallest recorded RTT."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2270
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2273
 msgid "In flight / limit"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Each direction: bytes sent on this path and not yet confirmed by a path receipt · the most this path may hold (only bounded until its first delivery sample). Summed across active connections. Download is remote telemetry."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2287
 msgid "Feedback frames"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Window feedback frames sent and received on this leg since process start. Feedback uses the least blocked leg and copies the other leg at least every 20 ms, so both legs normally carry some."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2276
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2279
 msgid "Writer queue"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Each direction: bytes queued to this leg's writer and not yet handed to the child transport. Current is summed across active connections; peak since process start. Download is remote telemetry."
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2255
+msgid "Ping RTT (active flows)"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Each direction: bytes currently held by writers, summed across connections / longest current write-blocked duration among active connections. Download is reported by the remote sender."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Since process start: attached leg transports · business TCP dial attempts (without recovery, leg0 counts logical connections) · reported remote failures, including closed connections. Shared recovery probes are excluded. An attached lazy transport may still be handshaking; unreported remote events cannot be counted."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Probe RTT (active flows)"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Same-leg multipath ping/pong RTT, including child transport queueing. Active connections only: sample-weighted latest value · mean across samples · sample-weighted EWMA · minimum-maximum · sample-weighted jitter. Closed connections are excluded; one sample cannot characterize variability."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Probe health (active flows)"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Active connections only: probes sent · probe timeouts · timeout/sent ratio. These counters can decrease when connections close. A pending probe is not yet a success or timeout; zero timeouts with few samples does not establish link quality. This is not raw IP packet loss."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Shared recovery health"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Healthy"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Requires fresh TCP and native UDP replies on this child. Shared by all flows. This is reachability, not the per-flow probe loss estimate."
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2258
+msgid "Ping timeouts (active flows)"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
@@ -4521,85 +4005,1478 @@ msgid "TCP reply age / UDP reply age / Healthy for"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Time since the last valid TCP reply · time since the last valid UDP reply · continuous healthy duration. Missing samples are shown as a dash."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Recovery role"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "TCP control"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "TCP standby or aggregation"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "UDP selected"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "UDP standby"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "TCP returns to leg0 after the stability period. UDP returns to its separately configured preferred leg."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Last remote failure stage reported by an active connection. Unlike the cumulative failure counter, this detail is not retained after that connection closes."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Traffic on this leg since process start, including TCP payload and UDP when this child is selected for UDP. Download is RX; upload is TX. Protocol overhead is excluded."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Unsupported status schema: %s. This page requires singbox-multipath beta10 status schema 5; upgrade sing-box on both endpoints and restart HomeProxy."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:608
 msgid "TCP reply missing"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "UDP reply missing"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "TCP and UDP replies missing"
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:619
 msgid "%d · unavailable for %s (%s)"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:620
 msgid "%d · last %s ago, lasted %s (%s)"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:628
 msgid "healthy %s"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:628
 msgid "unhealthy %s"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2247
 msgid "Times unavailable"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Since process start: how often this healthy child stopped replying in time and was declared unavailable · when the latest such outage began and how long it lasted · which reply was missing. A short continuous healthy duration with zero per-flow probe timeouts is normal: closed connections drop their probe counters."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/multipath.js
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2245
 msgid "Healthy / unhealthy time"
 msgstr ""
 
+#: htdocs/luci-static/resources/view/homeproxy/node.js
+msgid "Each leg needs its own node."
+msgstr ""
+
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
-msgid "Since process start: total time this child was healthy · total time it was not, including the wait for its first replies · healthy share."
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2423
+msgid "Server protocol"
+msgstr ""
+
+msgid "At least one leg needs to carry all upload flows."
+msgstr ""
+
+msgid "At least one leg needs to carry all download flows."
+msgstr ""
+
+msgid ""
+"Some legs have no bound interface. Two lines aggregate when the legs' nodes "
+"route through different uplinks."
+msgstr ""
+
+msgid "Several legs are bound to %s and leave through the same uplink."
+msgstr ""
+
+msgid "Leg %d"
+msgstr ""
+
+msgid ""
+"A small flow (below the small flow rate) sends every byte on every leg "
+"carrying small flows, so the fastest leg delivers it; a bulk flow is spread "
+"over the legs carrying all flows. To aggregate two lines, the legs leave "
+"through different uplinks."
+msgstr ""
+
+msgid "Optional third leg."
+msgstr ""
+
+msgid "Not used"
+msgstr ""
+
+msgid "Leg %d upload"
+msgstr ""
+
+msgid "Leg %d download"
+msgstr ""
+
+msgid ""
+"All flows: small flows and a share of bulk flows. Small flows only: small "
+"flows, for a leg whose traffic is costly. Backup only: carries traffic while "
+"the other legs are unavailable; a leg that is a backup in both directions "
+"connects when needed. When every leg carrying all flows is unavailable, the "
+"legs carrying small flows only take over, then the backups."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:568
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:568
+msgid "All flows"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:568
+msgid "Small flows only"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:568
+msgid "Backup only"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2421
+msgid "Small flow rate"
+msgstr ""
+
+msgid ""
+"A TCP connection or UDP association sending below this rate, in Mbps and per "
+"direction, is a small flow: interactive traffic, pages, games, calls. Faster "
+"flows, and flows backlogged on their legs, are bulk. Empty: 24. 0: every "
+"flow is bulk."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2422
+msgid "Bulk flows become small again"
+msgstr ""
+
+msgid "Experimental: small flows as UDP datagrams"
+msgstr ""
+
+msgid ""
+"Sends the TCP data of small flows, and their acknowledgements, as UDP "
+"datagrams on every leg whose node relays UDP natively, such as Hysteria2 or "
+"TUIC. Per connection: up to 8 Mbps with 128 KB bursts, while it sends below "
+"a quarter of the small flow rate. Multipath resends lost datagrams itself, "
+"so a lost packet delays only its own data. Bulk flows, acknowledgements "
+"included, use the streams, as do the other legs. Disabled by default."
+msgstr ""
+
+msgid "Experimental: error correction for small-flow datagrams"
+msgstr ""
+
+msgid ""
+"Sends the data of small-flow datagrams once, on the fastest leg, plus "
+"Reed-Solomon parity on every leg carrying small flows, sized to the loss "
+"measured on that leg. Most lost datagrams are rebuilt from parity on "
+"arrival, a round trip before a resend. Without loss the traffic equals "
+"sending copies: one more for each further leg. The more a leg loses, the "
+"more parity it carries; a leg losing over 60% carries none and relies on "
+"resends. Disabled by default."
+msgstr ""
+
+msgid ""
+"A bulk flow that has sent below half the small flow rate for two seconds, "
+"with nothing backlogged, becomes small again and is sent on every leg "
+"carrying small flows. Suits long-lived connections that mix downloads and "
+"interactive traffic, such as tunnels or HTTP/2. Each time such a flow speeds "
+"up again, its first burst is sent twice. When disabled, a bulk flow stays "
+"bulk."
+msgstr ""
+
+msgid ""
+"Client and server run Multipath protocol v16. Allow TCP and UDP on the "
+"server port: UDP carries the health checks and the UDP relay."
+msgstr ""
+
+msgid "Show advanced settings"
+msgstr ""
+
+msgid ""
+"Largest payload of a data frame, both directions, such as 32768 or 32KB. 1 "
+"KiB to 1 MiB, default: 32 KiB."
+msgstr ""
+
+msgid ""
+"Time without a health check reply before a leg is unavailable, such as 5s; a "
+"bare number means seconds. 1s to 5m, default 5s. TCP and UDP are judged "
+"separately. All connections share the checks."
+msgstr ""
+
+msgid ""
+"How long a failed leg stays healthy before it is used again: 3s at first, "
+"doubling with each further failure up to this value. 1s to 1h, default 30s. "
+"At startup a leg is used as soon as it is healthy."
+msgstr ""
+
+msgid ""
+"Memory all Multipath connections share, such as <code>256MB</code>. Empty: "
+"set from the available memory."
+msgstr ""
+
+msgid "Ceiling: unsent data"
+msgstr ""
+
+msgid ""
+"Most data that may wait for a leg, in frames. The working limit follows the "
+"delivery rate (about 10 ms of data, at least 1 MiB). 8 to 4096 frames and 64 "
+"MiB in all (2048 frames of 32 KiB), empty: 256, or as many as 64 MiB holds "
+"for frames above 256 KiB."
+msgstr ""
+
+msgid "Ceiling: send history"
+msgstr ""
+
+msgid ""
+"Most bytes each sender keeps until they are acknowledged. The working limit "
+"is about twice the bandwidth-delay product, within the host's fair share of "
+"memory. From the frame size to 512 MiB, empty: 512 MiB."
+msgstr ""
+
+msgid "Ceiling: receive window"
+msgstr ""
+
+msgid ""
+"Largest window of each receiver. The working window follows each "
+"connection's use, up to its fair share of the receiver's memory. From the "
+"frame size to 512 MiB, empty: 512 MiB."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:718
+msgid ""
+"The two ends run different Multipath protocol versions. Client and server "
+"need the same version, v16."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:953
+msgid "Small flows"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:954
+msgid "Bulk flows"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:969
+msgid "Connects when needed"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:572
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:599
+msgid "Small"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:599
+msgid "Bulk"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:636
+msgid "Faster than the small flow rate"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:637
+msgid "Backlogged on its legs"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:662
+msgid "Version mismatch: client and server need the same version"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:663
+msgid "Known after the first connection"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2323
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2500
+msgid "Leg"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2439
+msgid ""
+"Copies of small flows within the legs' traffic: downloads are copies the "
+"server sent, uploads those this router sent."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2307
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2438
+msgid "Copies"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2405
+msgid ""
+"Current TCP connections by the state of their upload: small (sent on every "
+"leg carrying small flows), bulk (spread over the legs carrying all flows) or "
+"failover (carried by another kind of leg while the usual ones are "
+"unavailable)."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2406
+msgid ""
+"The same for downloads, as the server reports it; Unknown while a report is "
+"missing or stale."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2407
+msgid "UDP associations"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2407
+msgid "%d · direct through a node (the server's UDP port is unreachable)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2408
+msgid "%d · upload small %d · bulk %d"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2409
+msgid ""
+"Relayed UDP associations. A small one sends every datagram on every leg "
+"carrying small flows; a bulk one uses the leg chosen for bulk UDP. While the "
+"server's UDP port is unreachable on every leg (since start, or no reply for "
+"two failover timeouts), new UDP associations go directly through a node, "
+"without failover."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2410
+msgid "Became bulk"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2412
+msgid ""
+"Since sing-box started, each direction: flows that became bulk / bulk flows "
+"that became small again (with that option enabled)."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2413
+msgid "Latest upload to become bulk"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2413
+msgid ""
+"Why this router's latest flow became bulk: it sent faster than the small "
+"flow rate, or it backlogged on its legs."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2499
+msgid "Policy"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2421
+msgid "0: every flow is bulk"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2421
+msgid "Below this rate, per connection and direction, a flow is small."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2422
+msgid "When enabled, a bulk flow that slows down becomes small again."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2423
+msgid "Multipath protocol version of the server; this client runs v16."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2424
+msgid "Health checks"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2424
+msgid ""
+"Failover timeout: time without a reply before a leg is unavailable · longest "
+"stability period before a failed leg is used again. TCP and UDP are judged "
+"separately."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2425
+msgid "New connections start on"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2425
+msgid ""
+"A new connection starts on the leg with the shortest round trip among those "
+"carrying all uploads and joins the other legs at once; legs that are backups "
+"in both directions join when needed."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2426
+msgid "Bulk UDP"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2426
+msgid "No leg relays UDP"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2426
+msgid ""
+"The leg each direction sends bulk UDP on: the one with the shortest UDP "
+"round trip among the legs carrying all flows of that direction. It changes "
+"to a clearly faster leg, or when the leg fails."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2427
+msgid "The Multipath handshake travels with the first data."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2428
+msgid "Largest payload of a data frame, both directions."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2429
+msgid "Longest time a leg handshake may take."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2503
+msgid "Diagnostics"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2450
+msgid ""
+"Data waiting to be assigned to a leg. The current limit follows the delivery "
+"rate of the carrying legs (about 10 ms of data, at least 1 MiB); shown is "
+"the largest among open connections."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2454
+msgid ""
+"Bytes each sender keeps until they are acknowledged. The current limit is "
+"about twice the bandwidth-delay product, within the sender's fair share of "
+"memory."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2456
+msgid ""
+"Window of each receiver. The fair share is what each connection may use when "
+"this router's memory is divided by demand."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2457
+msgid "Lower bound of the stall detection."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2460
+msgid ""
+"Each direction: bytes accepted and waiting for acknowledgement, all active "
+"connections together."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2463
+msgid ""
+"Each direction, since sing-box started: bytes resent / ranges resent / leg "
+"stalls detected."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2466
+msgid ""
+"Each direction: head data resent on an idle leg · data resent at the end of "
+"a transfer (bytes)."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2469
+msgid "Each direction: number of waits / total wait time."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2471
+msgid "Data that arrived out of order: bytes / 16 KiB pages."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2474
+msgid "This router: current / peak / limit; the server: current / peak."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2477
+msgid "Each side: state / times under pressure / waits for memory."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2480
+msgid "Whether the server's reports arrive, and how recent they are."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2414
+msgid "TCP connections opened since sing-box started."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2182
+msgid "Became small again %d times"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1808
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2164
+msgid "Legs"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2239
+msgid "TCP-only node"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2236
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2239
+msgid "healthy"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2236
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2239
+msgid "unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2318
+msgid "Health"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2253
+msgid "UDP RTT"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2247
+msgid ""
+"Since sing-box started: how often TCP checks on this leg went unanswered "
+"past the failover timeout, the latest outage, and the same count for UDP."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2245
+msgid ""
+"TCP health since sing-box started: time healthy · time unhealthy, the wait "
+"for the first reply included · healthy share."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2261
+msgid ""
+"The server's delivery-rate estimates of the connections sending on this leg, "
+"added up."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2282
+msgid ""
+"Each direction: bytes held by the writers / longest time a write has been "
+"blocked now."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2286
+msgid "Frames sent and received on this leg; window feedback frames among them."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2288
+msgid ""
+"Since sing-box started: times this leg joined a connection · dials · "
+"failures the server reported."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2268
+msgid "Highest one-second speed since sing-box started."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2258
+msgid ""
+"Pings of active connections on this leg: sent · timed out · share timed out."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2295
+msgid "copies sent %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2316
+msgid ""
+"The stage of the latest failure the server reported for an active "
+"connection."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2341
+msgid "bulk UDP upload"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2341
+msgid "bulk UDP download"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2307
+msgid ""
+"Copies of small flows within this leg's traffic: downloads are copies the "
+"server sent, uploads those this router sent."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2687
+msgid ""
+"Status schema %s is unsupported. This page reads schema 6, from Multipath "
+"protocol v16: upgrade sing-box on both ends and restart HomeProxy."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2689
+msgid ""
+"The server refused this router's Multipath protocol version. Client and "
+"server need the same version, v16."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2300
+msgid "UDP copies received"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2301
+msgid "%s received · %s first (%s)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2300
+msgid ""
+"Relayed UDP fragments received on this leg, copies of small associations "
+"included, and how many of them arrived first. The leg that is first most "
+"often carries the small UDP flows."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2304
+msgid "Datagrams received"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2304
+msgid ""
+"Small-flow datagrams (experimental): TCP data received on this leg as UDP "
+"datagrams, parity aside, and the part that arrived first, ahead of the other "
+"legs, resends and parity."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2446
+msgid ""
+"Small-flow datagrams (experimental): TCP data sent as UDP datagrams. "
+"Download: received by this router, and the share that arrived first. Upload: "
+"sent by this router, every leg and resend counted. Parity of error "
+"correction is listed separately."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2445
+msgid "Small-flow datagrams"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2305
+msgid "%s received · %s new (%s)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2444
+msgid "%s parity"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2445
+msgid "%s, new %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2241
+msgid "UDP check loss"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2242
+msgid "recent"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2243
+msgid "since start"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2241
+msgid ""
+"UDP health checks on this leg that went unanswered within the failover "
+"timeout: the round-trip loss of small datagrams. Recent: the last 64 checks, "
+"about a minute; checks run four times as often while a reply is overdue."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:572
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:572
+msgid "All"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:572
+msgid "Backup"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:603
+msgid "S"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:603
+msgid "B"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:603
+msgid "F"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:656
+msgid "Mismatch"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:973
+msgid "Unavailable %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:975
+msgid "Observing %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:975
+msgid "Observing"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:977
+msgid "Reply late %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:981
+msgid "No data"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1109
+msgid "Was unavailable for %s (%s)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1110
+msgid "Unavailable: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1113
+msgid "No reply for %s, taken out of use (%s)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1115
+msgid "Replies again after %s, observing"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1117
+msgid "In use again"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1119
+msgid "UDP replies missing"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1121
+msgid "UDP replies again"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1197
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2082
+msgid "Schematic"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1233
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1260
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1541
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1635
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2472
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2475
+msgid "This router"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1292
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1614
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1844
+msgid "Details of leg%d"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1613
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1862
+msgid "Loss"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1673
+msgid "%d direct"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1465
+msgid "%s ago"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1526
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2081
+msgid "Control screen"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1557
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1634
+msgid "Memory"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1258
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1557
+msgid "Last report"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1623
+msgid "Load: current / peak since start"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1631
+msgid "Orange: over 90% of the peak, the leg runs at capacity"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1647
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2504
+msgid "Events"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1664
+msgid "Live"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1731
+msgid "of %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1736
+msgid "peak %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1743
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2524
+msgid "No events since this page opened"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1809
+msgid "Copy overhead"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1819
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2080
+msgid "Flow map"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1874
+msgid "RTT, 60 s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1877
+msgid ""
+"Health over the last 5 minutes while this page was open: green usable, amber "
+"late or observing, red unavailable, grey on standby."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1892
+msgid "Connections to legs"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1892
+msgid "fastest connections now"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1893
+msgid "Direction"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1896
+msgid "Bulk flow: its share on each leg"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1897
+msgid "Small flow: on every leg carrying small flows"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1898
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1970
+msgid "Other connections and UDP"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1899
+msgid "Widths on a log scale; hover for numbers, select a leg for its details."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1939
+msgid "Download: small %d · bulk %d"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1940
+msgid "failover %d"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1946
+msgid "usable · %d backup"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1946
+msgid "usable"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1952
+msgid "Share of the legs' downloads that are copies of small flows"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1953
+msgid "UDP: %d associations, direct"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1954
+msgid "UDP: %d associations, small %d, bulk %d"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2004
+msgid "leg%d: %s, copies and parity included"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2026
+msgid "sent on every leg carrying small flows"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2046
+msgid "Download, 60 s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2046
+msgid "Upload, 60 s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2088
+msgid "Speed of each leg over the last 60 seconds"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2103
+msgid "60 s ago"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2105
+msgid "now"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2107
+msgid "Last 60 seconds"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2107
+msgid "download above, upload below, each on its own scale"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2162
+msgid "Fastest connections"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2182
+msgid "Upload: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2185
+msgid "Download: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2207
+msgid "(not attached)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2227
+msgid "waiting for the first reply"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2227
+msgid "reply %s ago"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2235
+msgid ""
+"TCP health check of this leg: time since the last reply; the bar fills at "
+"the failover timeout."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2238
+msgid "The same over UDP. TCP on the leg is judged separately."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2249
+msgid "Healthy for"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2249
+msgid "How long TCP checks have been answered in a row."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2253
+msgid ""
+"Round trip of the UDP health checks. The leg with the shortest one among "
+"those carrying all flows carries bulk UDP."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2255
+msgid ""
+"Round trips of the pings that active connections send on this leg, queueing "
+"in the node included. The bar spans the range; the mark is the average."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2266
+msgid "Speed / peak"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2266
+msgid ""
+"Current speed on this leg; the bar fills at its highest one-second speed "
+"since sing-box started."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2270
+msgid ""
+"Bytes this router sent on this leg that wait for acknowledgement · the most "
+"this leg may hold."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2273
+msgid "The same for downloads, as the server reports it."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2276
+msgid ""
+"Bytes queued for this leg's writer, waiting to go to the node; the bar fills "
+"at the peak."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2279
+msgid "The same at the server."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2292
+msgid "UDP relayed on this leg now: download · upload."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2294
+msgid "UDP since start"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2294
+msgid ""
+"UDP relayed on this leg since sing-box started: download · upload · copies "
+"of small associations sent."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2296
+msgid "UDP queue drops"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2296
+msgid "Datagrams dropped because this leg's send queue was full."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2318
+msgid "Delay"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2318
+msgid "Transfer"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2318
+msgid "UDP and copies"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2440
+msgid ""
+"Highest one-second speed of all connections together since sing-box started."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2441
+msgid ""
+"Traffic of all connections since sing-box started, each byte counted once."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2498
+msgid "states and counts"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2499
+msgid "leg modes and settings"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2503
+msgid "all other counters"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2504
+msgid "health changes since this page opened"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2577
+msgid "View"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2162
+msgid "by current speed; a connection that just went idle stays a few seconds"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1198
+msgid "Where one connection's bytes are: send buffer, legs, receive buffer."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1224
+msgid "↑ Upload: this router sends"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1224
+msgid "↓ Download: this router receives"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1226
+msgid "All connections"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1234
+msgid "send buffer"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1237
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1325
+msgid "In flight"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1237
+msgid "Sent and waiting for acknowledgement."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1238
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1326
+msgid "Unsent"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1238
+msgid "Written by the application, waiting to be sent."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1239
+msgid "Peer window"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1239
+msgid "How much more the server accepts beyond the acknowledged data."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1240
+msgid "Oldest in flight"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1240
+msgid "Time since the oldest byte in flight was sent."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1243
+msgid "resends"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1245
+msgid "Datagram RTT / RTO"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1245
+msgid ""
+"Round trip of this connection's datagrams, and how long a datagram waits for "
+"its acknowledgement before it is resent."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1246
+msgid "Datagrams in flight"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1246
+msgid "Pieces sent only as datagrams and waiting for acknowledgement."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1247
+msgid "Resent as datagrams"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1247
+msgid "Pieces lost on every leg and sent again as datagrams."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1248
+msgid "Resent on streams"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1248
+msgid ""
+"Bytes resent on a leg's stream: after datagrams failed, or a leg was lost or "
+"stalled."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1249
+msgid "Copies on other legs"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1249
+msgid "Copies of this small flow's data on the other legs' streams."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1255
+msgid "Send buffer"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1255
+msgid ""
+"Data the server keeps until it is acknowledged, all connections together."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1256
+msgid "Unsent limit"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1256
+msgid "The most a connection may queue on the server for sending."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1257
+msgid "Bytes the server resent, all connections together."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1258
+msgid "When the server last reported its state."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1261
+msgid "receive buffer"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1264
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1327
+msgid "Waiting to be read"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1264
+msgid "Arrived in order, waiting for the application to read it."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1265
+msgid "Missing at the head"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1265
+msgid ""
+"Bytes still on their way while later bytes have arrived and wait for them."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1266
+msgid "Stored out of order"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1266
+msgid "Later bytes that arrived early and wait for the missing ones."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1267
+msgid "Head waiting"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1267
+msgid "How long the later bytes have waited for the first missing one."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1268
+msgid "Window"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1268
+msgid "How much more the server may send beyond what the application has read."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1278
+msgid "next expected"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1284
+msgid "acknowledged"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1284
+msgid "read by the application"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1301
+msgid "This leg's speed in this direction, all connections."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1319
+msgid "Connection"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1322
+msgid "Connection pipeline"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1328
+msgid "Missing"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1329
+msgid "Stored out of order (drawn at the end)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1383
+msgid "Busiest now"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1393
+msgid "idle, last state"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1394
+msgid "this sing-box does not report connection buffers"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1394
+msgid "all connections idle"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1432
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1461
+msgid "No connection to show"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1485
+msgid "not attached"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1499
+msgid "backup"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1509
+msgid "waiting for data"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1513
+msgid "lag %s · last data %s ago"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1282
+msgid "window"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1308
+msgid ""
+"This connection's bytes held by this leg, against the leg's own limit; the "
+"end part still waits for the leg's writer."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1330
+msgid ""
+"A tape is as long as its buffer can hold: up, the peer's window and the "
+"unsent limit; down, the receive window. The legs use the same scale."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1331
+msgid ""
+"▼ marks a leg: up, the newest byte handed to it, with the bytes it still "
+"holds behind and, below, its holding against its own limit; down, the newest "
+"byte that arrived on it. Select a leg for its details."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1432
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1461
+msgid "%s of %s held (%s)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1482
+msgid "delivery %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1500
+msgid "%s / %s · lag %s · queued %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1593
+msgid "Traffic"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1716
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2038
+msgid "%d connections"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1005
+msgid "TCP only"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1006
+msgid "UDP healthy"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:1006
+msgid "UDP unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:578
+msgid ""
+"Application data on this leg since sing-box started: TCP data on its streams "
+"and as datagrams, and relayed UDP, copies and error-correction parity "
+"included."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:582
+msgid ""
+"Every byte Multipath sent and received on this leg since sing-box started: "
+"the data, hellos, frame headers, control frames, feedback, health checks and "
+"datagram headers. The node protocol (such as Hysteria2) adds its own "
+"encryption and headers on top."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:586
+msgid "Data ↓%s ↑%s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:590
+msgid "All ↓%s ↑%s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2310
+msgid "Data since start"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2313
+msgid "All bytes since start"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2685
+msgid ""
+"The installed sing-box (%s) speaks Multipath protocol v15 or older. This "
+"version of HomeProxy configures protocol v16: install the matching "
+"singbox-multipath build."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/node.js:455
+msgid "the frame size to 512 MiB"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/node.js:710
+msgid "1 KiB to 1 MiB"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/node.js:749
+msgid "at most %d frames of this frame size (64 MiB in all)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/node.js:410
+msgid "%s (deleted node)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/node.js:423
+msgid "Node %s was deleted; choose another node for this leg."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:699
+msgid "Dial"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:944
+msgid "data shards"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:944
+msgid "data shards, parity as its loss needs"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:944
+msgid "parity shards"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:945
+msgid "one parity shard per batch"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2288
+msgid "Datagram loss"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2288
+msgid "One-way loss of this router's small-flow datagrams on this leg: from their acknowledgements, or estimated from the UDP checks until there are some. Error correction gives each leg parity by it."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2289
+msgid "%s (from acknowledgements)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2289
+msgid "%s (estimated from checks)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2301
+msgid "Datagram RTT"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2301
+msgid "Round trip of small-flow datagrams on this leg as this router measures it from their acknowledgements, and its variation. With error correction, each upload batch's data shards go on the leg with the shortest one."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2356
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2500
+msgid "Error correction"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2356
+msgid "What this leg takes of each upload batch with error correction, by the rule this router applies: the data shards go on the leg with the shortest datagram round trip among those whose UDP works and that carry small flows; every other one takes parity, a batch's worth without loss and more with it, so that it alone would complete the batch; a leg losing more than 60% takes one parity shard per batch. Downloads follow the same rule with the server's measurements."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2500
+msgid "data shards: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2501
+msgid "parity: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/multipath.js:2502
+msgid "Error correction of this router's uploads: the leg that takes each batch's data shards now, and the legs that take its parity. The server decides downloads by the same rule with its own measurements."
 msgstr ""

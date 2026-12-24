@@ -376,23 +376,6 @@ function generate_outbound(node) {
 	return outbound;
 }
 
-function multipath_direction(node, direction) {
-	const prefix = 'multipath_' + direction + '_';
-	return {
-		aggregation_enabled: strToNullableBool(node[prefix + 'aggregation_enabled']),
-		leg0_traffic_saving: strToNullableBool(node[prefix + 'leg0_traffic_saving']),
-		activation_on_queue: strToNullableBool(node[prefix + 'activation_on_queue']),
-		activation_threshold_mbps: isEmpty(node[prefix + 'activation_threshold_mbps']) ? null : int(node[prefix + 'activation_threshold_mbps']),
-		activation_after_bytes: strToMemoryBytes(node[prefix + 'activation_after_bytes']),
-		activation_after_bytes_min_mbps: isEmpty(node[prefix + 'activation_after_bytes_min_mbps']) ? null : int(node[prefix + 'activation_after_bytes_min_mbps']),
-		activation_window: strToDuration(node[prefix + 'activation_window']),
-		queue_frames: isEmpty(node[prefix + 'queue_frames']) ? null : int(node[prefix + 'queue_frames']),
-		send_buffer_bytes: strToMemoryBytes(node[prefix + 'send_buffer_bytes']),
-		receive_window_bytes: strToMemoryBytes(node[prefix + 'receive_window_bytes']),
-		path_stall_timeout_min: strToDuration(node[prefix + 'path_stall_timeout_min'])
-	};
-}
-
 /* Outbound types that carry TCP only; naive and SOCKS4/4a carry UDP only
  * over TCP. */
 function node_supports_udp(name) {
@@ -404,50 +387,68 @@ function node_supports_udp(name) {
 	return true;
 }
 
+/* The legs of a multipath node, in order: up to three, the third optional. */
+function multipath_legs(node) {
+	return filter([ node.multipath_leg1, node.multipath_leg2, node.multipath_leg3 ], (leg) => !isEmpty(leg));
+}
+
+function multipath_mode(value) {
+	return (value in [ 'small', 'backup' ]) ? value : null;
+}
+
 function generate_multipath_outbound(node) {
 	if (type(node) !== 'object' || isEmpty(node))
 		return null;
 
-	const preferred = node.multipath_preferred,
-	      secondary = node.multipath_secondary;
-
-	if (isEmpty(preferred) || isEmpty(secondary) || preferred === secondary)
+	const legs = multipath_legs(node);
+	if (isEmpty(node.multipath_leg1) || isEmpty(node.multipath_leg2))
 		die(sprintf("%s has invalid multipath legs, please check your configuration.", node['.name']));
+	for (let i = 0; i < length(legs); i++)
+		if (index(legs, legs[i]) !== i)
+			die(sprintf("%s has invalid multipath legs, please check your configuration.", node['.name']));
 	if (isEmpty(node.multipath_server) || isEmpty(node.multipath_server_port))
 		die(sprintf("%s has no multipath aggregation server, please check your configuration.", node['.name']));
 
-	/* sing-box checks this only when it starts, after DNS is redirected */
-	const udp_leg = (node.multipath_udp_outbound === 'secondary') ? secondary : preferred;
-	for (let leg in ((node.multipath_failover_enabled === '1') ? [preferred, secondary] : [udp_leg]))
-		if (!node_supports_udp(leg))
-			die(sprintf("%s: multipath leg %s does not support UDP, which %s requires.", node['.name'], leg,
-				(node.multipath_failover_enabled === '1') ? 'failover' : 'the UDP outbound'));
-
-	const preferred_tag = 'cfg-' + preferred + '-out',
-	      secondary_tag = 'cfg-' + secondary + '-out';
-	for (let key in ['aggregation_enabled', 'activation_on_queue', 'activation_threshold_mbps', 'activation_after_bytes', 'activation_after_bytes_min_mbps', 'activation_window', 'queue_frames', 'chunk_size', 'max_reorder_frames', 'max_reorder_bytes', 'leg1_replay_bytes', 'leg1_replay_timeout', 'bandwidth_leg0_mbps', 'bandwidth_leg1_mbps']) {
-		if (('multipath_' + key) in node)
-			warn(sprintf('HomeProxy: %s: legacy multipath_%s is ignored since beta8; configure upload/download policies.\n', node['.name'], key));
+	let generated_legs = [];
+	for (let i = 0; i < 3; i++) {
+		const leg = node['multipath_leg' + (i + 1)];
+		if (isEmpty(leg))
+			continue;
+		push(generated_legs, {
+			outbound: 'cfg-' + leg + '-out',
+			upload: multipath_mode(node['multipath_leg' + (i + 1) + '_upload']),
+			download: multipath_mode(node['multipath_leg' + (i + 1) + '_download'])
+		});
 	}
+	for (let direction in [ 'upload', 'download' ])
+		if (length(filter(generated_legs, (leg) => !leg[direction])) === 0)
+			die(sprintf("%s: no multipath leg carries all %s flows, please check your configuration.", node['.name'], direction));
+	/* A leg whose node relays no UDP still carries TCP; UDP uses the others. */
+	for (let leg in legs)
+		if (!node_supports_udp(leg))
+			warn(sprintf('HomeProxy: %s: multipath leg %s relays no UDP; UDP uses the other legs.\n', node['.name'], leg));
 
 	return {
 		type: 'multipath',
 		tag: 'cfg-' + node['.name'] + '-out',
-		outbounds: [ preferred_tag, secondary_tag ],
-		preferred: preferred_tag,
-		udp_outbound: (node.multipath_udp_outbound === 'secondary') ? secondary_tag : preferred_tag,
+		legs: generated_legs,
 		server: node.multipath_server,
 		server_port: strToInt(node.multipath_server_port),
-		tcp_fast_open: strToNullableBool(node.multipath_tcp_fast_open),
 		psk: node.multipath_psk,
-		failover_enabled: strToNullableBool(node.multipath_failover_enabled),
-		failover_timeout: strToBool(node.multipath_failover_enabled) ? strToDuration(node.multipath_failover_timeout) : null,
-		failback_delay: strToBool(node.multipath_failover_enabled) ? strToDuration(node.multipath_failback_delay) : null,
+		small_flow_mbps: isEmpty(node.multipath_small_flow_mbps) ? null : int(node.multipath_small_flow_mbps),
+		bulk_fallback: (node.multipath_bulk_fallback === '1') ? true : null,
+		small_flow_datagrams: (node.multipath_small_flow_datagrams === '1') ? true : null,
+		small_flow_fec: (node.multipath_small_flow_datagrams === '1' && node.multipath_small_flow_fec === '1') ? true : null,
+		tcp_fast_open: strToNullableBool(node.multipath_tcp_fast_open),
+		failover_timeout: strToDuration(node.multipath_failover_timeout),
+		failback_delay: strToDuration(node.multipath_failback_delay),
 		frame_size: strToMemoryBytes(node.multipath_frame_size),
-		upload: multipath_direction(node, 'upload'),
-		download: multipath_direction(node, 'download'),
 		memory_limit: strToMemoryBytes(node.multipath_memory_limit),
 		handshake_timeout: strToDuration(node.multipath_handshake_timeout),
+		queue_frames: isEmpty(node.multipath_queue_frames) ? null : int(node.multipath_queue_frames),
+		send_buffer_bytes: strToMemoryBytes(node.multipath_send_buffer_bytes),
+		receive_window_bytes: strToMemoryBytes(node.multipath_receive_window_bytes),
+		path_stall_timeout_min: strToDuration(node.multipath_path_stall_timeout_min),
 		status_file: RUN_DIR + '/multipath-status/' + node['.name'] + '.json'
 	};
 }
@@ -533,8 +534,8 @@ function add_node(node_name, tag, dial_options) {
 
 	let generated;
 	if (node.type === 'multipath') {
-		add_node(node.multipath_preferred);
-		add_node(node.multipath_secondary);
+		for (let leg in multipath_legs(node))
+			add_node(leg);
 		generated = generate_multipath_outbound(node);
 		generated.tag = outbound_tag;
 		push(config.outbounds, generated);

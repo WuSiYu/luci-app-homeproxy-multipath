@@ -23,6 +23,30 @@ function strToMemoryBytes(value) {
 	return match(value, /^\d+$/) ? int(value) : value;
 }
 
+/* A list option, or one set as a single value: an access list given either
+ * way is never dropped. */
+function multipathList(value) {
+	if (isEmpty(value))
+		return [];
+	return (type(value) === 'array') ? value : filter(split(trim(value), /[ \t]+/), (item) => length(item));
+}
+
+/* An allowed source as a prefix: a single address as a host prefix, a
+ * dotted IPv4 mask (as LuCI's address type admits) as its length. */
+function multipathPrefix(ip) {
+	const slash = index(ip, '/');
+	if (slash < 0)
+		return ip + ((index(ip, ':') >= 0) ? '/128' : '/32');
+	const mask = substr(ip, slash + 1);
+	if (!match(mask, /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/))
+		return ip;
+	let bits = 0;
+	for (let octet in split(mask, '.'))
+		for (let n = int(octet) & 255; n & 128; n = (n << 1) & 255)
+			bits++;
+	return substr(ip, 0, slash) + '/' + bits;
+}
+
 /* UCI config start */
 const uci = cursor();
 
@@ -87,8 +111,7 @@ uci.foreach(uciconfig, uciserver, (cfg) => {
 
 		/* Multipath */
 		psk: (cfg.type === 'multipath') ? cfg.multipath_psk : null,
-		allowed_ips: (cfg.type === 'multipath') ? map(cfg.multipath_allowed_ips || [], (ip) =>
-			(index(ip, '/') >= 0) ? ip : (ip + ((index(ip, ':') >= 0) ? '/128' : '/32'))) : null,
+		allowed_ips: (cfg.type === 'multipath') ? map(multipathList(cfg.multipath_allowed_ips), multipathPrefix) : null,
 		memory_limit: (cfg.type === 'multipath') ? strToMemoryBytes(cfg.multipath_memory_limit) : null,
 		handshake_timeout: (cfg.type === 'multipath') ? strToTime(cfg.multipath_handshake_timeout) : null,
 

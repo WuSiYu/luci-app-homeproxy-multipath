@@ -393,39 +393,74 @@ function renderNodeSettings(section, data, features, main_node, routing_mode) {
 	const loadMultipathNodes = function(section_id) {
 		delete this.keylist;
 		delete this.vallist;
+		/* The list is rebuilt on every load: the optional third leg gets
+		 * its empty choice here, or it could never be left unused. */
+		if (this.option === 'multipath_leg3')
+			this.value('', _('Not used'));
 
 		uci.sections(data[0], 'node', (res) => {
 			if (res['.name'] !== section_id && res.type !== 'multipath')
 				this.value(res['.name'], res.label || res['.name']);
 		});
+		/* A leg whose node was deleted (by a subscription update, say)
+		 * stays selected and fails validation, rather than the dialog
+		 * showing another node in its place. */
+		const current = uci.get(data[0], section_id, this.option);
+		if (current && !(this.keylist || []).includes(current))
+			this.value(current, _('%s (deleted node)').format(current));
 
 		return this.super('load', section_id);
 	};
+	const multipathLegOptions = [ 'multipath_leg1', 'multipath_leg2', 'multipath_leg3' ];
 	const validateMultipathLeg = function(section_id, value) {
 		if (!value)
-			return _('Expecting: %s').format(_('non-empty value'));
+			return (this.option === 'multipath_leg3') ? true : _('Expecting: %s').format(_('non-empty value'));
 
-		const other_option = (this.option === 'multipath_preferred') ? 'multipath_secondary' : 'multipath_preferred';
-		if (value === this.section.formvalue(section_id, other_option))
-			return _('The two multipath legs must use different nodes.');
+		for (const other of multipathLegOptions)
+			if (other !== this.option && value === this.section.formvalue(section_id, other))
+				return _('Each leg needs its own node.');
+		if (uci.get(data[0], value) == null)
+			return _('Node %s was deleted; choose another node for this leg.').format(value);
 
 		return true;
 	};
-	/* Outbound types that carry TCP only; naive and SOCKS4/4a carry UDP only
-	 * over TCP. */
-	const nodeSupportsUDP = function(name) {
-		const type = uci.get(data[0], name, 'type');
-		if (['http', 'shadowtls', 'ssh', 'tor'].includes(type))
-			return false;
-		if (type === 'naive' || (type === 'socks' && ['4', '4a'].includes(uci.get(data[0], name, 'socks_version'))))
-			return uci.get(data[0], name, 'udp_over_tcp') === '1';
-		return true;
+	/* Each direction needs a leg carrying all flows: bulk flows are
+	 * aggregated over those legs. */
+	const validateMultipathModes = function(direction) {
+		return function(section_id) {
+			if (!section_id)
+				return true;
+			for (const leg of multipathLegOptions)
+				if (this.section.formvalue(section_id, leg) && !this.section.formvalue(section_id, leg + '_' + direction))
+					return true;
+			return (direction === 'upload') ?
+				_('At least one leg needs to carry all upload flows.') :
+				_('At least one leg needs to carry all download flows.');
+		};
 	};
 	const validateMemorySize = function(section_id, value) {
 		if (section_id && value && !/^\d+\s*(?:[kmgtpe]b?|b)?$/i.test(value.trim()))
 			return _('Expecting: %s').format(_('valid memory size'));
 
 		return true;
+	};
+	/* Bytes as sing-box reads a size: k, m, g... are powers of 1024. */
+	const memoryBytes = function(value) {
+		const match = /^(\d+)\s*([kmgtpe]?)b?$/i.exec(String(value ?? '').trim());
+		return match ? Number(match[1]) * Math.pow(1024, ' kmgtpe'.indexOf(match[2].toLowerCase() || ' ')) : null;
+	};
+	/* The frame size the node's other sizes are checked against. */
+	const multipathFrameBytes = function(field, section_id) {
+		return memoryBytes(field?.section?.formvalue(section_id, 'multipath_frame_size')) || 32768;
+	};
+	const validateMultipathCeiling = function(section_id, value) {
+		const valid = validateMemorySize(section_id, value);
+		if (valid !== true || !section_id || !value)
+			return valid;
+		const bytes = memoryBytes(value);
+		if (bytes === 0 || bytes >= multipathFrameBytes(this, section_id) && bytes <= 512 * 1048576)
+			return true;
+		return _('Expecting: %s').format(_('the frame size to 512 MiB'));
 	};
 	/* Durations accept 500ms, 2s, 1m or 1h; a bare number means seconds. Units
 	 * are lowercase and follow the number directly, as Go parses them. */
@@ -456,16 +491,15 @@ function renderNodeSettings(section, data, features, main_node, routing_mode) {
 	};
 	/* Two legs leaving through the same uplink cannot aggregate two lines. */
 	const multipathLegWarning = function(section_id) {
-		const preferred = uci.get('homeproxy', section_id, 'multipath_preferred'),
-		      secondary = uci.get('homeproxy', section_id, 'multipath_secondary');
-		if (!preferred || !secondary)
+		const legs = multipathLegOptions.map((option) => uci.get('homeproxy', section_id, option)).filter((leg) => leg);
+		if (legs.length < 2)
 			return _('None');
-		const preferredInterface = uci.get('homeproxy', preferred, 'bind_interface') || '',
-		      secondaryInterface = uci.get('homeproxy', secondary, 'bind_interface') || '';
-		if (preferredInterface === secondaryInterface)
-			return preferredInterface ?
-				_('Both legs are bound to %s. They may leave through the same uplink and cannot aggregate two lines.').format(preferredInterface) :
-				_('Neither leg binds an interface. Unless their nodes route through different uplinks, both legs may leave through the same line and cannot aggregate two lines.');
+		const interfaces = legs.map((leg) => uci.get('homeproxy', leg, 'bind_interface') || '');
+		const shared = interfaces.find((name, index) => interfaces.indexOf(name) !== index);
+		if (shared === '')
+			return _('Some legs have no bound interface. Two lines aggregate when the legs\' nodes route through different uplinks.');
+		if (shared != null)
+			return _('Several legs are bound to %s and leave through the same uplink.').format(shared);
 		return _('None');
 	};
 	s.rowcolors = true;
@@ -582,39 +616,49 @@ function renderNodeSettings(section, data, features, main_node, routing_mode) {
 	o.modalonly = true;
 
 	/* Multipath config start */
-	o = s.option(form.ListValue, 'multipath_preferred', _('Preferred leg'),
-		_('Stable low-latency node used before aggregation is activated.'));
-	o.load = loadMultipathNodes;
-	o.validate = validateMultipathLeg;
+	/* Protocol v16: equal legs, each with a mode per direction. */
+	for (let index = 1; index <= 3; index++) {
+		const leg = 'multipath_leg' + index;
+		o = s.option(form.ListValue, leg, _('Leg %d').format(index),
+			(index === 1) ? _('A small flow (below the small flow rate) sends every byte on every leg carrying small flows, so the fastest leg delivers it; a bulk flow is spread over the legs carrying all flows. To aggregate two lines, the legs leave through different uplinks.') :
+			(index === 3) ? _('Optional third leg.') : null);
+		o.load = loadMultipathNodes;
+		o.validate = validateMultipathLeg;
+		o.depends('type', 'multipath');
+		o.rmempty = (index === 3);
+		o.modalonly = true;
+
+		for (const direction of [ 'upload', 'download' ]) {
+			o = s.option(form.ListValue, leg + '_' + direction,
+				(direction === 'upload') ? _('Leg %d upload').format(index) : _('Leg %d download').format(index),
+				(index === 1 && direction === 'upload') ? _('All flows: small flows and a share of bulk flows. Small flows only: small flows, for a leg whose traffic is costly. Backup only: carries traffic while the other legs are unavailable; a leg that is a backup in both directions connects when needed. When every leg carrying all flows is unavailable, the legs carrying small flows only take over, then the backups.') : null);
+			o.value('', _('All flows'));
+			o.value('small', _('Small flows only'));
+			o.value('backup', _('Backup only'));
+			o.validate = validateMultipathModes(direction);
+			if (index === 3)
+				o.depends({ type: 'multipath', [leg]: /.+/ });
+			else
+				o.depends('type', 'multipath');
+			o.modalonly = true;
+		}
+	}
+
+	o = s.option(form.Value, 'multipath_small_flow_mbps', _('Small flow rate'),
+		_('A TCP connection or UDP association sending below this rate, in Mbps and per direction, is a small flow: interactive traffic, pages, games, calls. Faster flows, and flows backlogged on their legs, are bulk. Empty: 24. 0: every flow is bulk.'));
+	o.datatype = 'and(uinteger,max(4294967295))';
+	o.placeholder = '24';
 	o.depends('type', 'multipath');
-	o.rmempty = false;
 	o.modalonly = true;
 
-	o = s.option(form.ListValue, 'multipath_secondary', _('Secondary leg'),
-		_('Second path for aggregation, traffic-saving switching and optional failover. Upload and download activate it independently.'));
-	o.load = loadMultipathNodes;
-	o.validate = validateMultipathLeg;
+	o = s.option(form.Flag, 'multipath_bulk_fallback', _('Bulk flows become small again'),
+		_('A bulk flow that has sent below half the small flow rate for two seconds, with nothing backlogged, becomes small again and is sent on every leg carrying small flows. Suits long-lived connections that mix downloads and interactive traffic, such as tunnels or HTTP/2. Each time such a flow speeds up again, its first burst is sent twice. When disabled, a bulk flow stays bulk.'));
+	o.default = o.disabled;
 	o.depends('type', 'multipath');
-	o.rmempty = false;
 	o.modalonly = true;
 
-	o = s.option(form.ListValue, 'multipath_udp_outbound', _('UDP outbound'),
-		_('Without failover, UDP uses this child directly. With failover, this is the preferred UDP leg; both legs relay through the multipath server to preserve its UDP source port. Choosing leg1 does not make UDP follow TCP failback to leg0.'));
-	o.value('preferred', _('Preferred leg'));
-	o.value('secondary', _('Secondary leg'));
-	o.default = 'preferred';
-	o.validate = function(section_id, value) {
-		const leg = this.section.formvalue(section_id, (value === 'secondary') ? 'multipath_secondary' : 'multipath_preferred');
-		if (leg && !nodeSupportsUDP(leg))
-			return _('This leg\'s node does not support UDP.');
-
-		return true;
-	};
-	o.depends('type', 'multipath');
-	o.rmempty = false;
-	o.modalonly = true;
-
-	o = s.option(form.Value, 'multipath_server', _('Aggregation server'));
+	o = s.option(form.Value, 'multipath_server', _('Aggregation server'),
+		_('Client and server run Multipath protocol v16. Allow TCP and UDP on the server port: UDP carries the health checks and the UDP relay.'));
 	o.datatype = 'host';
 	o.depends('type', 'multipath');
 	o.rmempty = false;
@@ -627,7 +671,7 @@ function renderNodeSettings(section, data, features, main_node, routing_mode) {
 	o.modalonly = true;
 
 	o = s.option(form.Value, 'multipath_psk', _('Pre-shared key'),
-		_('Must match the server. Every handshake is authenticated with HMAC-SHA256 and checked against replay. Data encryption is provided by the child nodes, not by this key. Empty disables authentication.'));
+		_('The same key as on the server. Each handshake is authenticated with HMAC-SHA256 and checked against replay; the legs\' nodes encrypt the data. Empty: no authentication.'));
 	o.password = true;
 	o.depends('type', 'multipath');
 	o.modalonly = true;
@@ -637,133 +681,90 @@ function renderNodeSettings(section, data, features, main_node, routing_mode) {
 	o.depends('type', 'multipath');
 	o.modalonly = true;
 
-	o = s.option(form.DummyValue, '_multipath_beta10_migration', _('Multipath beta10'));
-	o.default = _('Requires beta10 (protocol v14) on both endpoints. Defaults are the recommended values: leave the activation and buffer fields empty unless you need a specific behavior. Buffer fields are ceilings, not capacities.');
+	/* Settings that usually keep their defaults; hidden until asked for.
+	 * The switch itself is not saved. */
+	o = s.option(form.Flag, '_multipath_advanced', _('Show advanced settings'));
+	o.default = o.disabled;
+	o.cfgvalue = function() { return '0'; };
+	o.write = function() {};
+	o.remove = function() {};
 	o.depends('type', 'multipath');
 	o.modalonly = true;
-	o = s.option(form.DummyValue, '_multipath_legacy_fields', _('Ignored legacy settings'));
-	o.cfgvalue = function(section) {
-		const names = ['aggregation_enabled', 'activation_on_queue', 'activation_threshold_mbps', 'activation_after_bytes', 'activation_after_bytes_min_mbps', 'activation_window', 'chunk_size', 'queue_frames', 'max_reorder_frames', 'max_reorder_bytes', 'leg1_replay_bytes', 'leg1_replay_timeout', 'bandwidth_leg0_mbps', 'bandwidth_leg1_mbps'];
-		const found = names.filter(key => uci.get('homeproxy', section, 'multipath_' + key) != null);
-		return found.length ? found.join(', ') : _('None');
+	const advanced = (option) => {
+		option.depends({ type: 'multipath', _multipath_advanced: '1' });
+		option.retain = true;
+		option.modalonly = true;
+		return option;
 	};
-	o.depends('type', 'multipath');
+
+	o = advanced(s.option(form.Flag, 'multipath_small_flow_datagrams', _('Experimental: small flows as UDP datagrams'),
+		_('Sends the TCP data of small flows, and their acknowledgements, as UDP datagrams on every leg whose node relays UDP natively, such as Hysteria2 or TUIC. Per connection: up to 8 Mbps with 128 KB bursts, while it sends below a quarter of the small flow rate. Multipath resends lost datagrams itself, so a lost packet delays only its own data. Bulk flows, acknowledgements included, use the streams, as do the other legs. Disabled by default.')));
+	o.default = o.disabled;
+
+	o = s.option(form.Flag, 'multipath_small_flow_fec', _('Experimental: error correction for small-flow datagrams'),
+		_('Sends the data of small-flow datagrams once, on the fastest leg, plus Reed-Solomon parity on every leg carrying small flows, sized to the loss measured on that leg. Most lost datagrams are rebuilt from parity on arrival, a round trip before a resend. Without loss the traffic equals sending copies: one more for each further leg. The more a leg loses, the more parity it carries; a leg losing over 60% carries none and relies on resends. Disabled by default.'));
+	o.depends({ type: 'multipath', _multipath_advanced: '1', multipath_small_flow_datagrams: '1' });
+	o.retain = true;
 	o.modalonly = true;
+	o.default = o.disabled;
 
-	o = s.option(form.Value, 'multipath_frame_size', _('Frame size'),
-		_('Maximum DATA payload bytes, excluding headers; shared by upload and download. Frames may be smaller and are read incrementally. Accepts 65536 or 64KB. Default: 64 KiB.'));
-	o.validate = validateMemorySize;
-	o.default = '64KB';
-	o.depends('type', 'multipath');
-	o.modalonly = true;
+	o = advanced(s.option(form.Value, 'multipath_frame_size', _('Frame size'),
+		_('Largest payload of a data frame, both directions, such as 32768 or 32KB. 1 KiB to 1 MiB, default: 32 KiB.')));
+	o.validate = function(section_id, value) {
+		const valid = validateMemorySize(section_id, value);
+		if (valid !== true || !section_id || !value)
+			return valid;
+		const bytes = memoryBytes(value);
+		return (bytes === 0 || bytes >= 1024 && bytes <= 1048576) || _('Expecting: %s').format(_('1 KiB to 1 MiB'));
+	};
+	o.placeholder = '32KB';
 
-	for (const direction of ['upload', 'download']) {
-		const title = direction === 'upload' ? _('Upload') : _('Download');
-		const prefix = 'multipath_' + direction + '_';
-		const enabled = { type: 'multipath', [prefix + 'aggregation_enabled']: '1' };
-		const field = (kind, key, label, description, triggered) => {
-			const option = s.option(kind, prefix + key, title + ': ' + label, description);
-			if (triggered !== null)
-				option.depends(triggered ? enabled : { type: 'multipath' });
-			option.retain = true;
-			option.modalonly = true;
-			return option;
-		};
-		o = field(form.Flag, 'aggregation_enabled', _('Enable aggregation / switching'),
-			_('Client-controlled policy for this direction. When disabled, new data stay on leg0 and move to leg1 only if leg0 fails. Activation logic: condition 1 OR condition 2 OR condition 3. Any enabled condition activates leg1; all three disabled keeps the direction on leg0.'));
-		o.default = o.enabled;
-		o.rmempty = false;
-
-		o = field(form.Flag, 'leg0_traffic_saving', _('Save leg0 traffic (switch instead of aggregate)'),
-			_('After activation and leg1 readiness, new data uses leg1 only. Normal backpressure waits rather than spilling onto leg0. A missing or stalled leg1 lets leg0 take over until it recovers; some control traffic may remain. Disabled by default.'), true);
-		o.default = o.disabled;
-		o.rmempty = false;
-		o = field(form.Flag, 'activation_on_queue', _('Condition 1: leg0 is the bottleneck'),
-			_('Independent OR trigger, enabled by default: unsent data stay at or above half of the current unsent limit for the activation window, and leg0\'s delivery rate has stopped growing (leg0 has left slow start).'), true);
-		o.default = o.enabled; o.rmempty = false;
-		o = field(form.Value, 'activation_threshold_mbps', _('Condition 2: average TX rate'),
-			_('Independent OR trigger in Mbps per connection. Empty or 0 disables it. For the behavior before beta10, use 150 with a 1s activation window.'), true);
-		o.datatype = 'uinteger';
-		o.placeholder = '0';
-		o = field(form.Value, 'activation_after_bytes', _('Condition 3: cumulative TX bytes'),
-			_('Independent OR trigger counting accepted application bytes in this direction. 0 or empty disables it. Accepts 2097152 or 2MB.'), true);
-		o.validate = validateMemorySize;
-		o = field(form.Value, 'activation_after_bytes_min_mbps', _('Additional minimum rate for condition 3'),
-			_('The byte threshold AND this average rate must both be met. Only condition 3 uses this gate; conditions 1 and 2 remain independent. 0 removes the rate gate.'), null);
-		o.depends({ ...enabled, [prefix + 'activation_after_bytes']: /^\s*0*[1-9]\d*\s*(?:[kmgtpe]b?|b)?\s*$/i });
-		o.datatype = 'uinteger';
-		o = field(form.Value, 'activation_window', _('Activation window'),
-			_('Duration used for rate sampling and sustained queue pressure, such as 200ms or 1s; a bare number means seconds. Range 20ms to 10s. Default: 200ms. Each connection and direction triggers independently.'), true);
-		durationOption(o, 20, 10000, '20ms', '10s', false);
-		o.placeholder = '200ms';
-		o = field(form.Value, 'queue_frames', _('Advanced ceiling: unsent data'),
-			_('Upper bound of data waiting to be assigned to a path, in frame-size units. The working value follows the delivery rate (about 10ms of data, at least 1 MiB). Empty uses 256; range 8 to 4096.'), false);
-		o.datatype = 'or(0,and(uinteger,range(8,4096)))';
-		o.placeholder = '256';
-		o = field(form.Value, 'send_buffer_bytes', _('Advanced ceiling: send history'),
-			_('Upper bound of bytes retained at this direction\'s sender until Data ACK, both legs and unsent data included. The working value is about twice the bandwidth-delay product within the host\'s fair share. Empty is 512 MiB.'), false);
-		o.validate = validateMemorySize;
-		o = field(form.Value, 'receive_window_bytes', _('Advanced ceiling: receive window'),
-			_('Upper bound of the window at this direction\'s receiver: server for upload, client for download. The working window follows each connection\'s use, up to the fair share of the receiver\'s memory. Empty is 512 MiB.'), false);
-		o.validate = validateMemorySize;
-		o = field(form.Value, 'path_stall_timeout_min', _('Path stall timeout floor'),
-			_('Duration such as 500ms or 2s; empty keeps adaptive timing. Range 100ms to 5m. This is a lower bound on no-progress detection, not a fixed retransmission interval or a disconnect timer.'), false);
-		durationOption(o, 100, 300000, '100ms', '5m', true);
-	}
-
-	o = s.option(form.Value, 'multipath_memory_limit', _('Memory limit'),
-		_('Shared multipath memory budget. Accepts a memory size such as <code>256MB</code>.'));
-	o.validate = validateMemorySize;
-	o.depends('type', 'multipath');
-	o.modalonly = true;
-
-	o = s.option(form.Value, 'multipath_handshake_timeout', _('Handshake timeout'),
-		_('Duration such as 10s; a bare number means seconds. Range 1s to 60s. Default: 10s.'));
-	durationOption(o, 1000, 60000, '1s', '60s', false);
-	o.placeholder = '10s';
-	o.depends('type', 'multipath');
-	o.modalonly = true;
-
-	o = s.option(form.Flag, 'multipath_tcp_fast_open', _('Multipath early write'),
-		_('Send the multipath handshake together with the first data and save one round trip. Enabled by default. TCP Fast Open inside the child nodes is configured on those nodes.'));
+	o = advanced(s.option(form.Flag, 'multipath_tcp_fast_open', _('Multipath early write'),
+		_('Sends the Multipath handshake with the first data, saving one round trip. Enabled by default. TCP Fast Open of the legs\' nodes is set on those nodes.')));
 	o.default = o.enabled;
 	o.rmempty = false;
-	o.depends('type', 'multipath');
-	o.modalonly = true;
-	o = s.option(form.Flag, 'multipath_failover_enabled', _('Enable TCP and UDP failover'),
-		_('Client-only, disabled by default. TCP sessions already survive the loss of either leg without it; failover adds shared health checks, path selection for new sessions, a UDP relay that keeps the server UDP socket across path switches, and session retention across long outages. Allow both TCP and UDP on the server port; both child nodes must support UDP. UDP is not aggregated.'));
-	o.default = o.disabled;
-	o.rmempty = false;
-	o.validate = function(section_id, value) {
-		if (value !== '1')
-			return true;
 
-		for (const option of ['multipath_preferred', 'multipath_secondary']) {
-			const leg = this.section.formvalue(section_id, option);
-			if (leg && !nodeSupportsUDP(leg))
-				return _('Failover requires both legs to support UDP.');
-		}
-
-		return true;
-	};
-	o.depends('type', 'multipath');
-	o.modalonly = true;
-
-	o = s.option(form.Value, 'multipath_failover_timeout', _('Failover timeout'),
-		_('Time without a fresh TCP or UDP health reply before the shared path is unavailable, such as 5s; a bare number means seconds. Range 1s to 5m. Default: 5s. These probes are shared by all connections, not sent per flow.'));
-	o.default = '5';
+	o = advanced(s.option(form.Value, 'multipath_failover_timeout', _('Failover timeout'),
+		_('Time without a health check reply before a leg is unavailable, such as 5s; a bare number means seconds. 1s to 5m, default 5s. TCP and UDP are judged separately. All connections share the checks.')));
+	o.placeholder = '5s';
 	durationOption(o, 1000, 300000, '1s', '5m', false);
-	o.depends({'type': 'multipath', 'multipath_failover_enabled': '1'});
-	o.retain = true;
-	o.modalonly = true;
 
-	o = s.option(form.Value, 'multipath_failback_delay', _('Failback stability period'),
-		_('Longest time the preferred path must stay healthy before returning after it failed: 3s at first, doubling with repeated failures up to this value. Range 1s to 1h. Default: 30s. First healthy discovery at startup has no return delay. A single missed probe does not restart the hold; another full failure timeout does. If the fallback fails, an available preferred path is used immediately.'));
-	o.default = '30';
+	o = advanced(s.option(form.Value, 'multipath_failback_delay', _('Failback stability period'),
+		_('How long a failed leg stays healthy before it is used again: 3s at first, doubling with each further failure up to this value. 1s to 1h, default 30s. At startup a leg is used as soon as it is healthy.')));
+	o.placeholder = '30s';
 	durationOption(o, 1000, 3600000, '1s', '1h', false);
-	o.depends({'type': 'multipath', 'multipath_failover_enabled': '1'});
-	o.retain = true;
-	o.modalonly = true;
+
+	o = advanced(s.option(form.Value, 'multipath_handshake_timeout', _('Handshake timeout'),
+		_('Longest time a leg handshake may take, such as 10s; a bare number means seconds. 1s to 60s, default 10s.')));
+	durationOption(o, 1000, 60000, '1s', '60s', false);
+	o.placeholder = '10s';
+
+	o = advanced(s.option(form.Value, 'multipath_memory_limit', _('Memory limit'),
+		_('Memory all Multipath connections share, such as <code>256MB</code>. Empty: set from the available memory.')));
+	o.validate = validateMemorySize;
+
+	o = advanced(s.option(form.Value, 'multipath_path_stall_timeout_min', _('Path stall timeout floor'),
+		_('Shortest time without progress before a leg counts as stalled, such as 500ms or 2s. 100ms to 5m. Empty: adaptive.')));
+	durationOption(o, 100, 300000, '100ms', '5m', true);
+
+	o = advanced(s.option(form.Value, 'multipath_queue_frames', _('Ceiling: unsent data'),
+		_('Most data that may wait for a leg, in frames. The working limit follows the delivery rate (about 10 ms of data, at least 1 MiB). 8 to 4096 frames and 64 MiB in all (2048 frames of 32 KiB), empty: 256, or as many as 64 MiB holds for frames above 256 KiB.')));
+	o.datatype = 'or(0,and(uinteger,range(8,4096)))';
+	o.validate = function(section_id, value) {
+		if (!section_id || !value || value === '0')
+			return true;
+		const most = Math.floor(64 * 1048576 / multipathFrameBytes(this, section_id));
+		return Number(value) <= most || _('Expecting: %s').format(_('at most %d frames of this frame size (64 MiB in all)').format(most));
+	};
+	o.placeholder = '256';
+
+	o = advanced(s.option(form.Value, 'multipath_send_buffer_bytes', _('Ceiling: send history'),
+		_('Most bytes each sender keeps until they are acknowledged. The working limit is about twice the bandwidth-delay product, within the host\'s fair share of memory. From the frame size to 512 MiB, empty: 512 MiB.')));
+	o.validate = validateMultipathCeiling;
+
+	o = advanced(s.option(form.Value, 'multipath_receive_window_bytes', _('Ceiling: receive window'),
+		_('Largest window of each receiver. The working window follows each connection\'s use, up to its fair share of the receiver\'s memory. From the frame size to 512 MiB, empty: 512 MiB.')));
+	o.validate = validateMultipathCeiling;
 	/* Multipath config end */
 
 	/* AnyTLS config start */
@@ -1457,7 +1458,10 @@ function renderNodeSettings(section, data, features, main_node, routing_mode) {
 	o.depends({'type': 'multipath', '!reverse': true});
 	o.modalonly = true;
 
+	/* A multipath node dials nothing itself: MPTCP, like the other dial
+	 * settings, belongs to the nodes its legs use. */
 	o = s.option(form.Flag, 'tcp_multi_path', _('MultiPath TCP'));
+	o.depends({'type': 'multipath', '!reverse': true});
 	o.modalonly = true;
 
 	o = s.option(form.ListValue, 'udp_fragment', _('UDP Fragment'),
@@ -1721,14 +1725,28 @@ return view.extend({
 			});
 		}
 
+		/* Nodes of subscriptions, except those multipath nodes use as legs:
+		 * they stay, as when a subscription update drops them. */
+		const removableSubscriptionNodes = function() {
+			const legs = {};
+			uci.sections(data[0], 'node', (res) => {
+				if (res.type === 'multipath')
+					for (let option of ['multipath_leg1', 'multipath_leg2', 'multipath_leg3'])
+						if (res[option])
+							legs[res[option]] = true;
+			});
+			let subnodes = [];
+			uci.sections(data[0], 'node', (res) => {
+				if (res.grouphash && !legs[res['.name']])
+					subnodes = subnodes.concat(res['.name'])
+			});
+			return subnodes;
+		};
+
 		o = s.taboption('subscription', form.Button, '_remove_subscriptions', _('Remove all nodes from subscriptions'));
 		o.inputstyle = 'reset';
 		o.inputtitle = function() {
-			let subnodes = [];
-			uci.sections(data[0], 'node', (res) => {
-				if (res.grouphash)
-					subnodes = subnodes.concat(res['.name'])
-			});
+			let subnodes = removableSubscriptionNodes();
 
 			if (subnodes.length > 0) {
 				return _('Remove %s nodes').format(subnodes.length);
@@ -1738,11 +1756,7 @@ return view.extend({
 			}
 		}
 		o.onclick = function() {
-			let subnodes = [];
-			uci.sections(data[0], 'node', (res) => {
-				if (res.grouphash)
-					subnodes = subnodes.concat(res['.name'])
-			});
+			let subnodes = removableSubscriptionNodes();
 
 			for (let i in subnodes)
 				uci.remove(data[0], subnodes[i]);

@@ -579,6 +579,16 @@ function main() {
 	}
 
 	let added = 0, removed = 0;
+	/* Nodes that multipath nodes use as legs: a subscription that drops one
+	 * keeps it, as a leg that fails its health checks, instead of leaving
+	 * the multipath node without it. */
+	let multipath_legs = {};
+	uci.foreach(uciconfig, ucinode, (cfg) => {
+		if (cfg.type === 'multipath')
+			for (let option in [ 'multipath_leg1', 'multipath_leg2', 'multipath_leg3' ])
+				if (cfg[option])
+					multipath_legs[cfg[option]] = true;
+	});
 	uci.foreach(uciconfig, ucinode, (cfg) => {
 		/* Nodes created by the user */
 		if (!cfg.grouphash)
@@ -588,7 +598,9 @@ function main() {
 		if (length(node_cache[cfg.grouphash]) === 0)
 			return null;
 
-		if (!node_cache[cfg.grouphash] || !node_cache[cfg.grouphash][cfg['.name']]) {
+		if ((!node_cache[cfg.grouphash] || !node_cache[cfg.grouphash][cfg['.name']]) && multipath_legs[cfg['.name']]) {
+			log(sprintf('Keeping node: %s, a leg of a multipath node.', cfg.label || cfg['name']));
+		} else if (!node_cache[cfg.grouphash] || !node_cache[cfg.grouphash][cfg['.name']]) {
 			uci.delete(uciconfig, cfg['.name']);
 			removed++;
 
@@ -622,7 +634,16 @@ function main() {
 
 	let need_restart = (via_proxy !== '1');
 	if (!isEmpty(main_node)) {
-		const first_server = uci.get_first(uciconfig, ucinode);
+		/* A node of a subscription replaces one that is gone: the nodes
+		 * before them may be examples, such as the direct legs of the
+		 * multipath example. */
+		let first_server;
+		uci.foreach(uciconfig, ucinode, (cfg) => {
+			if (!first_server && cfg.grouphash)
+				first_server = cfg['.name'];
+		});
+		if (!first_server)
+			first_server = uci.get_first(uciconfig, ucinode);
 		if (first_server) {
 			let main_urltest_nodes;
 			if (main_node === 'urltest') {
