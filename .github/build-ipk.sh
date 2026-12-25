@@ -5,6 +5,7 @@
 
 set -o errexit
 set -o pipefail
+umask 022
 
 PKG_MGR="${1:-apk}"
 RELEASE_TYPE="${2:-snapshot}"
@@ -56,6 +57,10 @@ cat > "$TEMP_PKG_DIR/lib/upgrade/keep.d/$PKG_NAME" <<-EOF
 EOF
 
 po2lmo "$PKG_DIR/po/zh_Hans/homeproxy.po" "$TEMP_PKG_DIR/usr/lib/lua/luci/i18n/homeproxy.zh-cn.lmo"
+# Strip any group/world-write bits inherited from the working tree or umask:
+# rpcd-mod-ucode refuses to load /usr/share/rpcd/ucode/* plugins that are
+# group- or world-writable (causing -32000 Object not found on ubus).
+chmod -R go-w "$TEMP_PKG_DIR"
 
 if [ "$PKG_MGR" == "apk" ]; then
 	find "$TEMP_PKG_DIR" -type f,l -printf '/%P\n' | sort > "$TEMP_PKG_DIR/lib/apk/packages/$PKG_NAME.list"
@@ -149,8 +154,9 @@ default_postinst $0 $@' > "$TEMP_PKG_DIR/CONTROL/postinst"
 
 	echo -e "[ -n "\${IPKG_INSTROOT}" ] || {
 	(. /etc/uci-defaults/$PKG_NAME) && rm -f /etc/uci-defaults/$PKG_NAME
-	rm -f /tmp/luci-indexcache
+	rm -f /tmp/luci-indexcache /tmp/luci-indexcache.*
 	rm -rf /tmp/luci-modulecache/
+	killall -HUP rpcd 2>/dev/null
 	exit 0
 }" > "$TEMP_PKG_DIR/CONTROL/postinst-pkg"
 	chmod 0755 "$TEMP_PKG_DIR/CONTROL/postinst-pkg"

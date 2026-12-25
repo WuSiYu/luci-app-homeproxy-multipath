@@ -15,8 +15,10 @@ function compare(tree, prefix) {
         const target = path.join(root, relative);
         if (entry.isSymbolicLink()) assert.equal(fs.readlinkSync(target), fs.readlinkSync(current));
         else {
+          const mode = fs.statSync(target).mode & 0o777;
           assert.deepEqual(fs.readFileSync(target), fs.readFileSync(current), relative);
-          assert.equal(fs.statSync(target).mode & 0o777, fs.statSync(current).mode & 0o777, relative + ' mode');
+          assert.equal(mode, fs.statSync(current).mode & 0o777, relative + ' mode');
+          assert.equal(mode & 0o022, 0, relative + ' must not be group/world-writable (' + mode.toString(8) + ')');
         }
       }
       files++;
