@@ -3896,6 +3896,7 @@ msgid ""
 msgstr "leg 至少多久没有进展才判为停滞，如 500ms 或 2s。范围 100ms 到 5m。留空为自适应。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
+#: htdocs/luci-static/resources/view/homeproxy/server.js
 msgid ""
 "Longest time a leg handshake may take, such as 10s; a bare number means "
 "seconds. 1s to 60s, default 10s."
@@ -3937,10 +3938,6 @@ msgid ""
 "Memory all Multipath connections of this server share, such as "
 "<code>256MB</code>. Empty or 0: half the available memory, at most 512 MiB."
 msgstr "本服务器所有 Multipath 连接共用的内存，如 <code>256MB</code>。留空或 0：可用内存的一半，最多 512 MiB。"
-
-#: htdocs/luci-static/resources/view/homeproxy/server.js
-msgid "Longest time a leg handshake may take, in seconds. 1 to 60, default 10."
-msgstr "leg 握手最长可用的时间，单位秒。范围 1 到 60，默认 10。"
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js:714

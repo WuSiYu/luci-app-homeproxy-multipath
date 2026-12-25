@@ -115,6 +115,36 @@ function handleGenKey(option) {
 	}
 }
 
+/* Durations accept 500ms, 2s, 1m or 1h; a bare number means seconds. Units
+ * are lowercase and follow the number directly, as Go parses them. */
+function durationMilliseconds(value) {
+	const match = /^(\d+)(ms|s|m|h)?$/.exec(String(value).trim());
+	if (!match)
+		return null;
+	const scale = { ms: 1, s: 1000, m: 60000, h: 3600000 }[match[2] || 's'];
+	return Number(match[1]) * scale;
+}
+
+function validateDuration(minimum, maximum, allowZero) {
+	return function(section_id, value) {
+		if (!section_id || !value)
+			return true;
+		const milliseconds = durationMilliseconds(value);
+		if (milliseconds === null)
+			return _('Expecting: %s').format(_('duration such as 500ms, 2s or 1m'));
+		if ((milliseconds !== 0 || !allowZero) && (milliseconds < minimum || milliseconds > maximum))
+			return _('Expecting: %s').format(_('a duration between %s and %s').format(this.minText, this.maxText));
+		return true;
+	};
+}
+
+function durationOption(option, minimum, maximum, minText, maxText, allowZero) {
+	option.validate = validateDuration(minimum, maximum, allowZero);
+	option.minText = minText;
+	option.maxText = maxText;
+	return option;
+}
+
 return view.extend({
 	load() {
 		return Promise.all([
@@ -266,9 +296,9 @@ return view.extend({
 		o.modalonly = true;
 
 		o = s.option(form.Value, 'multipath_handshake_timeout', _('Handshake timeout'),
-			_('Longest time a leg handshake may take, in seconds. 1 to 60, default 10.'));
-		o.datatype = 'and(uinteger,range(1,60))';
-		o.placeholder = '10';
+			_('Longest time a leg handshake may take, such as 10s; a bare number means seconds. 1s to 60s, default 10s.'));
+		durationOption(o, 1000, 60000, '1s', '60s', false);
+		o.placeholder = '10s';
 		o.depends('type', 'multipath');
 		o.modalonly = true;
 		/* Multipath config end */

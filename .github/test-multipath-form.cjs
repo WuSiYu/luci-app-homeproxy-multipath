@@ -141,4 +141,59 @@ sandbox.uci.get = (config, section, option) => nodes[section]?.[option];
 assert.match(fields.get('_multipath_leg_warning').cfgvalue('mp'), /wan/);
 nodes.c.bind_interface = 'wan3';
 assert.equal(fields.get('_multipath_leg_warning').cfgvalue('mp'), 'None');
-console.log('PASS: v16 equal legs with per-direction modes, small flow rate, bulk fallback, experimental small-flow datagrams and their error correction, optional third leg, no leg dial settings on the multipath node, advanced fold with retained values, durations, byte sizes, psk, early write, leg interfaces');
+
+// Server inbound form accepts the same Go-style multipath handshake_timeout durations.
+const serverSource = path.join(__dirname, '../htdocs/luci-static/resources/view/homeproxy/server.js');
+const serverFields = new Map();
+const serverSandbox = {
+  _: text => text,
+  E: () => ({}),
+  L: { bind: () => () => {}, resolveDefault: () => Promise.resolve({}) },
+  rpc: { declare: () => () => Promise.resolve({}) },
+  poll: { add() {} },
+  dom: { content() {} },
+  ui: { createHandlerFn: () => () => {} },
+  uci: {},
+  widgets: {},
+  hp: {
+    renderBrandTitle: text => text,
+    shadowsocks_encrypt_methods: [],
+    shadowsocks_encrypt_length: {},
+    tls_versions: [],
+    tls_cipher_suites: [],
+  },
+  form: new Proxy({
+    Value: { extend: (def) => def, prototype: { renderWidget: () => ({ classList: { add() {} }, querySelector: () => null, appendChild() {} }) } },
+    Map: function() {
+      return {
+        section() {
+          return {
+            option(kind, key, title, description) {
+              const field = { kind, key, title, description, enabled: '1', disabled: '0', dependencies: [],
+                value() {}, depends(...args) { this.dependencies.push(args); },
+                suboption() { return { value() {}, depends() {} }; } };
+              serverFields.set(key, field);
+              return field;
+            },
+          };
+        },
+        render: () => 'rendered',
+      };
+    },
+  }, { get: (target, key) => key in target ? target[key] : key }),
+  view: { extend: (def) => def },
+};
+vm.createContext(serverSandbox);
+vm.runInContext(`String.prototype.format = function(...args) { let i = 0; return this.replace(/%s/g, () => args[i++]); };`, serverSandbox);
+const serverCleaned = fs.readFileSync(serverSource, 'utf8').replace(/^'require [^']+';\s*$/gm, '');
+const serverView = vm.runInContext(`(function(){ ${serverCleaned} })()`, serverSandbox);
+serverView.render([{}, { with_quic: true }]);
+const serverHandshake = serverFields.get('multipath_handshake_timeout');
+assert.ok(serverHandshake, 'server multipath_handshake_timeout');
+assert.equal(serverHandshake.placeholder, '10s');
+for (const value of ['10s', '1', '60', '1000ms', '1m', ''])
+  assert.equal(serverHandshake.validate.call(serverHandshake, 'mp_in', value), true, 'server handshake ' + value);
+for (const value of ['500ms', '61s', '2m', 'abc', '1.5s', '-1', '0'])
+  assert.notEqual(serverHandshake.validate.call(serverHandshake, 'mp_in', value), true, 'server handshake ' + value);
+
+console.log('PASS: v16 equal legs with per-direction modes, small flow rate, bulk fallback, experimental small-flow datagrams and their error correction, optional third leg, no leg dial settings on the multipath node, advanced fold with retained values, client and server durations, byte sizes, psk, early write, leg interfaces');

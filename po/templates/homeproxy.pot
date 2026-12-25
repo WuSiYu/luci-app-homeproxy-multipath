@@ -3761,6 +3761,7 @@ msgid ""
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js
+#: htdocs/luci-static/resources/view/homeproxy/server.js
 msgid ""
 "Longest time a leg handshake may take, such as 10s; a bare number means "
 "seconds. 1s to 60s, default 10s."
@@ -3807,10 +3808,6 @@ msgstr ""
 msgid ""
 "Memory all Multipath connections of this server share, such as "
 "<code>256MB</code>. Empty or 0: half the available memory, at most 512 MiB."
-msgstr ""
-
-#: htdocs/luci-static/resources/view/homeproxy/server.js
-msgid "Longest time a leg handshake may take, in seconds. 1 to 60, default 10."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js

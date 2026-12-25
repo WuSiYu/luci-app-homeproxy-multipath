@@ -23,6 +23,16 @@ function strToMemoryBytes(value) {
 	return match(value, /^\d+$/) ? int(value) : value;
 }
 
+/* Multipath durations accept 500ms, 2s, 1m or 1h; a bare number is seconds.
+ * Values saved by older forms may use capitals or spaces, which Go rejects. */
+function strToDuration(value) {
+	if (isEmpty(value))
+		return null;
+
+	value = lc(replace(value, /\s+/g, ''));
+	return match(value, /^\d+$/) ? (value + 's') : value;
+}
+
 /* A list option, or one set as a single value: an access list given either
  * way is never dropped. */
 function multipathList(value) {
@@ -113,7 +123,7 @@ uci.foreach(uciconfig, uciserver, (cfg) => {
 		psk: (cfg.type === 'multipath') ? cfg.multipath_psk : null,
 		allowed_ips: (cfg.type === 'multipath') ? map(multipathList(cfg.multipath_allowed_ips), multipathPrefix) : null,
 		memory_limit: (cfg.type === 'multipath') ? strToMemoryBytes(cfg.multipath_memory_limit) : null,
-		handshake_timeout: (cfg.type === 'multipath') ? strToTime(cfg.multipath_handshake_timeout) : null,
+		handshake_timeout: (cfg.type === 'multipath') ? strToDuration(cfg.multipath_handshake_timeout) : null,
 
 		/* Tuic */
 		congestion_control: cfg.tuic_congestion_control,

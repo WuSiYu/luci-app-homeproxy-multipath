@@ -203,6 +203,11 @@ let inbound = filter(server.inbounds, node => node.type === 'multipath')[0];
 check(inbound != null && inbound.listen_port === 39000 && inbound.psk === 'secret', 'Server multipath inbound missing');
 check(length(inbound.allowed_ips) === 2 && inbound.memory_limit === '256MB' && inbound.handshake_timeout === '10s', 'Server multipath fields lost');
 check(!('users' in inbound) && !('password' in inbound), 'Multipath inbound must not carry users');
+uci.set('homeproxy', 'mp_in', 'multipath_handshake_timeout', '1500ms');
+uci.commit('homeproxy');
+check(system('ucode -L /src/root/etc/homeproxy/scripts /src/root/etc/homeproxy/scripts/generate_server.uc') === 0, 'Server generator duration failed');
+inbound = filter(json(readfile('/var/run/homeproxy/sing-box-s.json')).inbounds, node => node.type === 'multipath')[0];
+check(inbound.handshake_timeout === '1500ms', 'Server multipath duration lost');
 writefile('/tmp/homeproxy-v16-server.json', readfile('/var/run/homeproxy/sing-box-s.json'));
 print('PASS: server multipath inbound with psk, allowed_ips, memory and handshake settings\n');
 
