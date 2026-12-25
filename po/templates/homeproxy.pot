@@ -4152,7 +4152,7 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Client and server run Multipath protocol v16. Allow TCP and UDP on the "
+"Client and server run Multipath protocol v17. Allow TCP and UDP on the "
 "server port: UDP carries the health checks and the UDP relay."
 msgstr ""
 
@@ -4212,7 +4212,7 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js:718
 msgid ""
 "The two ends run different Multipath protocol versions. Client and server "
-"need the same version, v16."
+"need the same version, v17."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js:953
@@ -4340,7 +4340,7 @@ msgid "When enabled, a bulk flow that slows down becomes small again."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js:2423
-msgid "Multipath protocol version of the server; this client runs v16."
+msgid "Multipath protocol version of the server; this client runs v17."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js:2424
@@ -4563,13 +4563,13 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js:2687
 msgid ""
 "Status schema %s is unsupported. This page reads schema 6, from Multipath "
-"protocol v16: upgrade sing-box on both ends and restart HomeProxy."
+"protocol v17: upgrade sing-box on both ends and restart HomeProxy."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js:2689
 msgid ""
 "The server refused this router's Multipath protocol version. Client and "
-"server need the same version, v16."
+"server need the same version, v17."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js:2300
@@ -5389,7 +5389,7 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/multipath.js:2685
 msgid ""
 "The installed sing-box (%s) speaks Multipath protocol v15 or older. This "
-"version of HomeProxy configures protocol v16: install the matching "
+"version of HomeProxy configures protocol v17: install the matching "
 "singbox-multipath build."
 msgstr ""
 

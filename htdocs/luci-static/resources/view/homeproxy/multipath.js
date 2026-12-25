@@ -715,7 +715,7 @@ function legEventHint(category, message) {
 	if (category === 'hello_rejected' && message.indexOf('authentication failed') >= 0)
 		return _('The server rejected the pre-shared key. This node and the server inbound need the same key, and their clocks need to agree within two minutes.');
 	if (category === 'hello_rejected' && message.indexOf('protocol version') >= 0)
-		return _('The two ends run different Multipath protocol versions. Client and server need the same version, v16.');
+		return _('The two ends run different Multipath protocol versions. Client and server need the same version, v17.');
 	if (category === 'hello_rejected' && message.indexOf('parameters mismatch') >= 0)
 		return _('The server holds this connection with other parameters, as after a settings change while connections were open. New connections use the new parameters.');
 	if (category === 'hello_rejected')
@@ -2471,7 +2471,7 @@ function policyEntries(model) {
 	return [
 		[ _('Small flow rate'), number(parameters.small_flow_mbps) ? parameters.small_flow_mbps + ' Mbps' : _('0: every flow is bulk'), _('Below this rate, per connection and direction, a flow is small.') ],
 		[ _('Bulk flows become small again'), parameters.bulk_fallback ? _('Enabled') : _('Disabled'), _('When enabled, a bulk flow that slows down becomes small again.') ],
-		[ _('Server protocol'), serverProtocol(node.server_protocol), _('Multipath protocol version of the server; this client runs v16.') ],
+		[ _('Server protocol'), serverProtocol(node.server_protocol), _('Multipath protocol version of the server; this client runs v17.') ],
 		[ _('Health checks'), '%s · %s'.format(formatDuration(recovery.failover_timeout_ms), formatDuration(recovery.failback_delay_ms)), _('Failover timeout: time without a reply before a leg is unavailable · longest stability period before a failed leg is used again. TCP and UDP are judged separately.') ],
 		[ _('New connections start on'), recovery.tcp_mask ? 'leg%d'.format(number(recovery.create_leg)) : _('Unavailable'), _('A new connection starts on the leg with the shortest round trip among those carrying all uploads and joins the other legs at once; legs that are backups in both directions join when needed.') ],
 		[ _('Bulk UDP'), number(recovery.udp_mask) ? '%s leg%d · %s leg%d'.format(_('Upload'), number(recovery.udp_up), _('Download'), number(recovery.udp_down)) : _('No leg relays UDP'), _('The leg each direction sends bulk UDP on: the one with the shortest UDP round trip among the legs carrying all flows of that direction. It changes to a clearly faster leg, or when the leg fails.') ],
@@ -2737,11 +2737,11 @@ return view.extend({
 		if (typeof this.features?.version === 'string' && !/multipath/.test(this.features.version))
 			notices.push(_('The installed sing-box (%s) is a build without Multipath. Multipath nodes run on the singbox-multipath build of sing-box.').format(this.features.version || _('unknown version')));
 		else if (typeof this.features?.version === 'string' && /multipath-(?:alpha|beta|poc|nleg)/i.test(this.features.version))
-			notices.push(_('The installed sing-box (%s) speaks Multipath protocol v15 or older. This version of HomeProxy configures protocol v16: install the matching singbox-multipath build.').format(this.features.version));
+			notices.push(_('The installed sing-box (%s) speaks Multipath protocol v15 or older. This version of HomeProxy configures protocol v17: install the matching singbox-multipath build.').format(this.features.version));
 		if (this.result?.incompatible_schemas?.length)
-			notices.push(_('Status schema %s is unsupported. This page reads schema 6, from Multipath protocol v16: upgrade sing-box on both ends and restart HomeProxy.').format(this.result.incompatible_schemas.join(', ')));
+			notices.push(_('Status schema %s is unsupported. This page reads schema 6, from Multipath protocol v17: upgrade sing-box on both ends and restart HomeProxy.').format(this.result.incompatible_schemas.join(', ')));
 		if (selected && number(selected.node.server_protocol) < 0)
-			notices.push(_('The server refused this router\'s Multipath protocol version. Client and server need the same version, v16.'));
+			notices.push(_('The server refused this router\'s Multipath protocol version. Client and server need the same version, v17.'));
 		const noticeKey = notices.join('\n');
 		if (this.noticeKey !== noticeKey) {
 			this.noticeKey = noticeKey;

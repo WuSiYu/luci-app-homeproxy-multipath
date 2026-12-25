@@ -658,7 +658,7 @@ function renderNodeSettings(section, data, features, main_node, routing_mode) {
 	o.modalonly = true;
 
 	o = s.option(form.Value, 'multipath_server', _('Aggregation server'),
-		_('Client and server run Multipath protocol v16. Allow TCP and UDP on the server port: UDP carries the health checks and the UDP relay.'));
+		_('Client and server run Multipath protocol v17. Allow TCP and UDP on the server port: UDP carries the health checks and the UDP relay.'));
 	o.datatype = 'host';
 	o.depends('type', 'multipath');
 	o.rmempty = false;

@@ -4195,9 +4195,9 @@ msgstr ""
 "HTTP/2。这类流每次重新提速，开头的突发会多发一份。关闭时，大流量一直是大流量。"
 
 msgid ""
-"Client and server run Multipath protocol v16. Allow TCP and UDP on the "
+"Client and server run Multipath protocol v17. Allow TCP and UDP on the "
 "server port: UDP carries the health checks and the UDP relay."
-msgstr "客户端和服务器都运行 Multipath 协议 v16。服务器端口需放行 TCP 和 UDP：UDP 承载健康检查和 UDP 中继。"
+msgstr "客户端和服务器都运行 Multipath 协议 v17。服务器端口需放行 TCP 和 UDP：UDP 承载健康检查和 UDP 中继。"
 
 msgid "Show advanced settings"
 msgstr "显示高级设置"
@@ -4260,8 +4260,8 @@ msgstr "每个接收端窗口的上限。实际窗口跟随各连接的用量，
 
 msgid ""
 "The two ends run different Multipath protocol versions. Client and server "
-"need the same version, v16."
-msgstr "两端的 Multipath 协议版本不同。客户端和服务器需要同为 v16。"
+"need the same version, v17."
+msgstr "两端的 Multipath 协议版本不同。客户端和服务器需要同为 v17。"
 
 msgid "Small flows"
 msgstr "小流量"
@@ -4362,8 +4362,8 @@ msgstr "每个连接每个方向低于此速率即为小流量。"
 msgid "When enabled, a bulk flow that slows down becomes small again."
 msgstr "开启时，降速的大流量会回到小流量。"
 
-msgid "Multipath protocol version of the server; this client runs v16."
-msgstr "服务器的 Multipath 协议版本；本机为 v16。"
+msgid "Multipath protocol version of the server; this client runs v17."
+msgstr "服务器的 Multipath 协议版本；本机为 v17。"
 
 msgid "Health checks"
 msgstr "健康检查"
@@ -4538,14 +4538,14 @@ msgstr "这条 leg 流量中小流量的副本：下载为服务器发出的副�
 
 msgid ""
 "Status schema %s is unsupported. This page reads schema 6, from Multipath "
-"protocol v16: upgrade sing-box on both ends and restart HomeProxy."
+"protocol v17: upgrade sing-box on both ends and restart HomeProxy."
 msgstr ""
-"不支持状态格式 %s。此页面读取 Multipath 协议 v16 的状态格式 6：请升级两端的 sing-box 并重启 HomeProxy。"
+"不支持状态格式 %s。此页面读取 Multipath 协议 v17 的状态格式 6：请升级两端的 sing-box 并重启 HomeProxy。"
 
 msgid ""
 "The server refused this router's Multipath protocol version. Client and "
-"server need the same version, v16."
-msgstr "服务器拒绝了本机的 Multipath 协议版本。客户端和服务器需要同为 v16。"
+"server need the same version, v17."
+msgstr "服务器拒绝了本机的 Multipath 协议版本。客户端和服务器需要同为 v17。"
 
 msgid "UDP copies received"
 msgstr "收到的 UDP 副本"
@@ -5164,10 +5164,10 @@ msgstr "启动以来的全部字节"
 
 msgid ""
 "The installed sing-box (%s) speaks Multipath protocol v15 or older. This "
-"version of HomeProxy configures protocol v16: install the matching "
+"version of HomeProxy configures protocol v17: install the matching "
 "singbox-multipath build."
 msgstr ""
-"已安装的 sing-box（%s）使用 v15 或更早的 Multipath 协议。此版本 HomeProxy 配置的是 v16 协议：请安装配套的 "
+"已安装的 sing-box（%s）使用 v15 或更早的 Multipath 协议。此版本 HomeProxy 配置的是 v17 协议：请安装配套的 "
 "singbox-multipath。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:455

@@ -128,7 +128,7 @@ const pill = id => {
 
 let document = {
   schema_version: 6, process_started_at: new Date().toISOString(),
-  node: { tag: 'mp-out', server_protocol: 16, aggregation_server: '203.0.113.10:39000',
+  node: { tag: 'mp-out', server_protocol: 17, aggregation_server: '203.0.113.10:39000',
     parameters: { frame_size: 32768, small_flow_mbps: 24, bulk_fallback: false, queue_bytes: 8388608, upload_send_buffer_bytes: 33554432, download_receive_window_bytes: 67108864 },
     memory: { limit_bytes: 1 << 30, used_bytes: 50 << 20, pressure_threshold_bytes: 960 << 20 },
     logical: { state: 'small', connections: 2, upload_states: { small: 2 }, download_states: { bulk: 1, unknown: 1 }, copy_cumulative: { tx_bytes: 1024, rx_bytes: 4096 },
@@ -192,7 +192,7 @@ assert.equal(pill(0), 'Carrying traffic');
 assert.deepEqual(rows('Upload'), ['Small 2']);
 assert.deepEqual(rows('Download'), ['Bulk 1 · Unknown 1']);
 assert.deepEqual(rows('Bulk UDP'), ['Upload leg0 · Download leg1']);
-assert.deepEqual(rows('Server protocol'), ['v16']);
+assert.deepEqual(rows('Server protocol'), ['v17']);
 assert.ok(rows('UDP associations')[0].startsWith('2 · upload small 1 · bulk 1'));
 const modeTable = text(byClass('mp-mode-table')[0]);
 assert.ok(modeTable.includes('leg0 · primaryAll flowsSmall flows only') && modeTable.includes('leg1 · boosterSmall flows onlyAll flows'), modeTable);
@@ -433,7 +433,7 @@ for (const message of ['unexpected EOF', 'connection reset by peer', 'stream 857
     assert.ok(box.includes(origin === 'transport' ? 'Multipath transport' : 'Unknown'));
   }
 }
-for (const [message, hint] of [['multipath hello rejected: authentication failed (check psk on both endpoints)', 'pre-shared key'], ['multipath hello rejected: unsupported protocol version (both endpoints must use v16)', 'the same version, v16']]) {
+for (const [message, hint] of [['multipath hello rejected: authentication failed (check psk on both endpoints)', 'pre-shared key'], ['multipath hello rejected: unsupported protocol version (both endpoints must use v17)', 'the same version, v17']]) {
   Object.assign(leg, { last_error: message, last_error_source: 'unknown', last_error_harmless: false, error_count: number(leg.error_count) + 1 });
   update();
   assert.ok(text(byClass('mp-leg-event')[0]).includes(hint), hint);
@@ -443,14 +443,14 @@ assert.ok(text(byClass('mp-events')[0]).includes('Handshake rejected: multipath 
 // Notices: version mismatch, no Multipath build, old schema, no data.
 document.node.server_protocol = -1;
 update();
-assert.ok(byClass('mp-notice').map(text).join().includes('the same version, v16') && rows('Server protocol')[0].startsWith('Version mismatch'));
-document.node.server_protocol = 16;
+assert.ok(byClass('mp-notice').map(text).join().includes('the same version, v17') && rows('Server protocol')[0].startsWith('Version mismatch'));
+document.node.server_protocol = 17;
 document.node.logical.udp = { associations: 1, direct: true };
 update();
 assert.ok(rows('UDP associations')[0].includes('direct'));
 page.render([{ nodes: [fresh(document)] }, { version: '1.14.1' }]);
 assert.ok(byClass('mp-notice').map(text).join().includes('is a build without Multipath'));
-page.render([{ nodes: [fresh(document)] }, { version: '1.14.4-multipath-v16' }]);
+page.render([{ nodes: [fresh(document)] }, { version: '1.14.4-multipath-v17' }]);
 assert.ok(!byClass('mp-notice').map(text).join().includes('is a build without Multipath'));
 page.render({ nodes: [{ ...document, schema_version: 5 }], incompatible_schemas: [5] });
 assert.ok(visible(byClass('mp-empty')[0]) && text().includes('No Multipath status to show.'));
