@@ -2495,6 +2495,8 @@ function diagnosticEntries(model) {
 		const dg = logical.datagrams, parity = (bytes) => number(bytes) > 0 ? ' + ' + _('%s parity').format(formatBytes(bytes)) : '';
 		entries.push([ _('Small-flow datagrams'), '%s %s%s · %s %s%s'.format(_('Download'), _('%s, new %s').format(formatBytes(dg.rx_bytes), formatPercent(dg.used_bytes, dg.rx_bytes)), parity(dg.parity_rx_bytes),
 			_('Upload'), formatBytes(dg.tx_bytes), parity(dg.parity_bytes)), _('Small-flow datagrams (experimental): TCP data sent as UDP datagrams. Download: received by this router, and the share that arrived first. Upload: sent by this router, every leg and resend counted. Parity of error correction is listed separately.') ]);
+		entries.push([ _('Datagram acknowledgements'), '↓ %s · ↑ %s'.format(formatBytes(dg.ack_rx_bytes), formatBytes(dg.ack_tx_bytes)),
+			_('Small-flow datagrams (experimental): acknowledgement datagram payloads received from the server (↓) and sent by this router across all legs (↑), carrying cumulative ACK, SACK ranges and per-leg packet-number bitmaps.') ]);
 	}
 	if (model.fec)
 		entries.push([ _('Error correction') + ' ↑', _('data shards: %s').format('leg%d'.format(model.fec.data)) +
@@ -2732,12 +2734,12 @@ return view.extend({
 			notices.push(_('Multipath status is out of date.'));
 		// The OpenWrt feeds ship sing-box without Multipath; its version
 		// names the fork when the right build is installed.
-		// Builds before protocol v16 (alpha, beta, poc, nleg) reject the
-		// configuration this version generates.
+		// Builds before protocol v17 (alpha, beta, poc, nleg, v16) reject the
+		// protocol or configuration this version uses.
 		if (typeof this.features?.version === 'string' && !/multipath/.test(this.features.version))
 			notices.push(_('The installed sing-box (%s) is a build without Multipath. Multipath nodes run on the singbox-multipath build of sing-box.').format(this.features.version || _('unknown version')));
-		else if (typeof this.features?.version === 'string' && /multipath-(?:alpha|beta|poc|nleg)/i.test(this.features.version))
-			notices.push(_('The installed sing-box (%s) speaks Multipath protocol v15 or older. This version of HomeProxy configures protocol v17: install the matching singbox-multipath build.').format(this.features.version));
+		else if (typeof this.features?.version === 'string' && /multipath-(?:alpha|beta|poc|nleg|v1[0-6][a-z]?(?:\b|-))/i.test(this.features.version))
+			notices.push(_('The installed sing-box (%s) speaks Multipath protocol v16 or older. This version of HomeProxy configures protocol v17: install the matching singbox-multipath build.').format(this.features.version));
 		if (this.result?.incompatible_schemas?.length)
 			notices.push(_('Status schema %s is unsupported. This page reads schema 6, from Multipath protocol v17: upgrade sing-box on both ends and restart HomeProxy.').format(this.result.incompatible_schemas.join(', ')));
 		if (selected && number(selected.node.server_protocol) < 0)

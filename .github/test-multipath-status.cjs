@@ -133,7 +133,7 @@ let document = {
     memory: { limit_bytes: 1 << 30, used_bytes: 50 << 20, pressure_threshold_bytes: 960 << 20 },
     logical: { state: 'small', connections: 2, upload_states: { small: 2 }, download_states: { bulk: 1, unknown: 1 }, copy_cumulative: { tx_bytes: 1024, rx_bytes: 4096 },
       current: { rx_bytes_per_second: 2500000, tx_bytes_per_second: 12000 },
-      udp: { associations: 2, small_up: 1, bulk_up: 1 }, datagrams: { tx_bytes: 8192, rx_bytes: 4096, used_bytes: 1024, parity_rx_bytes: 2048 }, top_flows: [] },
+      udp: { associations: 2, small_up: 1, bulk_up: 1 }, datagrams: { tx_bytes: 8192, rx_bytes: 4096, used_bytes: 1024, parity_rx_bytes: 2048, ack_tx_bytes: 512, ack_rx_bytes: 1536 }, top_flows: [] },
     recovery: { tcp_mask: 3, udp_mask: 3, udp_up: 0, udp_down: 1, create_leg: 0, failover_timeout_ms: 5000, failback_delay_ms: 30000,
       paths: [{ healthy: true, udp_healthy: true, udp_capable: true, udp_rtt_us: 12000, tcp_reply_age_ms: 300, udp_reply_age_ms: 400, stable_ms: 60000,
           datagram_srtt_ms: 30, datagram_rttvar_ms: 4, datagram_loss_out_pct: 0.2, datagram_loss_probe_pct: -1 },
@@ -215,6 +215,7 @@ assert.deepEqual(rows('Data since start'), ['↓ 8.00 KiB · ↑ 2.00 KiB']);
 assert.deepEqual(rows('All bytes since start'), ['↓ 20.0 KiB · ↑ 6.00 KiB']);
 // Error correction parity shows next to the data it protects, only where there is some.
 assert.ok(rows('Small-flow datagrams')[0].includes('2.00 KiB parity') && rows('Small-flow datagrams')[0].split('parity').length === 2, rows('Small-flow datagrams')[0]);
+assert.deepEqual(rows('Datagram acknowledgements'), ['↓ 1.50 KiB · ↑ 512 B']);
 assert.deepEqual(detailMeter('In flight / limit ↑'), { width: '25.0%', tone: 'mp-m-info' });
 assert.deepEqual(detailMeter('Speed / peak'), { width: '50.0%', tone: 'mp-m-info' });
 assert.ok(text(byClass('mp-detail-sub')[0]).includes('bulk UDP upload'));
@@ -450,8 +451,14 @@ update();
 assert.ok(rows('UDP associations')[0].includes('direct'));
 page.render([{ nodes: [fresh(document)] }, { version: '1.14.1' }]);
 assert.ok(byClass('mp-notice').map(text).join().includes('is a build without Multipath'));
-page.render([{ nodes: [fresh(document)] }, { version: '1.14.4-multipath-v17' }]);
-assert.ok(!byClass('mp-notice').map(text).join().includes('is a build without Multipath'));
+for (const oldVer of ['1.14.4-multipath-beta11', '1.14.4-multipath-v16b-dev.14']) {
+  page.render([{ nodes: [fresh(document)] }, { version: oldVer }]);
+  assert.ok(byClass('mp-notice').map(text).join().includes('speaks Multipath protocol v16 or older'), oldVer);
+}
+for (const curVer of ['1.14.12-multipath2', '1.14.12-multipath2.1', '1.14.4-multipath-v17']) {
+  page.render([{ nodes: [fresh(document)] }, { version: curVer }]);
+  assert.equal(byClass('mp-notice').length, 0, curVer);
+}
 page.render({ nodes: [{ ...document, schema_version: 5 }], incompatible_schemas: [5] });
 assert.ok(visible(byClass('mp-empty')[0]) && text().includes('No Multipath status to show.'));
 assert.ok(text().includes('Status schema 5 is unsupported'));

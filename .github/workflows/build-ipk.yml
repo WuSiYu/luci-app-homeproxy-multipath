@@ -5,6 +5,7 @@ on:
     branches:
       - 'master'
       - 'dev'
+      - 'multipath*'
     paths:
       - 'htdocs/**'
       - 'po/**'
@@ -17,12 +18,14 @@ on:
     branches:
       - 'master'
       - 'dev'
+      - 'multipath*'
     types:
       - opened
       - synchronize
       - reopened
     paths:
       - 'htdocs/**'
+      - 'po/**'
       - 'root/**'
       - 'Makefile'
       - '.github/**'
@@ -31,6 +34,11 @@ on:
   release:
     types:
       - published
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -61,7 +69,7 @@ jobs:
         run: |
           sudo -E rm -rf /var/lib/man-db/auto-update
           sudo -E apt-get update -qq
-          sudo -E apt-get install -y build-essential curl fakeroot libssl-dev lua5.1 meson ninja-build
+          sudo -E apt-get install -y build-essential curl fakeroot gettext libssl-dev lua5.1 meson ninja-build nodejs
 
           pushd apk-tools
           meson setup build \
@@ -88,13 +96,27 @@ jobs:
           curl -fLO "https://raw.githubusercontent.com/openwrt/openwrt/master/scripts/ipkg-build"
           sudo install -m0755 ipkg-build /usr/local/bin/ipkg-build
 
+      - name: Run Multipath UI and translation checks
+        run: |
+          msgfmt --check -o /dev/null po/zh_Hans/homeproxy.po
+          node .github/test-multipath-form.cjs
+          node .github/test-multipath-status.cjs
+
       - name: Build ipk file
         run: |
           pushd .github
           fakeroot bash build-ipk.sh apk "${{ github.event_name }}"
           fakeroot bash build-ipk.sh ipk "${{ github.event_name }}"
-          echo "APK_ASSET_NAME=$(ls *.apk)" >> $GITHUB_ENV
-          echo "IPK_ASSET_NAME=$(ls *.ipk)" >> $GITHUB_ENV
+          APK_FILE=$(ls *.apk)
+          IPK_FILE=$(ls *.ipk)
+          mkdir -p /tmp/ci-pkg/apk /tmp/ci-pkg/ipk /tmp/ci-pkg/raw
+          apk extract --allow-untrusted --destination /tmp/ci-pkg/apk "$APK_FILE"
+          tar -xzf "$IPK_FILE" -C /tmp/ci-pkg/raw
+          tar -xzf /tmp/ci-pkg/raw/data.tar.gz -C /tmp/ci-pkg/ipk
+          node test-multipath-package.cjs .. /tmp/ci-pkg/apk /tmp/ci-pkg/ipk "$APK_FILE" "$IPK_FILE"
+          rm -rf /tmp/ci-pkg
+          echo "APK_ASSET_NAME=$APK_FILE" >> $GITHUB_ENV
+          echo "IPK_ASSET_NAME=$IPK_FILE" >> $GITHUB_ENV
           popd
 
       - name: Publishing APK files to GitHub Artifacts

@@ -166,6 +166,15 @@ check(length(mp.legs) === 3 && mp.legs[2].upload === 'backup' && mp.legs[2].down
 check(mp.small_flow_mbps === 0 && mp.bulk_fallback === true && mp.small_flow_datagrams === true && mp.small_flow_fec === true && mp.tcp_fast_open === false, 'Explicit zero or flags lost');
 check(mp.failover_timeout === '7s' && mp.failback_delay === '45s', 'Health check durations lost');
 writefile('/tmp/homeproxy-v16-modes.json', readfile('/var/run/homeproxy/sing-box-c.json'));
+uci.set('homeproxy', 'multipath_example', 'multipath_small_flow_fec', '0');
+uci.commit('homeproxy');
+mp = generate();
+check(mp.small_flow_datagrams === true && mp.small_flow_fec === false, 'Explicit disabling of small_flow_fec must emit false');
+uci.delete('homeproxy', 'multipath_example', 'multipath_small_flow_fec');
+uci.commit('homeproxy');
+mp = generate();
+check(mp.small_flow_datagrams === true && !('small_flow_fec' in mp), 'Omitted small_flow_fec lets kernel default FEC to true');
+uci.set('homeproxy', 'multipath_example', 'multipath_small_flow_fec', '1');
 uci.set('homeproxy', 'multipath_example', 'multipath_small_flow_datagrams', '0');
 uci.commit('homeproxy');
 mp = generate();

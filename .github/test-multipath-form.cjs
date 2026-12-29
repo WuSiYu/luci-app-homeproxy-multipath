@@ -116,8 +116,9 @@ for (const key of ['bind_interface', 'tcp_fast_open', 'tcp_multi_path', 'udp_fra
   assert.ok(fields.get(key).dependencies.some(([dep]) => dep.type === 'multipath' && dep['!reverse']), key);
 assert.equal(fields.get('multipath_psk').password, true);
 assert.equal(fields.get('multipath_small_flow_datagrams').default, '0');
-// Error correction is offered only with the datagrams it applies to.
-assert.equal(fields.get('multipath_small_flow_fec').default, '0');
+// Error correction is offered only with the datagrams it applies to, and defaults to on.
+assert.equal(fields.get('multipath_small_flow_fec').default, '1');
+assert.equal(fields.get('multipath_small_flow_fec').rmempty, false);
 assert.equal(fields.get('multipath_small_flow_fec').dependencies.length, 1);
 assert.equal(fields.get('multipath_small_flow_fec').dependencies[0][0].multipath_small_flow_datagrams, '1');
 assert.equal(fields.get('multipath_tcp_fast_open').default, '1');

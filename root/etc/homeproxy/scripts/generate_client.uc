@@ -435,7 +435,7 @@ function generate_multipath_outbound(node) {
 		small_flow_mbps: isEmpty(node.multipath_small_flow_mbps) ? null : int(node.multipath_small_flow_mbps),
 		bulk_fallback: (node.multipath_bulk_fallback === '1') ? true : null,
 		small_flow_datagrams: (node.multipath_small_flow_datagrams === '1') ? true : null,
-		small_flow_fec: (node.multipath_small_flow_datagrams === '1' && node.multipath_small_flow_fec === '1') ? true : null,
+		small_flow_fec: (node.multipath_small_flow_datagrams === '1') ? strToNullableBool(node.multipath_small_flow_fec) : null,
 		tcp_fast_open: strToNullableBool(node.multipath_tcp_fast_open),
 		failover_timeout: strToDuration(node.multipath_failover_timeout),
 		failback_delay: strToDuration(node.multipath_failback_delay),

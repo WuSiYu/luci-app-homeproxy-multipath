@@ -702,11 +702,12 @@ function renderNodeSettings(section, data, features, main_node, routing_mode) {
 	o.default = o.disabled;
 
 	o = s.option(form.Flag, 'multipath_small_flow_fec', _('Experimental: error correction for small-flow datagrams'),
-		_('Sends the data of small-flow datagrams once, on the fastest leg, plus Reed-Solomon parity on every leg carrying small flows, sized to the loss measured on that leg. Most lost datagrams are rebuilt from parity on arrival, a round trip before a resend. Without loss the traffic equals sending copies: one more for each further leg. The more a leg loses, the more parity it carries; a leg losing over 60% carries none and relies on resends. Disabled by default.'));
+		_('Sends the data of small-flow datagrams once, on the fastest leg, plus Reed-Solomon parity on every leg carrying small flows, sized to the loss measured on that leg. Most lost datagrams are rebuilt from parity on arrival, a round trip before a resend. Without loss the traffic equals sending copies: one more for each further leg. The more a leg loses, the more parity it carries; a leg losing over 60% carries none and relies on resends. Enabled by default when small-flow datagrams are enabled.'));
 	o.depends({ type: 'multipath', _multipath_advanced: '1', multipath_small_flow_datagrams: '1' });
 	o.retain = true;
 	o.modalonly = true;
-	o.default = o.disabled;
+	o.default = o.enabled;
+	o.rmempty = false;
 
 	o = advanced(s.option(form.Value, 'multipath_frame_size', _('Frame size'),
 		_('Largest payload of a data frame, both directions, such as 32768 or 32KB. 1 KiB to 1 MiB, default: 32 KiB.')));
