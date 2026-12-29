@@ -11,7 +11,7 @@
 ### 安装与配套要求
 
 1. 安装对应系统的 LuCI 软件包（OpenWrt 25.x / snapshot 使用 `.apk`，OpenWrt 24.10 及更早版本使用 `.ipk`）。
-2. OpenWrt 官方软件源中的 `sing-box` 不含 Multipath 协议实现，请将路由器的 `/usr/bin/sing-box` 替换为 [singbox-multipath](https://github.com/WuSiYu/singbox-multipath) 同架构的 `multipath2` 二进制文件，并确保远端汇聚节点也运行 `multipath2` 构建（所有 `1.14.x-multipath2` 与 `1.14.12-multipath2.x` 版本彼此互通）。
+2. OpenWrt 官方软件源中的 `sing-box` 不含 Multipath 协议实现，请将路由器的 `/usr/bin/sing-box` 替换为 [singbox-multipath](https://github.com/WuSiYu/singbox-multipath) 同架构的配套构建（当前需线协议 v17、状态格式 schema 6），并确保远端汇聚节点运行相同线协议版本的构建（若后续版本升级线协议需双端同步更新）。
 3. 状态页会自动校验本机 `sing-box` 构建类型、状态文件 schema 版本及远端协议握手状态，并在版本不匹配时给出明确提示。
 
 ### 客户端多路径节点配置
@@ -55,7 +55,7 @@ An OpenWrt LuCI configuration and monitoring frontend built on HomeProxy for `si
 ### Requirements
 
 1. Install the `.apk` package on OpenWrt 25.x / snapshot or `.ipk` on OpenWrt 24.10 and earlier.
-2. Replace `/usr/bin/sing-box` on the router with the matching architecture `multipath2` binary from [singbox-multipath](https://github.com/WuSiYu/singbox-multipath) (the stock OpenWrt feed `sing-box` does not include Multipath), and run a `multipath2` build on the remote aggregation server as well.
+2. Replace `/usr/bin/sing-box` on the router with the matching architecture binary (wire protocol v17, status schema 6) from [singbox-multipath](https://github.com/WuSiYu/singbox-multipath) (the stock OpenWrt feed `sing-box` does not include Multipath), and run a build with the same wire protocol version on the remote aggregation server.
 
 ### Features
 
