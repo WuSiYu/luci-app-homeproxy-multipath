@@ -7,6 +7,14 @@ set -o errexit
 set -o pipefail
 umask 022
 
+if [ "$(id -u)" != "0" ]; then
+	if command -v fakeroot >/dev/null 2>&1; then
+		exec fakeroot "$0" "$@"
+	fi
+	echo "build-ipk.sh must run as root or under fakeroot so packaged files are owned by root:root (0/0)" >&2
+	exit 1
+fi
+
 PKG_MGR="${1:-apk}"
 RELEASE_TYPE="${2:-snapshot}"
 
@@ -46,8 +54,8 @@ else
 	mkdir -p "$TEMP_PKG_DIR/CONTROL/"
 fi
 
-cp -fpR "$PKG_DIR/htdocs"/* "$TEMP_PKG_DIR/www/"
-cp -fpR "$PKG_DIR/root"/* "$TEMP_PKG_DIR/"
+cp -fR --preserve=mode,timestamps "$PKG_DIR/htdocs"/* "$TEMP_PKG_DIR/www/"
+cp -fR --preserve=mode,timestamps "$PKG_DIR/root"/* "$TEMP_PKG_DIR/"
 
 cat > "$TEMP_PKG_DIR/lib/upgrade/keep.d/$PKG_NAME" <<-EOF
 /etc/homeproxy/certs/
