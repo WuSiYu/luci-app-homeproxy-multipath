@@ -79,8 +79,8 @@ const dashboard_detour = uci.get(uciconfig, ucimain, 'dashboard_detour');
 const ipv6_support = uci.get(uciconfig, ucimain, 'ipv6_support') || '0';
 
 let main_node, main_udp_node, dedicated_udp_node, default_outbound, default_outbound_dns,
-    domain_strategy, sniff_override, dns_server, china_dns_server, dns_default_strategy,
-    dns_default_server, dns_disable_cache, dns_disable_cache_expire, dns_client_subnet,
+    domain_strategy, dns_server, china_dns_server, dns_default_strategy, dns_default_server,
+    dns_disable_cache, dns_disable_cache_expire, dns_client_subnet,
     cache_file_store_dns, direct_domain_list, proxy_domain_list;
 
 if (routing_mode !== 'custom') {
@@ -106,8 +106,6 @@ if (routing_mode !== 'custom') {
 	proxy_domain_list = trim(readfile(HP_DIR + '/resources/proxy_list.txt'));
 	if (proxy_domain_list)
 		proxy_domain_list = split(proxy_domain_list, /[\r\n]/);
-
-	sniff_override = uci.get(uciconfig, uciinfra, 'sniff_override') || '1';
 } else {
 	/* DNS settings */
 	dns_default_strategy = uci.get(uciconfig, ucidnssetting, 'default_strategy');
@@ -121,7 +119,6 @@ if (routing_mode !== 'custom') {
 	default_outbound = uci.get(uciconfig, uciroutingsetting, 'default_outbound') || 'nil';
 	default_outbound_dns = uci.get(uciconfig, uciroutingsetting, 'default_outbound_dns') || 'default-dns';
 	domain_strategy = uci.get(uciconfig, uciroutingsetting, 'domain_strategy');
-	sniff_override = uci.get(uciconfig, uciroutingsetting, 'sniff_override');
 }
 
 const proxy_mode = uci.get(uciconfig, ucimain, 'proxy_mode') || 'redirect_tproxy',
@@ -932,7 +929,9 @@ config.route = {
 			inbound: 'dns-in',
 			action: 'hijack-dns'
 		},
-		strToBool(sniff_override) ? { action: 'sniff' } : null
+		{
+			action: 'sniff'
+		}
 	],
 	rule_set: [],
 	auto_detect_interface: isEmpty(default_interface) ? true : null,
